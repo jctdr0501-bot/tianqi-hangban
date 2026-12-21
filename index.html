@@ -847,9 +847,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-21 11:56（台北時間）· 原型 v23</p>
-    <p class="set-version-sub">地圖縮放變順＋看板不換行＋離線看上次資料</p>
+    <p class="set-version">版本 2026-12-21 12:04（台北時間）· 原型 v24</p>
+    <p class="set-version-sub">修機場看板偶爾顯示 0 班</p>
     <ul class="changelog">
+      <li><b>v24 · 2026-12-21</b>　緊急修正機場看板偶爾整板顯示「共 0 班」：資料來源暫時異常回空資料時，舊版會直接覆蓋成空看板。現在異常空結果不會覆蓋上次好資料、也不存空的離線快照，會標示更新失敗並自動重抓；看板時段改只用表定時間判斷，跨午夜（如下午看隔天凌晨班次）照常顯示。</li>
       <li><b>v23 · 2026-12-21</b>　中國大陸地圖縮放／拖曳卡頓修正（颱風／地震／飛機地圖同步）：舊版手指每移動一次就全圖重算標籤碰撞＋重寫全部標籤，雙指還算兩遍；改成手勢中只搬整張地圖、放手才校正標籤大小與碰撞，並用畫面更新節流合併。看板每列三行都不換行：航班號＋航空公司＋logo 永遠同行，名稱太長（馬來西亞航空、荷蘭皇家航空等）名稱與 logo 一起縮小、最後才省略；路線長地名先縮字級；航廈＋追蹤同行不掉行。離線快照：看板、台灣天氣、中國天氣最後成功資料存手機，飛航模式開啟先顯示上次資料並明標「離線顯示上次資料・更新時間」，不空白；追蹤清單直接顯示航廈／櫃台／登機門／行李轉盤與更新時間，離線看得到。整遍檢查六分頁（淺色／深色、標準／特大字體）：修設定外觀按鈕特大字體被擠切、縣市／城市小卡文字換行。</li>
       <li><b>v22 · 2026-12-21</b>　航班追蹤通知：機場看板每列加「追蹤」鈴鐺按鈕（航廈徽章旁），點按追蹤／取消，追蹤中鈴鐺實心＋主色底。追蹤清單顯示在航班分頁上方（航班號＋起訖＋表定時間，可取消），存這支手機、昨天以前的自動清除。安卓 App 會在背景查看板：起飛前通知航班號、報到櫃台與登機門（登機門／櫃台變更再通知一次），抵達後通知行李轉盤；iPhone／瀏覽器沒有通知，僅記錄清單（清單下方有小字說明）。</li>
       <li><b>v21 · 2026-12-21</b>　航空公司名稱後面改加該航空公司真正的 logo 小圖（免費公開來源、依航空公司代碼載入，白底小牌襯底深色外觀也看得清；載入失敗自動隱藏不破圖，查不到 logo 的少數航空公司改品牌色代碼徽章，不放別家 logo）。已過去航班改收合：當下時間前 1 小時內的航班直接顯示，更早的收進「已出發航班（N 班）▾」點按展開（抵達看板為「已抵達航班」），延誤還沒出發的不會被收起來；搜尋時不受收合影響，符合搜尋的已過去航班直接顯示。</li>
@@ -874,7 +875,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 社群資料、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-21 11:56（台北時間）· 原型 v23</div>
+  <div class="version">版本 2026-12-21 12:04（台北時間）· 原型 v24</div>
 </footer>
 
 </div>
@@ -3847,7 +3848,7 @@ renderCnPicker();
 
 /* ---------- 航班：台灣機場看板（交通部 TDX，經自架 Cloudflare 代理）＋即時飛機地圖（adsb.lol） ----------
    只在航班分頁開著時抓取：看板每 60 秒、飛機位置每 30 秒；離開分頁停止。
-   看板只顯示今天（台北時間）、表定時間在現在前 2 小時到後 12 小時內的客運航班。
+   看板只顯示表定時間在現在前 2 小時到後 12 小時內的客運航班（跨午夜照常顯示）。
    登機門／行李轉盤／時間／狀態與上次抓取不同時，該列閃爍高亮標「已變更」。
    防錯：看板與飛機地圖都顯示資料更新時間，超過 3 分鐘未更新跳黃色警告
    「資料可能過舊，以機場公告為準」；抓取失敗顯示錯誤，舊資料若保留顯示
@@ -4005,6 +4006,7 @@ var FL_MAIN_AIRPORTS = {TPE:1, TSA:1};
 var flMoreOpen = false;
 var flBoardData = null, flBoardKey = "", flBoardError = false, flFetchedAt = null, flBoardErrorAt = null;
 var flSnapAt = null; /* 目前看板來自離線快照時的資料時間（null＝即時資料） */
+var flEmptyRetryAt = 0; /* 異常空看板自動重抓節流，避免連續猛抓代理 */
 var flPastOpen = false; /* 已過去航班（1 小時以前）收合區是否展開；換機場／出發抵達時收起 */
 var flPrevSigs = null, flPrevKey = "", flChanged = {}, flChangedAt = null, flFetchToken = 0;
 var flPlanes = null, flPlanesAt = null, flPlanesError = false, flPlanesBusy = false, flPlanesErrorAt = null, flPlanesStarted = false, flPlanesVisible = 0;
@@ -4166,11 +4168,12 @@ function renderFlAirports(focusTarget){
   }
 }
 function flNormalize(flights){
-  var dep = flDir === "Departure", today = flTodayTaipei(), now = Date.now();
+  var dep = flDir === "Departure", now = Date.now();
   var from = now - 2*3600*1000, to = now + 12*3600*1000, rows = [];
   (flights || []).forEach(function(f){
     if(f.IsCargo) return;
-    if(String(f.FlightDate || "").slice(0,10) !== today) return;
+    /* 只用表定時間 epoch 篩時段，不再比對 FlightDate 日期字串：
+       跨午夜時段（如下午看隔天凌晨）才不會被日期擋掉，格式變動也不會整板歸零 */
     var sched = flParseLocal(dep ? f.ScheduleDepartureTime : f.ScheduleArrivalTime);
     if(!sched || sched.epoch < from || sched.epoch > to) return;
     var est = flParseLocal(dep ? f.EstimatedDepartureTime : f.EstimatedArrivalTime);
@@ -4202,7 +4205,7 @@ function fetchFlBoard(blank){
     flBoardData = null; flBoardError = false; flBoardErrorAt = null; flFetchedAt = null; flPastOpen = false; flSnapAt = null;
     /* 先顯示這個機場／方向的上次看板（飛航模式也看得到櫃台／登機門），抓到新的再換 */
     var snap = snapLoad("snap-fl-board:" + key);
-    if(snap && snap.data && Array.isArray(snap.data.rows)){
+    if(snap && snap.data && Array.isArray(snap.data.rows) && snap.data.rows.length){
       flBoardData = snap.data.rows; flBoardKey = key;
       flFetchedAt = new Date(snap.at); flSnapAt = snap.at;
     }
@@ -4211,6 +4214,33 @@ function fetchFlBoard(blank){
   fetchJSON(FL_PROXY + "/board?airport=" + flAirport + "&dir=" + flDir).then(function(data){
     if(token !== flFetchToken) return;
     var rows = flNormalize(data && data.flights);
+    var rawCount = (data && Array.isArray(data.flights)) ? data.flights.length : 0;
+    if(!rows.length && (rawCount === 0 || rawCount >= 100)){
+      /* 異常空看板（原始資料全空、或很多卻篩出 0 班，如代理／TDX 暫時異常；
+         小機場原始資料少且時段內真的沒班次時 rawCount 介於 1–99，照常顯示 0 班）：
+         不覆蓋上次好資料、不存空快照，標更新失敗並稍後自動重抓，
+         不再顯示「共 0 班」假裝這個時段沒航班 */
+      flBoardError = true; flBoardErrorAt = new Date();
+      if(!flBoardData || !flBoardData.length || flBoardKey !== key){
+        var snap2 = snapLoad("snap-fl-board:" + key);
+        if(snap2 && snap2.data && Array.isArray(snap2.data.rows) && snap2.data.rows.length){
+          flBoardData = snap2.data.rows; flBoardKey = key;
+          flFetchedAt = new Date(snap2.at); flSnapAt = snap2.at;
+        }else{
+          flBoardData = null; flFetchedAt = null; flSnapAt = null;
+        }
+      }else if(flFetchedAt && !flSnapAt){
+        flSnapAt = flFetchedAt.getTime(); /* 目前顯示的即上次資料 */
+      }
+      renderFlBoard();
+      if(Date.now() - flEmptyRetryAt > 50*1000){
+        flEmptyRetryAt = Date.now();
+        setTimeout(function(){
+          if(flTabActive && flAirport + "|" + flDir === key) fetchFlBoard(false);
+        }, 10000);
+      }
+      return;
+    }
     flChanged = {};
     if(flPrevKey === key && flPrevSigs){
       rows.forEach(function(r){
@@ -4223,7 +4253,7 @@ function fetchFlBoard(blank){
     flChangedAt = new Date();
     flFetchedAt = flValidDate(data && data.fetchedAt) || new Date();
     flBoardData = rows; flBoardKey = key; flBoardError = false; flBoardErrorAt = null; flSnapAt = null;
-    snapSave("snap-fl-board:" + key, {rows:rows});
+    if(rows.length) snapSave("snap-fl-board:" + key, {rows:rows}); /* 空看板不存快照，避免離線顯示被空資料污染 */
     flUpdateTrackedInfo(rows); /* 追蹤航班的櫃台／登機門／轉盤同步存起來，離線看得到 */
     renderFlBoard();
   }).catch(function(e){
@@ -4231,7 +4261,7 @@ function fetchFlBoard(blank){
     flBoardError = true; flBoardErrorAt = new Date();
     if(!flBoardData || flBoardKey !== key){
       var snap = snapLoad("snap-fl-board:" + key);
-      if(snap && snap.data && Array.isArray(snap.data.rows)){
+      if(snap && snap.data && Array.isArray(snap.data.rows) && snap.data.rows.length){
         flBoardData = snap.data.rows; flBoardKey = key;
         flFetchedAt = new Date(snap.at); flSnapAt = snap.at;
       }
