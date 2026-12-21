@@ -69,18 +69,25 @@ a{color:var(--accent)}
   padding:12px 14px 10px;
 }
 .tabbar-inner{
-  max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
+  max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;
   background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow);
 }
 .tab{
-  min-height:60px;border:0;border-radius:11px;background:transparent;color:var(--muted);
-  font-size:15.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:60px;min-width:0;border:0;border-radius:11px;background:transparent;color:var(--muted);
+  font-size:15.5px;font-weight:700;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   padding:7px 2px;-webkit-tap-highlight-color:transparent;
 }
 .tab svg{width:22px;height:22px;flex:none}
 .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 .tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (max-width:420px){ .tab{font-size:13.5px} .tab svg{width:19px;height:19px} }
+/* 六個分頁：手機寬縮小一號，四字標籤（颱風追蹤／中國大陸）不重疊、不溢出，高度維持可點 */
+@media (max-width:480px){
+  .tabbar{padding-left:10px;padding-right:10px}
+  .tabbar-inner{gap:4px;padding:5px}
+  .tab{font-size:12.5px;min-height:56px;padding:6px 1px;gap:1px}
+  .tab svg{width:18px;height:18px}
+}
+@media (max-width:360px){ .tab{font-size:11.5px} .tab svg{width:17px;height:17px} }
 
 .panel{display:none}
 .panel.active{display:block}
@@ -350,13 +357,9 @@ html[data-theme="dark"] .fl-delay{color:#ff9d94}
 .fl-recent-del{border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:800;padding:7px 11px 7px 3px;min-height:38px;-webkit-tap-highlight-color:transparent}
 .fl-recent-clear{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:700;text-decoration:underline;padding:8px 4px;min-height:38px}
 .fl-recent-go:focus-visible,.fl-recent-del:focus-visible,.fl-recent-clear:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-/* ---- 頁尾：設定／更新日誌 ---- */
-.foot-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
-.foot-tool{min-height:42px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 18px;font-size:14.5px;font-weight:800;-webkit-tap-highlight-color:transparent}
-.foot-tool[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
-.foot-tool:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.foot-panel{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:12px 14px;text-align:left}
-.foot-panel[hidden]{display:none}
+/* ---- 設定分頁／更新日誌 ---- */
+.set-version{font-size:15px;font-weight:800;margin:0 0 4px}
+.set-version-sub{font-size:13.5px;color:var(--muted);margin:0 0 10px}
 .set-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
 .set-row:last-child{border-bottom:0}
 .set-label{flex:1 1 128px;font-size:14.5px;font-weight:800}
@@ -427,6 +430,10 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
     <button class="tab" role="tab" id="tab-flights" aria-controls="panel-flights" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
       航班
+    </button>
+    <button class="tab" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      設定
     </button>
   </div>
 </nav>
@@ -705,16 +712,12 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
   <div class="note info"><b>國際航班查詢</b><br>國外機場的登機門／行李轉盤查詢，等 AirLabs 開通後加入；目前先看台灣端看板與即時飛機地圖。</div>
 </section>
 
-<!-- ============ 來源與限制 ============ -->
-<footer class="card" style="padding:13px 16px">
-  <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 社群資料、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
-  <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-21 09:21（台北時間）· 原型 v15 飛機地圖改搜尋單一班機、詳情卡加出發／抵達時間與飛機資料、飛機圖示精細化、預定路線經過飛機位置</div>
-  <div class="foot-tools">
-    <button class="foot-tool" id="set-toggle" type="button" aria-expanded="false" aria-controls="set-panel">設定</button>
-    <button class="foot-tool" id="log-toggle" type="button" aria-expanded="false" aria-controls="log-panel">更新日誌</button>
-  </div>
-  <div class="foot-panel" id="set-panel" hidden>
+<!-- ============ 設定 ============ -->
+<section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings">
+  <h1>設定</h1>
+  <p class="sub">只存在這支手機，改完立即生效（預設分頁下次開啟生效）。</p>
+
+  <div class="card">
     <div class="set-row">
       <span class="set-label">開啟時預設分頁<small>下次開啟時生效</small></span>
       <select class="set-select" id="set-tab" aria-label="開啟時預設分頁">
@@ -754,8 +757,12 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
       <button class="set-clear" id="set-clear-recent" type="button">清除最近搜尋</button>
     </div>
   </div>
-  <div class="foot-panel" id="log-panel" hidden>
+
+  <div class="card">
+    <p class="set-version">版本 2026-12-21 09:26（台北時間）· 原型 v16</p>
+    <p class="set-version-sub">設定改第六分頁（航班右邊）、頁尾只留來源與版本</p>
     <ul class="changelog">
+      <li><b>v16 · 2026-12-21</b>　設定改成第六個分頁，放在「航班」右邊（齒輪圖示）；原頁尾設定／更新日誌展開區移除，設定內容、版本號與更新日誌搬到設定分頁，頁尾只留來源與版本。六個分頁在手機寬縮小一號，不擠不重疊。</li>
       <li><b>v15 · 2026-12-21</b>　即時飛機地圖改搜尋制：地圖上方搜尋航班號（如 CI123、JX32），只顯示該班機一架並自動置中，含過去軌跡（實線）、預定路線（虛線）與詳情卡；沒搜尋時只顯示底圖與提示，不再一開就滿圖飛機。最近搜尋 5 筆與機場看板搜尋共用同一份紀錄，兩邊都可快速點按。呼號自動轉換比對（如 CI123＝CAL123、B78782＝UIA8782）；找不到明說可能還沒起飛、已落地或不在台灣周邊，每 30 秒自動再查，按「清除」回到無飛機地圖。詳情卡新增出發／抵達時間（表定／預計／實際，台灣機場看板資料，延誤標紅；國外端時間未公布不猜）、註冊號（機尾編號）、完整機型、營運者與飛機照片；機齡目前免費來源未公布，待 AirLabs 開通後補。地圖飛機圖示換精細俯視客機剪影（後掠翼、引擎、尾翼），搜尋班機放大＋紅圈標示。修正預定路線虛線沒經過飛機位置（如釜山→芽莊直線壓中國沿岸）：改畫起點→飛機目前位置→終點兩段弧，位置更新時同步重畫。</li>
       <li><b>v14 · 2026-12-21</b>　航班地圖點飛機顯示過去軌跡（實線，開啟頁面後記錄）與預定路線（虛線大圓弧，標起訖機場），點空白／關閉詳情卡路線消失；中國大陸地圖換 Natural Earth 真實海岸線＋省界、漸層海洋（與颱風圖同等級），城市標籤重疊自動換位；修正四張地圖一指拖曳誤變縮放（一指只平移、雙指距離變化超過門檻才縮放）；設定新增外觀（跟隨系統／淺色／深色）；標題改「天氣&amp;航班」並內嵌圖示，供獨立網址與加入主畫面。</li>
       <li><b>v13 · 2026-12-21</b>　搜尋航班號保留最近 5 筆快速點按；機場中文名全部排查補齊（函館等）；頁尾新增設定（預設分頁／機場／中國城市／字體大小）與更新日誌。</li>
@@ -766,6 +773,13 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
       <li><b>v8 · 2026-12-21</b>　中國大陸城市選單（46 城、記住上次選擇）；颱風／地震／中國地圖可縮放拖曳；颱風地圖換真實海岸線；說明文字精簡。</li>
     </ul>
   </div>
+</section>
+
+<!-- ============ 來源與限制 ============ -->
+<footer class="card" style="padding:13px 16px">
+  <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 社群資料、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
+  <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
+  <div class="version">版本 2026-12-21 09:26（台北時間）· 原型 v16</div>
 </footer>
 
 </div>
@@ -4947,7 +4961,7 @@ function flRecentMaybeAdd(){
   renderFlRecent();
 })();
 
-/* ---------- 頁尾設定／更新日誌：只存這支手機，改完立即生效 ---------- */
+/* ---------- 設定分頁：只存這支手機，改完立即生效 ---------- */
 function syncSettingsSelects(){
   var ap = document.getElementById("set-airport");
   if(ap && ap.options.length) ap.value = flAirport;
@@ -4957,16 +4971,6 @@ function syncSettingsSelects(){
 (function initSettings(){
   function store(k, v){ try{ if(window.localStorage) localStorage.setItem(k, v); }catch(e){} }
   function read(k){ try{ return window.localStorage && localStorage.getItem(k); }catch(e){ return null; } }
-  /* 展開／收起 */
-  [["set-toggle","set-panel"],["log-toggle","log-panel"]].forEach(function(pair){
-    var btn = document.getElementById(pair[0]), panel = document.getElementById(pair[1]);
-    if(!btn || !panel) return;
-    btn.addEventListener("click", function(){
-      var open = panel.hidden;
-      panel.hidden = !open;
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  });
   /* 預設分頁：下次開啟生效；這次開啟先套用上次存的 */
   var tabSel = document.getElementById("set-tab");
   var savedTab = read("ui-default-tab");
@@ -5044,8 +5048,9 @@ function syncSettingsSelects(){
     clearBtn.textContent = "已清除";
     setTimeout(function(){ clearBtn.textContent = "清除最近搜尋"; }, 1600);
   });
-  /* 開啟時套用預設分頁（氣象是預設，不用切） */
-  if(savedTab && savedTab !== "daily"){
+  /* 開啟時套用預設分頁（氣象是預設，不用切；設定本身不當預設） */
+  if(savedTab && savedTab !== "daily" && savedTab !== "settings" &&
+     tabSel && tabSel.querySelector('option[value="' + savedTab + '"]')){
     var tab = document.getElementById("tab-" + savedTab);
     if(tab) selectTab(tab);
   }
