@@ -360,6 +360,27 @@ html[data-theme="dark"] .fl-delay{color:#ff9d94}
 .fl-recent-del{border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:800;padding:7px 11px 7px 3px;min-height:38px;-webkit-tap-highlight-color:transparent}
 .fl-recent-clear{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:700;text-decoration:underline;padding:8px 4px;min-height:38px}
 .fl-recent-go:focus-visible,.fl-recent-del:focus-visible,.fl-recent-clear:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+/* ---- 桃機商家餐廳 ---- */
+.shop-filters{margin-top:12px}
+.shop-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.shop-filter-label{flex:none;font-size:13px;font-weight:800;color:var(--muted);min-width:34px}
+.shop-chip{min-height:40px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:800;-webkit-tap-highlight-color:transparent}
+.shop-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.shop-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.shop-count{font-size:13.5px;color:var(--muted);margin:12px 0 4px}
+.shop-list{list-style:none;margin:0;padding:0}
+.shop-item{border-bottom:1px solid var(--line)}
+.shop-item:last-child{border-bottom:0}
+.shop-link{display:block;padding:11px 2px;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.shop-link:active{background:var(--accent-soft)}
+.shop-name{font-size:16px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+.shop-cat{display:inline-block;vertical-align:2px;margin-left:7px;font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.shop-meta{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.5;overflow-wrap:anywhere}
+.shop-loc{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:0 7px;margin:2px 4px 0 0;font-weight:700;color:var(--ink);white-space:nowrap}
+.shop-map-hint{display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-top:4px}
+.shop-more{width:100%;min-height:46px;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font-size:15px;font-weight:800}
+.fl-map-info{margin-top:10px;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.65}
+.fl-map-info[hidden]{display:none}
 /* ---- 設定分頁／更新日誌 ---- */
 .set-version{font-size:15px;font-weight:800;margin:0 0 4px}
 .set-version-sub{font-size:13.5px;color:var(--muted);margin:0 0 10px}
@@ -750,7 +771,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <!-- ============ 航班 ============ -->
 <section class="panel" id="panel-flights" role="tabpanel" aria-labelledby="tab-flights">
   <h1>航班</h1>
-  <p class="sub">即時飛機地圖（點標題展開，搜尋航班號只顯示該班機）與台灣機場出發／抵達看板。登機門、行李轉盤、時間或狀態變更會標示「已變更」；點看板每列的鈴鐺可追蹤航班，安卓 App 會通知報到櫃台／登機門／行李轉盤。以航空公司與機場公告為準。</p>
+  <p class="sub">即時飛機地圖（點標題展開，搜尋航班號只顯示該班機，地圖可全球拖曳縮放）、台灣機場出發／抵達看板與桃園機場商家餐廳。登機門、行李轉盤、時間或狀態變更會標示「已變更」；點看板每列的鈴鐺可追蹤航班，安卓 App 會通知報到櫃台／登機門／行李轉盤。以航空公司與機場公告為準。</p>
 
   <div class="card fl-tracked" id="fl-tracked" hidden aria-label="追蹤中的航班"></div>
 
@@ -764,7 +785,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
         <button class="fl-map-clear-btn" id="fl-map-clear-btn" type="button" hidden>清除</button>
       </div>
       <div class="fl-recent" id="fl-map-recent" hidden></div>
-      <div class="src" style="margin-top:10px">搜尋後地圖只顯示該班機：一指拖曳移動、雙指縮放，點飛機看過去軌跡（實線）、預定路線（虛線）與出發／抵達時間</div>
+      <div class="src" style="margin-top:10px">搜尋後地圖只顯示該班機並自動置中：一指拖曳可滑到全球、雙指縮放（縮到全球、放大到機場），點飛機看過去軌跡（實線）、預定路線（虛線）與出發／抵達時間</div>
     <div class="mapwrap" style="margin-top:12px">
       <div class="mapbox pz-box" id="fl-map"></div>
       <div class="map-tools map-tools-row">
@@ -775,6 +796,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
       </div>
     </div>
       <div class="src" id="fl-planes-status" style="margin-top:10px" aria-live="polite">搜尋航班號顯示班機位置</div>
+      <div class="fl-map-info" id="fl-map-info" hidden aria-live="polite"></div>
       <div class="note warn fl-stale" id="fl-planes-stale" hidden aria-live="polite"></div>
     </div>
   </div>
@@ -795,6 +817,43 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
     <div class="src" id="fl-board-status" style="margin-top:10px">切到航班分頁時更新看板…</div>
     <div class="note warn fl-stale" id="fl-board-stale" hidden aria-live="polite"></div>
     <div id="fl-board"><div class="loading">切到航班分頁時更新看板…</div></div>
+  </div>
+
+  <div class="card">
+    <button class="forecast-btn" id="route-toggle" type="button" aria-expanded="false" aria-controls="route-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="26" r="3"/><circle cx="26" cy="6" r="3"/><path d="M8.5 23.5 C14 18, 18 14, 23.5 8.5" stroke-dasharray="3.5 3.5"/></svg><span class="fb-label"><span class="fb-main">航線查詢</span><span class="fb-place">選台灣機場與對方機場，看今天／明天全部航班</span></span><span class="fb-hint">點開看</span><span class="fb-chev" aria-hidden="true">▾</span></button>
+    <div id="route-panel" hidden>
+      <div class="shop-filter-row" style="margin-top:12px">
+        <span class="shop-filter-label">方向</span>
+        <button class="shop-chip" id="route-dir-dep" type="button" aria-pressed="true">台灣出發</button>
+        <button class="shop-chip" id="route-dir-arr" type="button" aria-pressed="false">抵達台灣</button>
+        <span class="shop-filter-label" style="margin-left:8px">日期</span>
+        <button class="shop-chip" id="route-day-0" type="button" aria-pressed="true">今天</button>
+        <button class="shop-chip" id="route-day-1" type="button" aria-pressed="false">明天</button>
+      </div>
+      <label class="fl-search-label" for="route-tw">台灣機場</label>
+      <select class="set-select" id="route-tw" style="width:100%" aria-label="台灣機場"></select>
+      <label class="fl-search-label" for="route-other" id="route-other-label">抵達機場</label>
+      <select class="set-select" id="route-other" style="width:100%" aria-label="對方機場"></select>
+      <div class="row-between" style="margin-top:12px">
+        <span class="src" id="route-status" aria-live="polite">點開後載入看板…</span>
+        <button class="refresh" id="route-refresh" type="button">重新整理</button>
+      </div>
+      <div id="route-list"></div>
+      <p class="src" style="margin:12px 0 0">航線航班由交通部 TDX 機場看板篩選（今天與明天），狀態標籤為統一白話，標「推估」者依時間推估、非官方公告。以航空公司與機場公告為準。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <button class="forecast-btn" id="shop-toggle" type="button" aria-expanded="false" aria-controls="shop-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 L7 4 H25 L27 11"/><path d="M5 11 a3.6 3.6 0 0 0 7.2 0 a3.6 3.6 0 0 0 7.3 0 a3.6 3.6 0 0 0 7.5 0"/><path d="M7 17 V28 H25 V17"/><path d="M12.5 28 V21 H19.5 V28"/></svg><span class="fb-label"><span class="fb-main">桃機商家餐廳</span><span class="fb-place">第一／第二航廈，點店家開官方室內地圖</span></span><span class="fb-hint">點開看</span><span class="fb-chev" aria-hidden="true">▾</span></button>
+    <div id="shop-panel" hidden>
+      <label class="fl-search-label" for="shop-search" style="margin-top:12px">搜尋店名</label>
+      <input class="fl-search-input" id="shop-search" type="search" inputmode="search" placeholder="例：星巴克、免稅、7-11" autocomplete="off" spellcheck="false">
+      <div class="shop-filters" id="shop-filters"></div>
+      <p class="shop-count" id="shop-count" aria-live="polite"></p>
+      <ul class="shop-list" id="shop-list"></ul>
+      <button class="shop-more" id="shop-more" type="button" hidden>顯示更多</button>
+      <p class="src" style="margin:12px 0 0">點店家會開啟桃園機場官方室內地圖（新分頁），在地圖搜尋店名即可看樓層平面圖位置。資料來源：桃園國際機場，2026-12-21 整理，以官方目錄為準。</p>
+    </div>
   </div>
 
   <div class="note info"><b>國際航班查詢</b><br>國外機場的登機門／行李轉盤查詢，等 AirLabs 開通後加入；目前先看台灣端看板與即時飛機地圖。</div>
@@ -847,9 +906,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-21 12:04（台北時間）· 原型 v24</p>
-    <p class="set-version-sub">修機場看板偶爾顯示 0 班</p>
+    <p class="set-version">版本 2026-12-21 12:53（台北時間）· 原型 v25</p>
+    <p class="set-version-sub">桃機商家餐廳、飛機地圖全球拖曳、狀態標籤統一、航線查詢</p>
     <ul class="changelog">
+      <li><b>v25 · 2026-12-21</b>　航班分頁新增「桃機商家餐廳」：桃園機場官方目錄 240 家（餐飲 77／購物 73／服務 90）內嵌清單，可依類別、航廈 T1/T2、樓層、區域（出發／抵達／非管制）篩選與關鍵字搜尋，顯示營業時間、電話與據點位置，點店家開官方室內地圖看樓層平面圖（資料來源：桃園國際機場，2026-12-21 整理，以官方目錄為準）。飛機地圖改全球圖：世界海岸線底圖（Mercator），一指拖曳可滑到全球、雙指縮放從全球到機場，搜尋班機自動置中該機／框整條路線，「回全圖」有搜尋回路線、沒搜尋回全球；手動拖過地圖後位置更新不再搶地圖。查位置不再卡在「正在查詢」：顯示已查秒數與查詢進度、單次查詢 15 秒逾時換備援，查詢期間先顯示看板資訊（起訖／時間／狀態／航廈登機門）；查不到位置先對照看板，已抵達直接顯示「已抵達時間・航廈・登機門／行李轉盤」、未起飛顯示預計起飛時間。看板狀態標籤統一白話：TDX 的出發／已飛統一「已出發」、已到／抵達統一「已抵達」、延誤／延遲統一「延誤」，只剩未出發／登機中／已出發／延誤／取消／已抵達（抵達端未抵達／即將抵達）；官方只給準時等籠統狀態時依時間推估並標明：起飛前 40–10 分鐘「登機中（推估）」、最後 10 分鐘「即將起飛（推估）」、表定已過未出發「延誤（推估）」、抵達前 30 分鐘起「即將抵達（推估）」，官方狀態優先、推估都標明。新增「航線查詢」：選台灣機場、方向（台灣出發／抵達台灣）、對方機場與日期（今天／明天），列該航線全部航班（時間／狀態／航廈／登機門／追蹤鈕），由 TDX 看板篩選。</li>
       <li><b>v24 · 2026-12-21</b>　緊急修正機場看板偶爾整板顯示「共 0 班」：資料來源暫時異常回空資料時，舊版會直接覆蓋成空看板。現在異常空結果不會覆蓋上次好資料、也不存空的離線快照，會標示更新失敗並自動重抓；看板時段改只用表定時間判斷，跨午夜（如下午看隔天凌晨班次）照常顯示。</li>
       <li><b>v23 · 2026-12-21</b>　中國大陸地圖縮放／拖曳卡頓修正（颱風／地震／飛機地圖同步）：舊版手指每移動一次就全圖重算標籤碰撞＋重寫全部標籤，雙指還算兩遍；改成手勢中只搬整張地圖、放手才校正標籤大小與碰撞，並用畫面更新節流合併。看板每列三行都不換行：航班號＋航空公司＋logo 永遠同行，名稱太長（馬來西亞航空、荷蘭皇家航空等）名稱與 logo 一起縮小、最後才省略；路線長地名先縮字級；航廈＋追蹤同行不掉行。離線快照：看板、台灣天氣、中國天氣最後成功資料存手機，飛航模式開啟先顯示上次資料並明標「離線顯示上次資料・更新時間」，不空白；追蹤清單直接顯示航廈／櫃台／登機門／行李轉盤與更新時間，離線看得到。整遍檢查六分頁（淺色／深色、標準／特大字體）：修設定外觀按鈕特大字體被擠切、縣市／城市小卡文字換行。</li>
       <li><b>v22 · 2026-12-21</b>　航班追蹤通知：機場看板每列加「追蹤」鈴鐺按鈕（航廈徽章旁），點按追蹤／取消，追蹤中鈴鐺實心＋主色底。追蹤清單顯示在航班分頁上方（航班號＋起訖＋表定時間，可取消），存這支手機、昨天以前的自動清除。安卓 App 會在背景查看板：起飛前通知航班號、報到櫃台與登機門（登機門／櫃台變更再通知一次），抵達後通知行李轉盤；iPhone／瀏覽器沒有通知，僅記錄清單（清單下方有小字說明）。</li>
@@ -873,9 +933,9 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 
 <!-- ============ 來源與限制 ============ -->
 <footer class="card" style="padding:13px 16px">
-  <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 社群資料、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
+  <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 等社群資料（多來源備援）、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。桃機商家：桃園國際機場官方目錄（2026-12-21 整理），位置以官方室內地圖為準。世界海岸線：Natural Earth（簡化）。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-21 12:04（台北時間）· 原型 v24</div>
+  <div class="version">版本 2026-12-21 12:53（台北時間）· 原型 v25</div>
 </footer>
 
 </div>
@@ -1041,11 +1101,14 @@ var pzViews = {
   "ty-map": {scale:1, tx:0, ty:0, w:456, h:420, max:8},
   "eq-map": {scale:1, tx:0, ty:0, w:450, h:630, max:6},
   "cn-map": {scale:1, tx:0, ty:0, w:450, h:412, max:6},
-  "fl-map": {scale:1, tx:0, ty:0, w:456, h:420, max:20} /* 班機圖可能框到整條長程路線，放大上限拉高 */
+  "fl-map": {scale:1, tx:0, ty:0, w:456, h:420, max:20, min:0.03, freePan:true}
+  /* 飛機地圖是全球圖：min/max 依目前投影比例動態更新（flSyncPzLimits），
+     可縮小到全球、放大到機場；freePan 平移不限範圍，放手 bake 回投影 */
 };
 var pzPendingCenter = null; /* 按定位 icon 時尚未定位：定位成功後置中這張圖 */
 function pzClamp(v){
-  v.scale = Math.max(1, Math.min(v.max, v.scale));
+  v.scale = Math.max(v.min || 1, Math.min(v.max, v.scale));
+  if(v.freePan) return; /* 全球圖平移不限，放手由 flBakeView 收斂經緯度 */
   var m = 80;
   v.tx = Math.max(v.w - v.scale*v.w - m, Math.min(m, v.tx));
   v.ty = Math.max(v.h - v.scale*v.h - m, Math.min(m, v.ty));
@@ -1108,12 +1171,14 @@ function pzGestureEnd(id){
   pzGesturing[id] = false;
   clearTimeout(pzSettleTimer[id]);
   if(pzRaf[id]){ cancelAnimationFrame(pzRaf[id]); pzRaf[id] = 0; }
+  /* 飛機地圖：手勢 transform 寫回投影並重畫全球底圖（標籤／格線依新比例） */
+  if(id === "fl-map" && typeof flBakeView === "function"){ flBakeView(); return; }
   pzApplyNow(id, false); /* 放手立即校正標籤大小／分級／碰撞 */
 }
 function pzZoomAt(id, px, py, factor){
   var v = pzViews[id];
   if(!v) return;
-  var ns = Math.max(1, Math.min(v.max, v.scale * factor));
+  var ns = Math.max(v.min || 1, Math.min(v.max, v.scale * factor));
   var ratio = ns / v.scale;
   v.tx = px - (px - v.tx) * ratio;
   v.ty = py - (py - v.ty) * ratio;
@@ -1604,9 +1669,9 @@ function snapWxTrim(list){
       precipitation_probability:h.precipitation_probability || [], weather_code:h.weather_code || []}};
   });
 }
-function fetchJSON(url){
+function fetchJSON(url, timeoutMs){
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ctrl.abort();}, 20000) : null;
+  var timer = ctrl ? setTimeout(function(){ctrl.abort();}, timeoutMs || 20000) : null;
   return fetch(url, ctrl ? {signal:ctrl.signal} : {}).then(function(r){
     if(timer) clearTimeout(timer);
     if(!r.ok) throw new Error("HTTP " + r.status);
@@ -1660,31 +1725,29 @@ function centerMapOnMe(id){
       : myTaiwanXY();
     pzCenter(id, txy[0], txy[1], 2.8);
   }else if(id === "fl-map"){
-    var fxy = flProject(myPos.lng, myPos.lat);
-    if(fxy[0] < 24 || fxy[0] > 432 || fxy[1] < 64 || fxy[1] > 396){
-      /* 我的位置不在目前視野（班機在國外、視野已擴大）：框住我＋班機（或台灣） */
-      var pts = [{lon:myPos.lng, lat:myPos.lat}];
-      if(typeof flMapMatch !== "undefined" && flMapMatch && flMapMatch.plane)
-        pts.push({lon:flMapMatch.plane.lon, lat:flMapMatch.plane.lat});
-      else pts.push({lon:121, lat:23.8});
-      flFitFlightMap(pts);
-      renderFlightMap();
-      fxy = flProject(myPos.lng, myPos.lat);
-      pzCenter(id, fxy[0], fxy[1], 1.6);
-    }else{
-      /* 放大到約台灣框的細節程度（視野越寬、倍率越高） */
-      pzCenter(id, fxy[0], fxy[1],
-        Math.max(1.6, Math.min(8, 45/flView.sx)));
-    }
+    /* 全球圖：直接把視野置中到我的位置（目前比台灣框寬就放大到台灣框程度） */
+    flCenterViewOn(myPos.lng, myPos.lat, Math.max(flView.sx, 456/11));
+    renderFlightMap();
   }
 }
 [["ty-locate-map","ty-map"],["eq-locate-map","eq-map"],["cn-locate-map","cn-map"],["fl-locate-map","fl-map"]].forEach(function(pair){
   var btn = document.getElementById(pair[0]);
   if(btn) btn.addEventListener("click", function(){ centerMapOnMe(pair[1]); });
 });
-[["ty-home-map","ty-map"],["eq-home-map","eq-map"],["cn-home-map","cn-map"],["fl-home-map","fl-map"]].forEach(function(pair){
+[["ty-home-map","ty-map"],["eq-home-map","eq-map"],["cn-home-map","cn-map"]].forEach(function(pair){
   var btn = document.getElementById(pair[0]);
   if(btn) btn.addEventListener("click", function(){ pzHome(pair[1]); });
+});
+/* 飛機地圖「回全圖」：有搜尋班機回完整路線視野，沒搜尋回全球視圖 */
+document.getElementById("fl-home-map").addEventListener("click", function(){
+  if(typeof flMapQuery !== "undefined" && flMapQuery &&
+     typeof flMapMatch !== "undefined" && flMapMatch && flMapMatch.plane){
+    flUserMovedMap = false;
+    flFitFlightMap(flFlightFitPoints(flMapMatch.plane));
+  }else{
+    flWorldView();
+  }
+  renderFlightMap();
 });
 [["ty-zoom-in","ty-map",1.5],["ty-zoom-out","ty-map",1/1.5],
  ["eq-zoom-in","eq-map",1.5],["eq-zoom-out","eq-map",1/1.5],
@@ -1695,6 +1758,8 @@ function centerMapOnMe(id){
     var v = pzViews[trio[1]];
     if(pzAnim[trio[1]]) cancelAnimationFrame(pzAnim[trio[1]]);
     pzZoomAt(trio[1], v.w/2, v.h/2, trio[2]);
+    /* 飛機地圖縮放鈕：立即 bake 回投影重畫（格線／標籤依新比例，縮到全球也行） */
+    if(trio[1] === "fl-map" && typeof flBakeView === "function") flBakeView();
   });
 });
 
@@ -4021,6 +4086,7 @@ var flMapOpen = false, flTabActive = false; /* 飛機地圖預設收合，展開
    flMapMatch 為目前比對到的飛機 {hex, callsign, how:"exact"|"callsign"|"tail", plane}；
    flMapAmbiguous 為尾數比對多架無法確定時的呼號清單。 */
 var flMapQuery = "", flMapMatch = null, flMapAmbiguous = null;
+var flMapSearching = false, flMapSearchStartedAt = 0, flMapSearchStage = "", flMapSearchTimer = null;
 var flMapCenteredFor = "", flMapSheetFor = ""; /* 已置中／已自動開詳情卡的「航班號|hex」，避免每 30 秒重複 */
 var flTimes = null; /* 搜尋班機的出發／抵達時間（台灣機場看板），見 flFetchTimes */
 var flAircraftCache = {}; /* hex -> adsbdb 飛機資料（註冊號／機型／營運者／照片）；undefined=查詢中，null=查不到 */
@@ -4113,10 +4179,52 @@ function flRemarkZh(r){
   /* 去掉英文尾巴只留中文：出發DEPARTED→出發、準時ON TIME→準時 */
   return String(r || "").replace(/[A-Za-z].*$/, "").replace(/[\s·・-]+$/, "").trim();
 }
-function flStatusClass(zh){
-  if(/取消/.test(zh)) return "bad";
-  if(/延誤|更改/.test(zh)) return "warn";
-  if(/準時|出發|已到|抵達|登機/.test(zh)) return "ok";
+/* 狀態標籤統一：TDX 原始寫法很多（出發／已飛、已到／抵達、延誤／延遲、
+   準時／時間更改／報到…，各機場不一），頁面只用一組白話標籤：
+   未出發／登機中／已出發／延誤／取消／已抵達（抵達端：未抵達／即將抵達）。
+   官方狀態優先；官方只給準時等籠統狀態時，依時間推估並標明（推估）：
+   起飛前 40–10 分鐘「登機中（推估）」、最後 10 分鐘「即將起飛（推估）」、
+   表定（或預計）已過未出發「延誤（推估）」（官方延誤才只寫「延誤」）、
+   抵達前 30 分鐘起「即將抵達（推估）」。dir: "Departure"/"Arrival"。 */
+function flStatusLabel(raw, dir, act, est, sched){
+  var zh = flRemarkZh(raw), dep = dir !== "Arrival", now = Date.now();
+  if(/取消/.test(zh)) return "取消";
+  if(/轉降|備降/.test(zh)) return "轉降";
+  if(act) return dep ? "已出發" : "已抵達";
+  if(zh === "已出發" || zh === "已抵達") return zh;
+  if(/^(出發|已飛|起飛|已起飛|離場)$/.test(zh)){
+    if(dep) return "已出發";
+    /* 抵達看板出現出發字樣：已在空中，交給抵達推估 */
+  }else if(/^(已到|抵達|到達|降落|已降落)$/.test(zh)){
+    return "已抵達";
+  }else if(/登機/.test(zh) && !/推估/.test(zh)){
+    return "登機中"; /* 官方登機／最後登機 */
+  }else if(/^(延誤|延遲|誤點)$/.test(zh)){
+    return "延誤"; /* 官方延誤 */
+  }else if(/報到/.test(zh)){
+    return dep ? "未出發" : "未抵達"; /* 官方報到中：還沒登機，不推估登機 */
+  }else if(zh && !/^(準時|時間更改|更改|提前|未定|預計|未出發|未抵達|登機中（推估）|即將起飛（推估）|即將抵達（推估）|延誤（推估）)$/.test(zh)){
+    return zh; /* 不認識的官方狀態原樣顯示，不藏資訊 */
+  }
+  /* 以下為依時間推估（官方籠統狀態或無狀態） */
+  if(!sched) return dep ? "未出發" : "未抵達";
+  var target = (est || sched).epoch;
+  if(dep){
+    if(now > target) return "延誤（推估）"; /* 表定／預計已過還沒出發 */
+    if(est && est.epoch - sched.epoch >= 15*60000) return "延誤（推估）";
+    if(now >= target - 10*60000) return "即將起飛（推估）";
+    if(now >= target - 40*60000) return "登機中（推估）";
+    return "未出發";
+  }
+  if(now >= target - 30*60000 && now <= target + 45*60000) return "即將抵達（推估）";
+  if(now > target + 45*60000) return "延誤（推估）";
+  if(est && est.epoch - sched.epoch >= 15*60000) return "延誤（推估）";
+  return "未抵達";
+}
+function flStatusClass(label){
+  if(/取消/.test(label)) return "bad";
+  if(/延誤|轉降/.test(label)) return "warn";
+  if(/登機中|即將起飛|即將抵達|已出發|已抵達/.test(label)) return "ok";
   return "";
 }
 function flAirportName(code){
@@ -4186,7 +4294,7 @@ function flNormalize(flights){
       other:(dep ? f.ArrivalAirportID : f.DepartureAirportID) || "",
       date:sched.date, schedIso:sched.iso,
       sched:sched, est:est, act:act,
-      remark:flRemarkZh(dep ? f.DepartureRemark : f.ArrivalRemark),
+      remark:flStatusLabel(dep ? f.DepartureRemark : f.ArrivalRemark, flDir, act, est, sched),
       terminal:String(f.Terminal || "").trim(),
       gate:String(f.Gate || "").trim(),
       baggage:String(f.BaggageClaim || "").trim(),
@@ -4271,8 +4379,9 @@ function fetchFlBoard(blank){
     renderFlBoard();
   });
 }
-function flRowHtml(r){
-  var dep = flDir === "Departure";
+function flRowHtml(r, airport, dir){
+  airport = airport || flAirport; dir = dir || flDir;
+  var dep = dir === "Departure";
   var timeHtml = '<span class="fl-sched">' + r.sched.hm + "</span>";
   if(r.act){
     timeHtml += '<span class="fl-act">實際 ' + r.act.hm + "</span>";
@@ -4280,8 +4389,8 @@ function flRowHtml(r){
     timeHtml += '<span class="fl-est' + (r.est.epoch < r.sched.epoch ? " early" : "") +
       '">預估 ' + r.est.hm + "</span>";
   }
-  var fromCode = dep ? flAirport : r.other;
-  var toCode = dep ? r.other : flAirport;
+  var fromCode = dep ? airport : r.other;
+  var toCode = dep ? r.other : airport;
   function routeEnd(code){
     var name = flAirportName(code);
     return '<span class="fl-route-end"><span class="fl-route-code">' + esc(code) + "</span>" +
@@ -4309,8 +4418,8 @@ function flRowHtml(r){
     var tCls = r.terminal === "1" ? " t1" : (r.terminal === "2" ? " t2" : "");
     meta = '<span class="fl-terminal' + tCls + '">航廈 ' + esc(r.terminal) + "</span>";
   }
-  meta += flTrackBtnHtml(r); /* 追蹤鈴鐺：點按追蹤／取消，安卓 App 通知櫃台／登機門／轉盤 */
-  var changed = !!flChanged[r.key];
+  meta += flTrackBtnHtml(r, airport, dir); /* 追蹤鈴鐺：點按追蹤／取消，安卓 App 通知櫃台／登機門／轉盤 */
+  var changed = airport === flAirport && dir === flDir && !!flChanged[r.key];
   var gateK = dep ? "登機門" : "行李轉盤";
   var gateV = dep ? r.gate : r.baggage;
   return '<div class="fl-row' + (changed ? " fl-changed" : "") + '">' +
@@ -4324,7 +4433,10 @@ function flRowHtml(r){
     '<div class="fl-gate"><span class="fl-gate-k">' + gateK + '</span>' +
     '<span class="fl-gate-v">' + esc(gateV || "—") + "</span>" +
     (dep && r.check ? '<span class="fl-check-k">報到櫃台</span><span class="fl-check-v">' + esc(r.check) + "</span>" : "") +
-    (r.remark ? '<span class="fl-status ' + flStatusClass(r.remark) + '">' + esc(r.remark) + "</span>" : "") +
+    (function(){
+      var label = flStatusLabel(r.remark, dir, r.act, r.est, r.sched);
+      return '<span class="fl-status ' + flStatusClass(label) + '">' + esc(label) + "</span>";
+    })() +
     "</div></div>";
 }
 function flBoardFilter(){
@@ -4474,10 +4586,11 @@ function flIsTracked(entry){
   var id = flTrackId(entry);
   return flTracked.some(function(t){ return flTrackId(t) === id; });
 }
-function flTrackEntryFromRow(r){
-  var dep = flDir === "Departure";
-  return {flight:r.flight, airport:flAirport, dir:flDir, date:r.date,
-          from:dep ? flAirport : r.other, to:dep ? r.other : flAirport,
+function flTrackEntryFromRow(r, airport, dir){
+  airport = airport || flAirport; dir = dir || flDir;
+  var dep = dir === "Departure";
+  return {flight:r.flight, airport:airport, dir:dir, date:r.date,
+          from:dep ? airport : r.other, to:dep ? r.other : airport,
           sched:r.schedIso,
           terminal:r.terminal || "", gate:r.gate || "", check:r.check || "",
           baggage:r.baggage || "", remark:r.remark || "", infoAt:Date.now()};
@@ -4504,13 +4617,13 @@ function flBellSvg(filled){
     '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
 }
-function flTrackBtnHtml(r){
-  var on = flIsTracked(flTrackEntryFromRow(r));
+function flTrackBtnHtml(r, airport, dir){
+  var on = flIsTracked(flTrackEntryFromRow(r, airport, dir));
   return '<button type="button" class="fl-track-btn' + (on ? " on" : "") +
     '" data-track-row="' + esc(r.key) + '" aria-pressed="' + (on ? "true" : "false") +
     '" aria-label="' + (on ? "取消追蹤 " : "追蹤 ") + esc(r.flight) +
     '" title="' + (on ? "取消追蹤"
-      : (flDir === "Departure" ? "追蹤這班，起飛前通知櫃台／登機門" : "追蹤這班，抵達後通知行李轉盤")) + '">' +
+      : ((dir || flDir) === "Departure" ? "追蹤這班，起飛前通知櫃台／登機門" : "追蹤這班，抵達後通知行李轉盤")) + '">' +
     flBellSvg(on) + "<span>" + (on ? "已追蹤" : "追蹤") + "</span></button>";
 }
 /* 追蹤清單小區（航班分頁上方）：航班號＋起訖＋表定時間，可取消；沒追蹤時整區隱藏 */
@@ -4625,24 +4738,507 @@ function renderFlBoard(){
   boardEl.innerHTML = html;
 }
 
-/* ---------- 即時飛機地圖（真實海岸線底圖 TY_COAST_PATH，涵蓋 100–160°E／0–45°N） ----------
-   預設框定台灣周邊；搜尋班機飛出此範圍（如 CI511 飛到中國上空）時，依飛機＋
-   起訖路線自動擴大視野（flFitFlightMap），中國／日本／東南亞都畫得出來，
-   不把飛機畫在圖外。清除搜尋／換搜尋回預設框定。 */
-var FL_VIEW_DEFAULT = {lng0:115.5, latTop:23.8 + 210/((456/11)*1.108), sx:456/11, sy:(456/11)*1.108};
-var flView = {lng0:FL_VIEW_DEFAULT.lng0, latTop:FL_VIEW_DEFAULT.latTop,
-              sx:FL_VIEW_DEFAULT.sx, sy:FL_VIEW_DEFAULT.sy};
-var flMapFittedFor = "", flMapRouteFittedFor = ""; /* 已自動框定的「航班號|hex」 */
-function flResetFlightView(){
-  flView = {lng0:FL_VIEW_DEFAULT.lng0, latTop:FL_VIEW_DEFAULT.latTop,
-            sx:FL_VIEW_DEFAULT.sx, sy:FL_VIEW_DEFAULT.sy};
-  var v = pzViews["fl-map"];
-  if(v){ v.scale = 1; v.tx = 0; v.ty = 0; }
-  flMapFittedFor = ""; flMapRouteFittedFor = "";
+/* ---------- 即時飛機地圖（全球底圖，Mercator 投影，可拖曳平移／縮放全球） ----------
+   底圖：Natural Earth 50m 陸地（東亞細、其他地區粗的自適應簡化，南極洲不畫），
+   座標 X=(經度+180)*100、Y=(180-Mercator緯度)*100，delta+varint+base64 內嵌，
+   首次畫圖時解碼成每環 path，畫圖只挑視野內的環。
+   手勢沿用 pz 系統做 transform 預覽，放手 flBakeView 把 transform 寫回
+   flView 投影並重畫（格線／標籤依新比例）；縮放範圍：全球（經度 360°）
+   到機場（經度約 0.35°）。預設框定台灣周邊；搜尋班機自動置中／框路線。 */
+var FL_WORLD_B64 =
+  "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";
+var flWorldRings = null; /* [{x0,x1,y0,y1,d}]，d 為 path 字串（*100 座標系） */
+function flWorldDecode(){
+  if(flWorldRings) return flWorldRings;
+  flWorldRings = [];
+  try{
+    var bin = atob(FL_WORLD_B64), pos = 0;
+    function rd(){
+      var n = 0, shift = 0, b;
+      do{ b = bin.charCodeAt(pos++); n |= (b & 127) << shift; shift += 7; }while(b & 128);
+      return (n & 1) ? -((n + 1) >> 1) : (n >> 1);
+    }
+    function rdu(){ /* 無號（環點數） */
+      var n = 0, shift = 0, b;
+      do{ b = bin.charCodeAt(pos++); n |= (b & 127) << shift; shift += 7; }while(b & 128);
+      return n;
+    }
+    while(pos < bin.length){
+      var count = rdu(), x = rd(), y = rd();
+      var x0 = x, x1 = x, y0 = y, y1 = y, d = "M" + x + " " + y;
+      for(var i = 1; i < count; i++){
+        x += rd(); y += rd();
+        if(x < x0) x0 = x; if(x > x1) x1 = x;
+        if(y < y0) y0 = y; if(y > y1) y1 = y;
+        d += "L" + x + " " + y;
+      }
+      flWorldRings.push({x0:x0, x1:x1, y0:y0, y1:y1, d:d + "Z"});
+    }
+  }catch(e){ flWorldRings = []; }
+  return flWorldRings;
 }
-function flViewIsDefault(){
-  return flView.sx === FL_VIEW_DEFAULT.sx && flView.lng0 === FL_VIEW_DEFAULT.lng0 &&
-         flView.latTop === FL_VIEW_DEFAULT.latTop;
+function flMerc(lat){
+  var c = Math.max(-85, Math.min(85, lat)) * Math.PI/180;
+  return Math.log(Math.tan(Math.PI/4 + c/2)) * 180/Math.PI;
+}
+var FL_SX_MIN = 456/360;      /* 縮到全球：經度 360° 全入圖 */
+var FL_SX_MAX = 456/0.35;     /* 放大到機場：經度約 0.35°（約 35 公里） */
+var FL_VIEW_DEFAULT = {lng0:115.5, mTop:flMerc(23.8) + 210/(456/11), sx:456/11};
+var flView = {lng0:FL_VIEW_DEFAULT.lng0, mTop:FL_VIEW_DEFAULT.mTop, sx:FL_VIEW_DEFAULT.sx};
+var flMapFittedFor = "", flMapRouteFittedFor = ""; /* 已自動框定的「航班號|hex」 */
+var flUserMovedMap = false; /* 使用者手動拖曳／縮放後，位置更新不再搶地圖 */
+function flSyncPzLimits(){
+  var v = pzViews["fl-map"];
+  if(!v) return;
+  v.scale = 1; v.tx = 0; v.ty = 0;
+  v.min = FL_SX_MIN/flView.sx;
+  v.max = FL_SX_MAX/flView.sx;
+}
+function flClampView(){
+  flView.sx = Math.max(FL_SX_MIN, Math.min(FL_SX_MAX, flView.sx));
+  /* 經度中心收斂到 -180..180，平移繞地球一圈也回到同一張圖 */
+  var center = flView.lng0 + 228/flView.sx;
+  center = ((center + 540) % 360) - 180;
+  flView.lng0 = center - 228/flView.sx;
+  /* 緯度：Mercator 上下界 ±180，視野比世界高時置中 */
+  var mSpan = 420/flView.sx;
+  if(mSpan >= 360) flView.mTop = 180;
+  else flView.mTop = Math.max(-180 + mSpan, Math.min(180, flView.mTop));
+}
+function flResetFlightView(){
+  flView = {lng0:FL_VIEW_DEFAULT.lng0, mTop:FL_VIEW_DEFAULT.mTop, sx:FL_VIEW_DEFAULT.sx};
+  flSyncPzLimits();
+  flMapFittedFor = ""; flMapRouteFittedFor = ""; flUserMovedMap = false;
+}
+function flWorldView(){
+  /* 全球視圖：經度 360° 全入圖，中心經度 150°E（切點在大西洋，美洲／亞洲都完整） */
+  flView = {lng0:150 - 180, mTop:180, sx:FL_SX_MIN};
+  flClampView();
+  flSyncPzLimits();
+  flUserMovedMap = false;
+}
+function flCenterViewOn(lon, lat, sx){
+  flView = {lng0:lon - 228/sx, mTop:flMerc(lat) + 210/sx, sx:sx};
+  flClampView();
+  flSyncPzLimits();
+  flUserMovedMap = false;
+}
+/* 手勢放手：把 pz transform（scale/tx/ty）寫回投影，重畫底圖。
+   螢幕 X = tx + scale*(經度-lng0)*sx = (經度-lng0')*sx'，餘類推。 */
+function flBakeView(){
+  var v = pzViews["fl-map"];
+  if(!v) return;
+  if(v.scale === 1 && v.tx === 0 && v.ty === 0){ pzApplyNow("fl-map", false); return; }
+  var nsx = flView.sx * v.scale;
+  flView = {
+    lng0: flView.lng0 - v.tx/nsx,
+    mTop: flView.mTop + v.ty/nsx,
+    sx: nsx
+  };
+  flClampView();
+  flSyncPzLimits();
+  flUserMovedMap = true;
+  renderFlightMap();
 }
 /* 經度展開到參考經度 ±180° 內：跨換日線航線（往美洲）連續畫，不跳回地圖另一邊 */
 function flUnwrapLon(lon, ref){
@@ -4654,45 +5250,72 @@ function flUnwrapLon(lon, ref){
 function flProject(lng, lat){
   var center = flView.lng0 + 228/flView.sx;
   return [(flUnwrapLon(lng, center) - flView.lng0) * flView.sx,
-          (flView.latTop - lat) * flView.sy];
+          (flView.mTop - flMerc(lat)) * flView.sx];
 }
 function flLandSvg(){
-  var svg = "";
-  var scaleX = flView.sx/10, scaleY = flView.sy/10;
-  /* 海岸線座標系 x=(lng-100)*10；視野跨換日線時補畫 ±360° 的副本 */
-  [-360, 0, 360].forEach(function(shift){
-    var tx = flView.sx*(100 + shift - flView.lng0), ty = flView.sy*(flView.latTop - 45);
-    if(tx + 600*scaleX < -60 || tx > 516) return;
+  var svg = "", sx = flView.sx;
+  var lngSpan = 456/sx, mSpan = 420/sx;
+  /* 世界海岸線：只畫視野內的環；視野跨換日線時補畫 ±360° 副本。
+     環座標 X=(經度+180)*100、Y=(180-Mercator緯度)*100 */
+  var rings = flWorldDecode();
+  var vx0 = (flView.lng0 + 180) * 100, vx1 = vx0 + lngSpan * 100;
+  var vy0 = (180 - flView.mTop) * 100, vy1 = vy0 + mSpan * 100;
+  [-36000, 0, 36000].forEach(function(shift){
+    var d = "";
+    for(var i = 0; i < rings.length; i++){
+      var r = rings[i];
+      if(r.x1 + shift < vx0 - 200 || r.x0 + shift > vx1 + 200 ||
+         r.y1 < vy0 - 200 || r.y0 > vy1 + 200) continue;
+      d += r.d;
+    }
+    if(!d) return;
+    var tx = sx * (-180 - flView.lng0) + shift/100 * sx;
+    var ty = sx * (flView.mTop - 180);
     svg += '<g transform="translate(' + tx.toFixed(1) + " " + ty.toFixed(1) + ") scale(" +
-      scaleX.toFixed(4) + " " + scaleY.toFixed(4) + ')">' +
-      '<path d="' + TY_COAST_PATH + '" fill="var(--ty-land)" stroke="var(--ty-coast)" stroke-width="' +
-      (1.05/scaleX).toFixed(2) + '" stroke-linejoin="round" fill-rule="evenodd"/></g>';
+      (sx/100).toFixed(5) + ')"><path d="' + d +
+      '" fill="var(--ty-land)" stroke="var(--ty-coast)" stroke-width="' +
+      (105/sx).toFixed(1) + '" stroke-linejoin="round" fill-rule="evenodd"/></g>';
   });
-  /* 經緯格線：間距依視野範圍調整 */
-  var lngSpan = 456/flView.sx, latSpan = 420/flView.sy;
-  var step = lngSpan > 70 ? 20 : lngSpan > 34 ? 10 : lngSpan > 16 ? 5 : 2;
+  /* 經緯格線：間距依視野範圍調整（全球 30° 到機場 0.1°） */
+  var step = lngSpan > 170 ? 30 : lngSpan > 70 ? 20 : lngSpan > 34 ? 10 :
+             lngSpan > 16 ? 5 : lngSpan > 7 ? 2 : lngSpan > 3.5 ? 1 :
+             lngSpan > 1.4 ? 0.5 : lngSpan > 0.7 ? 0.2 : 0.1;
+  function fmtDeg(v){
+    var a = Math.abs(Math.round(v * 10) / 10);
+    return (a % 1 === 0) ? String(a) : a.toFixed(1);
+  }
   for(var lng = Math.ceil(flView.lng0/step)*step; lng <= flView.lng0 + lngSpan; lng += step){
-    var gx = (lng - flView.lng0) * flView.sx;
+    var gx = (lng - flView.lng0) * sx;
     var norm = ((lng + 540) % 360) - 180;
-    var lngLabel = norm === 0 ? "0°" : Math.abs(norm) + "°" + (norm > 0 ? "E" : "W");
+    var lngLabel = norm === 0 ? "0°" : fmtDeg(norm) + "°" + (norm > 0 ? "E" : "W");
     svg += '<line x1="' + gx.toFixed(0) + '" y1="0" x2="' + gx.toFixed(0) + '" y2="420" stroke="var(--ink)" stroke-width="1" opacity="0.14" vector-effect="non-scaling-stroke"/>';
     if(gx < 424)
       svg += '<g class="pz-keep" data-pz-x="' + gx.toFixed(0) + '" data-pz-y="13"><text x="' + (gx+3).toFixed(0) +
         '" y="13" font-size="10.5" font-weight="700" fill="var(--ty-label)" opacity="0.75">' + lngLabel + "</text></g>";
   }
-  var latBottom = flView.latTop - latSpan;
-  for(var lat = Math.ceil(latBottom/step)*step; lat <= flView.latTop; lat += step){
-    if(lat > 85 || lat < -85) continue;
-    var gy = (flView.latTop - lat) * flView.sy;
-    var latLabel = lat === 0 ? "0°" : Math.abs(lat) + "°" + (lat > 0 ? "N" : "S");
+  for(var lat = Math.ceil(-80/step)*step; lat <= 80; lat += step){
+    var gy = (flView.mTop - flMerc(lat)) * sx;
+    if(gy < -4 || gy > 424) continue;
+    var latLabel = lat === 0 ? "0°" : fmtDeg(lat) + "°" + (lat > 0 ? "N" : "S");
     svg += '<line x1="0" y1="' + gy.toFixed(0) + '" x2="456" y2="' + gy.toFixed(0) + '" stroke="var(--ink)" stroke-width="1" opacity="0.14" vector-effect="non-scaling-stroke"/>' +
       '<g class="pz-keep" data-pz-x="8" data-pz-y="' + gy.toFixed(0) + '"><text x="8" y="' + (gy-4).toFixed(0) +
       '" font-size="10.5" font-weight="700" fill="var(--ty-label)" opacity="0.75">' + latLabel + "</text></g>";
   }
-  /* 地區標籤：只畫視野內的（預設台灣框只會出現中國／台灣） */
-  [["中國",117.6,27.7],["台灣",123.8,23.7],["日本",138.2,37.8],["韓國",129.6,36.2],
-   ["菲律賓",124.8,13.2],["越南",106.8,16.2],["泰國",101.2,15.6],["馬來西亞",102.2,4.5]
-  ].forEach(function(lab){
+  /* 地區標籤分級：全球看洲／洋，區域看大國，近看東亞國家；只畫視野內的 */
+  var labels = [
+    /* [名稱, 經度, 緯度, 最大經度跨度] */
+    ["太平洋",-155,2,999],["太平洋",168,-18,999],["大西洋",-32,12,999],
+    ["印度洋",82,-24,999],["北美洲",-102,46,999],["南美洲",-60,-14,999],
+    ["歐洲",14,50,999],["非洲",20,6,999],["亞洲",88,47,999],["大洋洲",140,-27,999],
+    ["美國",-98,39,170],["加拿大",-106,57,170],["墨西哥",-102,23,120],
+    ["巴西",-52,-11,170],["俄羅斯",95,62,170],["澳洲",134,-25,170],
+    ["印度",79,22,120],["中國",106,33,90],["日本",138.2,37.8,90],
+    ["韓國",129.6,36.2,60],["台灣",123.8,23.7,60],["菲律賓",122,13.2,60],
+    ["越南",106.8,16.2,60],["泰國",101.2,15.6,60],["馬來西亞",102.2,4.5,60],
+    ["印尼",113,-2.5,90],["英國",-2,53.5,60],["法國",2.5,47,60],["德國",10.4,51,60]
+  ];
+  labels.forEach(function(lab){
+    if(lngSpan > lab[3]) return;
     var xy = flProject(lab[1], lab[2]);
     if(xy[0] < 26 || xy[0] > 430 || xy[1] < 26 || xy[1] > 404) return;
     svg += '<g class="pz-keep" data-pz-x="' + xy[0].toFixed(0) + '" data-pz-y="' + xy[1].toFixed(0) + '">' +
@@ -4700,16 +5323,19 @@ function flLandSvg(){
       '" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ty-label)" opacity="0.92" stroke="var(--ty-label-halo)" stroke-width="3" paint-order="stroke">' +
       lab[0] + "</text></g>";
   });
-  /* 台灣機場小點＋代碼（視野外不畫） */
-  FL_AIRPORTS.forEach(function(a){
+  /* 台灣機場小點＋代碼（視野太寬時收起，避免擠成一團） */
+  if(lngSpan <= 90) FL_AIRPORTS.forEach(function(a){
     var xy = flProject(a[2], a[3]);
     if(xy[0] < -16 || xy[0] > 472 || xy[1] < -16 || xy[1] > 436) return;
     svg += '<g class="pz-keep" data-pz-x="' + xy[0].toFixed(1) + '" data-pz-y="' + xy[1].toFixed(1) + '">' +
       '<circle cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) +
       '" r="2.8" fill="var(--ink)" stroke="#ffffff" stroke-width="1.2"/>' +
-      '<text x="' + (xy[0] + a[4]).toFixed(1) + '" y="' + (xy[1] + a[5]).toFixed(1) +
-      '" text-anchor="' + a[6] + '" font-size="10.5" font-weight="800" fill="var(--ty-label)" stroke="var(--ty-label-halo)" stroke-width="3" paint-order="stroke">' +
-      a[0] + "</text></g>";
+      (lngSpan <= 40
+        ? '<text x="' + (xy[0] + a[4]).toFixed(1) + '" y="' + (xy[1] + a[5]).toFixed(1) +
+          '" text-anchor="' + a[6] + '" font-size="10.5" font-weight="800" fill="var(--ty-label)" stroke="var(--ty-label-halo)" stroke-width="3" paint-order="stroke">' +
+          a[0] + "</text>"
+        : "") +
+      "</g>";
   });
   return svg;
 }
@@ -4999,8 +5625,7 @@ function flSelectedRouteSvg(){
   return [lines, labels];
 }
 /* 自動框定視野：同時看得到飛機與起訖路線。起訖已知時含整條預定路線弧線；
-   未知時先含飛機＋台灣，起訖查到後再框一次（flEnsureRoute）。
-   全部點都在預設台灣框內就不動視野，維持原本置中放大體驗。回傳視野是否改變。 */
+   未知時先含飛機＋台灣，起訖查到後再框一次（flEnsureRoute）。 */
 function flFlightFitPoints(p){
   var pts = [{lon:p.lon, lat:p.lat}];
   var callsign = String(p.flight || "").trim().toUpperCase();
@@ -5019,40 +5644,30 @@ function flFlightFitPoints(p){
 }
 function flFitFlightMap(points){
   if(!points || !points.length) return false;
-  var d = FL_VIEW_DEFAULT;
-  var allInDefault = points.every(function(pt){
-    var lon = flUnwrapLon(pt.lon, 121);
-    return lon >= d.lng0 + 0.4 && lon <= d.lng0 + 456/d.sx - 0.4 &&
-           pt.lat <= d.latTop - 0.4 && pt.lat >= d.latTop - 420/d.sy + 0.4;
-  });
-  if(allInDefault){
-    if(flViewIsDefault()) return false;
-    flResetFlightView();
-    return true;
-  }
   var ref = points[0].lon;
-  var minLon = 1e9, maxLon = -1e9, minLat = 1e9, maxLat = -1e9;
+  var minLon = 1e9, maxLon = -1e9, minM = 1e9, maxM = -1e9;
   points.forEach(function(pt){
     var lon = flUnwrapLon(pt.lon, ref);
+    var m = flMerc(pt.lat);
     minLon = Math.min(minLon, lon); maxLon = Math.max(maxLon, lon);
-    minLat = Math.min(minLat, pt.lat); maxLat = Math.max(maxLat, pt.lat);
+    minM = Math.min(minM, m); maxM = Math.max(maxM, m);
   });
   var lonSpan = (maxLon - minLon) + Math.max(4, (maxLon - minLon) * 0.28);
-  var latSpan = (maxLat - minLat) + Math.max(4, (maxLat - minLat) * 0.28);
-  /* 高度扣掉右上工具列約 56px，中心下移 28px，起訖標籤不被工具列壓住 */
-  var sx = Math.min(456/lonSpan, 364/(latSpan * 1.108));
-  sx = Math.max(2.4, Math.min(FL_VIEW_DEFAULT.sx, sx));
-  var sy = sx * 1.108;
-  var latTop = (minLat + maxLat)/2 + 238/sy;
-  if(latTop > 88) latTop = 88;
-  if(latTop - 420/sy < -88) latTop = -88 + 420/sy;
-  flView = {lng0:(minLon + maxLon)/2 - 228/sx, latTop:latTop, sx:sx, sy:sy};
-  var v = pzViews["fl-map"];
-  if(v){ v.scale = 1; v.tx = 0; v.ty = 0; }
+  var mSpan = (maxM - minM) + Math.max(4, (maxM - minM) * 0.28);
+  /* 高度扣掉右上工具列約 56px，中心下移，起訖標籤不被工具列壓住；
+     框路線不放大超過經度 5°，短程也看得到周邊脈絡 */
+  var sx = Math.min(456/lonSpan, 364/mSpan);
+  sx = Math.max(FL_SX_MIN, Math.min(456/5, sx));
+  flView = {lng0:(minLon + maxLon)/2 - 228/sx,
+            mTop:(minM + maxM)/2 + 238/sx, sx:sx};
+  flClampView();
+  flSyncPzLimits();
+  flUserMovedMap = false;
   return true;
 }
 /* 清除地圖搜尋：回到無飛機狀態（只剩底圖＋提示），停止抓飛機位置 */
 function clearFlMapSearch(){
+  flMapSearchProgressStop();
   flMapQuery = ""; flMapMatch = null; flMapAmbiguous = null;
   flSelectedHex = null; flSheetHex = null;
   flMapCenteredFor = ""; flMapSheetFor = ""; flTimes = null;
@@ -5078,7 +5693,7 @@ function searchFlMapFlight(raw){
   flMapQuery = no; flMapMatch = null; flMapAmbiguous = null;
   flSelectedHex = null; flMapCenteredFor = ""; flMapSheetFor = "";
   flPlanes = null; flPlanesAt = null; flPlanesError = false; flPlanesBusy = false; flPlanesErrorAt = null;
-  flResetFlightView(); /* 先回台灣框定，找到後依飛機位置自動擴大視野 */
+  flResetFlightView(); /* 先回台灣框定，找到後自動置中該機／框路線 */
   var input = document.getElementById("fl-map-search");
   if(input) input.value = no;
   var clearBtn = document.getElementById("fl-map-clear-btn");
@@ -5122,10 +5737,88 @@ function renderFlightMap(){
   flPlanesVisible = planes.length;
   updateFlPlanesStatus();
 }
+/* 看板摘要：查位置期間先給使用者看板資訊（起訖／時間／狀態／航廈登機門），
+   查不到位置時也對照看板說明（已抵達／未起飛），不只說找不到。
+   資料來自 flTimes（台灣機場 TDX 看板）；沒有就回 null，不猜。 */
+function flBoardSummary(){
+  var t = flTimes;
+  if(!flMapQuery || !t || t.flight !== flMapQuery || (!t.dep && !t.arr)) return null;
+  var dep = t.dep, arr = t.arr;
+  var depSched = dep && flParseLocal(dep.ScheduleDepartureTime);
+  var depEst = dep && flParseLocal(dep.EstimatedDepartureTime);
+  var depAct = dep && flParseLocal(dep.ActualDepartureTime);
+  var arrSched = arr && flParseLocal(arr.ScheduleArrivalTime);
+  var arrEst = arr && flParseLocal(arr.EstimatedArrivalTime);
+  var arrAct = arr && flParseLocal(arr.ActualArrivalTime);
+  var from = t.depAp || (dep && dep.DepartureAirportID) || "";
+  var to = t.arrAp || (arr && arr.ArrivalAirportID) || "";
+  var route = (from && to)
+    ? from + (flAirportName(from) ? " " + flAirportName(from) : "") + " → " +
+      to + (flAirportName(to) ? " " + flAirportName(to) : "")
+    : "";
+  var cancelled = /取消/.test(flRemarkZh(dep && dep.DepartureRemark)) ||
+                  /取消/.test(flRemarkZh(arr && arr.ArrivalRemark));
+  var parts = [];
+  if(cancelled){
+    parts.push("已取消");
+  }else if(arrAct){
+    parts.push("已抵達 " + arrAct.hm);
+    if(arr.Terminal) parts.push("航廈 " + String(arr.Terminal).trim());
+    if(arr.Gate) parts.push("登機門 " + String(arr.Gate).trim());
+    if(arr.BaggageClaim) parts.push("行李轉盤 " + String(arr.BaggageClaim).trim());
+  }else if(depAct){
+    parts.push("已出發 " + depAct.hm);
+    var eta = arrEst || arrSched;
+    if(eta) parts.push("預計抵達 " + eta.hm);
+    if(arr && arr.Terminal) parts.push("抵達航廈 " + String(arr.Terminal).trim());
+    if(arr && arr.BaggageClaim) parts.push("行李轉盤 " + String(arr.BaggageClaim).trim());
+  }else if(dep){
+    var label = flStatusLabel(dep.DepartureRemark, "Departure", depAct, depEst, depSched);
+    parts.push(label);
+    var etd = depEst || depSched;
+    if(etd) parts.push((depEst && depSched && depEst.hm !== depSched.hm ? "預計起飛 " : "表定起飛 ") + etd.hm);
+    if(dep.Terminal) parts.push("航廈 " + String(dep.Terminal).trim());
+    if(dep.CheckCounter) parts.push("報到櫃台 " + String(dep.CheckCounter).trim());
+    if(dep.Gate) parts.push("登機門 " + String(dep.Gate).trim());
+  }else if(arr){
+    var alabel = flStatusLabel(arr.ArrivalRemark, "Arrival", arrAct, arrEst, arrSched);
+    parts.push(alabel);
+    var eta2 = arrEst || arrSched;
+    if(eta2) parts.push("預計抵達 " + eta2.hm);
+    if(arr.Terminal) parts.push("航廈 " + String(arr.Terminal).trim());
+    if(arr.BaggageClaim) parts.push("行李轉盤 " + String(arr.BaggageClaim).trim());
+  }
+  return {route:route, text:parts.join("・"), arrived:!!arrAct, departed:!!depAct,
+          cancelled:cancelled};
+}
+/* 地圖下方看板資訊框：查詢中／查不到時顯示，位置找到就收起（詳情卡有完整資訊） */
+function renderFlMapInfo(){
+  var el = document.getElementById("fl-map-info");
+  if(!el) return;
+  if(!flMapQuery || flMapMatch){ el.hidden = true; el.innerHTML = ""; return; }
+  var sum = flBoardSummary();
+  var t = flTimes;
+  if(sum){
+    el.innerHTML = "<b>" + esc(flMapQuery) + (sum.route ? "　" + esc(sum.route) : "") +
+      "</b><br>" + esc(sum.text) + "<br>" + flTimesHtml() +
+      '<span class="src">看板資訊：交通部 TDX（台北時間），以航空公司／機場公告為準。</span>';
+    el.hidden = false;
+  }else if(t && t.flight === flMapQuery && t.loading){
+    el.innerHTML = "看板資訊查詢中…";
+    el.hidden = false;
+  }else if(t && t.flight === flMapQuery && !t.loading){
+    el.innerHTML = "台灣機場看板找不到 " + esc(flMapQuery) +
+      "（可能不在今天看板範圍，或為共掛班號）。";
+    el.hidden = false;
+  }else{
+    el.hidden = true; el.innerHTML = "";
+  }
+}
 /* 飛機地圖狀態行＋過舊／錯誤警告：定時檢查也呼叫這裡，不重畫地圖 */
 function updateFlPlanesStatus(){
   var statusEl = document.getElementById("fl-planes-status");
   if(!statusEl) return;
+  renderFlMapInfo();
   if(!flMapQuery){
     flUpdateStaleBanner("fl-planes-stale", null, null, "舊位置", "航空公司／機場公告");
     statusEl.textContent = "搜尋航班號顯示班機位置";
@@ -5134,13 +5827,23 @@ function updateFlPlanesStatus(){
   flUpdateStaleBanner("fl-planes-stale", flPlanes ? flPlanesAt : null,
     flPlanesError ? flPlanesErrorAt : null, "舊位置", "航空公司／機場公告");
   var atText = flPlanesAt ? flHmTaipei(flPlanesAt, true) : "—";
+  var sum = flBoardSummary();
+  var sumText = sum ? "看板：" + sum.text + "。" : "";
+  if(flMapSearching && !flMapMatch){
+    /* 查詢中：顯示已查秒數與進度，看板資訊在下方資訊框先給看，不卡在「正在查詢」 */
+    var secs = Math.max(0, Math.round((Date.now() - flMapSearchStartedAt) / 1000));
+    statusEl.textContent = "正在查詢 " + flMapQuery + " 的即時位置…（已查 " + secs + " 秒" +
+      (flMapSearchStage ? "，" + flMapSearchStage : "") + "）" +
+      (secs >= 8 ? "位置來源回應較慢，先看下方看板資訊。" : "") + sumText;
+    return;
+  }
   if(!flPlanes){
     statusEl.textContent = flPlanesBusy
-      ? "位置資料暫時忙碌，30 秒後自動再查。"
+      ? "位置資料暫時忙碌，30 秒後自動再查。" + sumText
       : flPlanesError
-      ? "拿不到飛機位置（adsb.lol 連不上），不顯示假位置。更新失敗：" +
-        flHmTaipei(flPlanesErrorAt || new Date(), true) + "（台北時間）。請確認網路，每 30 秒自動再查。"
-      : "正在查詢 " + flMapQuery + " 的即時位置…";
+      ? "拿不到飛機位置（位置來源連不上），不顯示假位置。更新失敗：" +
+        flHmTaipei(flPlanesErrorAt || new Date(), true) + "（台北時間）。請確認網路，每 30 秒自動再查。" + sumText
+      : "正在查詢 " + flMapQuery + " 的即時位置…" + sumText;
     return;
   }
   var tail = " · 資料更新時間 " + atText + "（台北時間）" +
@@ -5162,13 +5865,38 @@ function updateFlPlanesStatus(){
       "），請確認航空公司代碼或輸入完整呼號再查。每 30 秒自動再查" + tail;
   }else if(flPlanesError){
     /* 查詢失敗（忙碌／連不上）不說找不到，避免誤判班機沒飛 */
-    statusEl.textContent = flPlanesBusy
+    statusEl.textContent = (flPlanesBusy
       ? "位置資料暫時忙碌，30 秒後自動再查。"
-      : "拿不到飛機位置（連不上），不顯示假位置。每 30 秒自動再查。";
+      : "拿不到飛機位置（連不上），不顯示假位置。每 30 秒自動再查。") + sumText;
+  }else if(sum && sum.arrived){
+    statusEl.textContent = flMapQuery + " " + sum.text +
+      "，已落地所以沒有即時位置。每 30 秒自動再查" + tail;
+  }else if(sum && sum.cancelled){
+    statusEl.textContent = flMapQuery + " 已取消，沒有即時位置。每 30 秒自動再查" + tail;
+  }else if(sum && !sum.departed){
+    statusEl.textContent = flMapQuery + " 還沒起飛（" + sum.text +
+      "），起飛後才有即時位置。每 30 秒自動再查" + tail;
   }else{
     statusEl.textContent = "目前找不到 " + flMapQuery +
-      " 的即時位置（可能還沒起飛、已落地，或訊號覆蓋不到）。每 30 秒自動再查" + tail;
+      " 的即時位置（訊號覆蓋不到該空域）。" + sumText + "每 30 秒自動再查" + tail;
   }
+}
+function flMapSearchProgressStart(){
+  flMapSearching = true;
+  flMapSearchStartedAt = Date.now();
+  if(flMapSearchTimer) clearInterval(flMapSearchTimer);
+  flMapSearchTimer = setInterval(function(){
+    if(!flMapSearching || !flMapQuery){
+      clearInterval(flMapSearchTimer); flMapSearchTimer = null; return;
+    }
+    updateFlPlanesStatus(); /* 每秒更新已查秒數 */
+  }, 1000);
+  updateFlPlanesStatus();
+}
+function flMapSearchProgressStop(){
+  flMapSearching = false;
+  flMapSearchStage = "";
+  if(flMapSearchTimer){ clearInterval(flMapSearchTimer); flMapSearchTimer = null; }
 }
 /* 搜尋班機的呼號候選：已知航空公司先查 ICAO 呼號（CI511->CAL511），
    再查航班號本身（少數飛機以 IATA 形式廣播）；未知代碼只查輸入本身。 */
@@ -5204,6 +5932,7 @@ function flPlanesFetchedAt(data){
 function fetchFlPlanes(){
   if(!flMapOpen || !flMapQuery) return; /* 地圖收合或沒搜尋班機時不抓飛機位置 */
   flPlanesStarted = true;
+  if(!flMapMatch) flMapSearchProgressStart(); /* 沒找到前顯示進度＋看板資訊 */
   var token = ++flPlanesFetchToken, queryAtStart = flMapQuery;
   var prevPlanes = flPlanes; /* 查詢失敗時恢復舊位置顯示並標舊資料 */
   var candidates = flCallsignCandidates();
@@ -5211,7 +5940,11 @@ function fetchFlPlanes(){
   function stillCurrent(){ return token === flPlanesFetchToken && queryAtStart === flMapQuery; }
   function tryCandidate(i){
     if(i >= candidates.length){ finishNoMatch(); return; }
-    fetchJSON(FL_PROXY + "/plane?callsign=" + encodeURIComponent(candidates[i]))
+    flMapSearchStage = candidates.length > 1
+      ? "第 " + (i + 1) + "/" + candidates.length + " 種呼號查詢中" : "位置查詢中";
+    updateFlPlanesStatus();
+    /* 代理循序查多個來源可能慢：單次查詢 15 秒逾時，逾時換下一種呼號／備援 */
+    fetchJSON(FL_PROXY + "/plane?callsign=" + encodeURIComponent(candidates[i]), 15000)
     .then(function(data){
       if(!stillCurrent()) return;
       if(data && data.error){ /* 代理忙碌如 {"error":"adsb 429"}，不算找不到 */
@@ -5236,7 +5969,9 @@ function fetchFlPlanes(){
     var q = flParseFlightNo(queryAtStart);
     var unknownPrefix = !!(q && !FL_ICAO[q.prefix]);
     if(!sawError && !unknownPrefix){ applyResult([], lastAt || new Date()); return; }
-    fetchJSON(FL_PROXY + "/planes?lat=23.8&lon=121&dist=250").then(function(data){
+    flMapSearchStage = "備援來源查詢中";
+    updateFlPlanesStatus();
+    fetchJSON(FL_PROXY + "/planes?lat=23.8&lon=121&dist=250", 10000).then(function(data){
       if(!stillCurrent()) return;
       var list = flPlaneListFromData(data);
       flPlanes = list; flMatchMapPlane();
@@ -5248,11 +5983,13 @@ function fetchFlPlanes(){
     });
   }
   function applyError(){
+    flMapSearchProgressStop();
     flPlanes = prevPlanes; flMatchMapPlane(); /* 恢復舊位置，狀態行標明舊資料 */
     flPlanesError = true; flPlanesBusy = sawBusy; flPlanesErrorAt = new Date();
     renderFlightMap();
   }
   function applyResult(list, at){
+    flMapSearchProgressStop();
     flPlanes = list;
     flPlanesAt = at;
     flPlanesError = false; flPlanesBusy = false; flPlanesErrorAt = null;
@@ -5263,13 +6000,20 @@ function fetchFlPlanes(){
       flEnsureRoute(flMapMatch.plane);
       flEnsureAircraft(flMapMatch.plane);
       flMaybeFetchTimesForRoute();
-      /* 首次找到自動框定飛機＋起訖路線；之後飛機飛出目前視野才再框，不搶地圖 */
+      /* 首次找到自動置中該機（起訖已知就框整條路線）；之後飛機飛出視野才再框。
+         使用者手動拖曳／縮放過地圖後，位置更新不再搶地圖。 */
       var fitKey = flMapQuery + "|" + (flMapMatch.hex || flMapMatch.callsign);
       var planeXy = flProject(flMapMatch.plane.lon, flMapMatch.plane.lat);
       var planeOutside = planeXy[0] < 24 || planeXy[0] > 432 ||
                          planeXy[1] < 64 || planeXy[1] > 396;
-      if(flMapFittedFor !== fitKey || planeOutside){
-        flFitFlightMap(flFlightFitPoints(flMapMatch.plane));
+      if(!flUserMovedMap && (flMapFittedFor !== fitKey || planeOutside)){
+        var callsign0 = String(flMapMatch.plane.flight || "").trim().toUpperCase();
+        if(flMapFittedFor !== fitKey && !flRouteCoords(flRouteCache[callsign0])){
+          /* 起訖還沒查到：先置中飛機（經度約 14° 視野），起訖查到再框路線 */
+          flCenterViewOn(flMapMatch.plane.lon, flMapMatch.plane.lat, 456/14);
+        }else{
+          flFitFlightMap(flFlightFitPoints(flMapMatch.plane));
+        }
         flMapFittedFor = fitKey;
       }
     }else{
@@ -5278,14 +6022,6 @@ function fetchFlPlanes(){
     renderFlightMap();
     if(flMapMatch){
       var key = flMapQuery + "|" + (flMapMatch.hex || flMapMatch.callsign);
-      if(flMapCenteredFor !== key){
-        flMapCenteredFor = key;
-        /* 台灣範圍內維持置中放大；已擴大視野框整條路線時不再放大，路線才看得全 */
-        if(flViewIsDefault()){
-          var xy = flProject(flMapMatch.plane.lon, flMapMatch.plane.lat);
-          pzCenter("fl-map", xy[0], xy[1], 2.6);
-        }
-      }
       if(flMapSheetFor !== key){
         flMapSheetFor = key;
         openPlaneSheet(flMapMatch.plane); /* 首次找到自動開詳情卡，關掉後不再重開 */
@@ -5293,10 +6029,17 @@ function fetchFlPlanes(){
         updatePlaneSheet(flMapMatch.plane); /* 詳情卡開著就同步更新數字 */
       }
     }else if(flSheetHex && !document.getElementById("county-sheet").hidden){
+      var sum2 = flBoardSummary();
       document.getElementById("sheet-body").innerHTML =
-        "目前找不到 " + esc(flMapQuery) + " 的即時位置（可能還沒起飛、已落地，或訊號覆蓋不到）。<br>" +
+        (sum2
+          ? esc(flMapQuery) + " " + esc(sum2.text) +
+            (sum2.arrived ? "，已落地所以沒有即時位置。" :
+             sum2.cancelled ? "，沒有即時位置。" :
+             !sum2.departed ? "，起飛後才有即時位置。" :
+             "，即時位置訊號覆蓋不到該空域。") + "<br>"
+          : "目前找不到 " + esc(flMapQuery) + " 的即時位置（可能還沒起飛、已落地，或訊號覆蓋不到）。<br>") +
         flTimesHtml() +
-        '<span class="src">位置：adsb.lol 社群資料，非官方；每 30 秒自動再查。</span>';
+        '<span class="src">位置：adsb.lol 等社群資料，非官方；每 30 秒自動再查。</span>';
     }
     /* 出發／抵達時間跟著刷新（預計時間會變）：有找到看板每 60 秒；
        找不到時看板整天同一份，5 分鐘再查一次就好，省流量 */
@@ -5329,7 +6072,7 @@ function flEnsureRoute(p){
         var inside = pts.every(function(xy){
           return xy[0] >= 28 && xy[0] <= 428 && xy[1] >= 66 && xy[1] <= 394;
         });
-        if(!inside) flFitFlightMap(flFlightFitPoints(flMapMatch.plane));
+        if(!inside && !flUserMovedMap) flFitFlightMap(flFlightFitPoints(flMapMatch.plane));
         flMapRouteFittedFor = routeKey;
       }
       renderFlightMap();
@@ -5455,6 +6198,7 @@ function flFindBoardEntry(flights, flight){
   return best;
 }
 function flRefreshPlaneSheet(){
+  updateFlPlanesStatus(); /* 看板資訊到齊：查詢中／查不到的狀態與資訊框同步 */
   if(flMapMatch && flSheetHex && flSheetHex === flMapMatch.hex &&
      !document.getElementById("county-sheet").hidden)
     updatePlaneSheet(flMapMatch.plane);
@@ -5473,7 +6217,7 @@ function flTimePart(label, sched, est, act, remark, extra){
   }
   var remarkHtml = "";
   if(remark){
-    remarkHtml = /取消/.test(remark)
+    remarkHtml = /取消|延誤/.test(remark)
       ? ' <span class="fl-delay">' + esc(remark) + "</span>"
       : "（" + esc(remark) + "）";
   }
@@ -5500,7 +6244,10 @@ function flTimesHtml(){
       flParseLocal(t.dep.ScheduleDepartureTime),
       flParseLocal(t.dep.EstimatedDepartureTime),
       flParseLocal(t.dep.ActualDepartureTime),
-      flRemarkZh(t.dep.DepartureRemark),
+      flStatusLabel(t.dep.DepartureRemark, "Departure",
+        flParseLocal(t.dep.ActualDepartureTime),
+        flParseLocal(t.dep.EstimatedDepartureTime),
+        flParseLocal(t.dep.ScheduleDepartureTime)),
       gate ? " · 登機門 <b>" + esc(gate) + "</b>" : "");
   }else if(t.depAp && !FL_TW_AIRPORTS[t.depAp]){
     var dn = flAirportName(t.depAp);
@@ -5516,7 +6263,10 @@ function flTimesHtml(){
       flParseLocal(t.arr.ScheduleArrivalTime),
       flParseLocal(t.arr.EstimatedArrivalTime),
       flParseLocal(t.arr.ActualArrivalTime),
-      flRemarkZh(t.arr.ArrivalRemark),
+      flStatusLabel(t.arr.ArrivalRemark, "Arrival",
+        flParseLocal(t.arr.ActualArrivalTime),
+        flParseLocal(t.arr.EstimatedArrivalTime),
+        flParseLocal(t.arr.ScheduleArrivalTime)),
       bag ? " · 行李轉盤 <b>" + esc(bag) + "</b>" : "");
   }else if(t.arrAp && !FL_TW_AIRPORTS[t.arrAp]){
     var an = flAirportName(t.arrAp);
@@ -5743,6 +6493,587 @@ function stopFlight(){
   renderFlightMap();
 })();
 
+
+
+/* ---------- 桃機商家餐廳（官方目錄整理，內嵌資料） ----------
+   資料來源：桃園國際機場，2026-12-21 整理，以官方目錄為準。
+   每筆：[名稱, 類別(0餐飲/1購物/2服務), 營業時間, 電話,
+          據點[[航廈1/2, 樓層, 區域(0出發/1抵達/2非管制), 該據點時間?, 該據點電話?],...],
+          多據點未展開時的據點數?]
+   點店家開官方室內地圖（新分頁），在地圖搜尋店名看樓層平面圖位置。 */
+var SHOP_CATS = ["餐飲", "購物", "服務"];
+var SHOP_AREAS = ["出發區", "抵達區", "非管制區"];
+var SHOP_DATA = [
+["7-11",0,"00:00~24:00","03-393-1733",[[1,"B1",2],[1,"B1",2,"00:00~24:00","03-393-2812"],[2,"5F",2,"00:00~24:00","03-393-2573"]]],
+["Bistro:D 畢卓樂地餐廳",0,"06:00~23:00","03-398-3266",[[1,"3F",0]]],
+["COMEBUYTEA",0,"11:00~21:00","03-383-4693",[[2,"B2",2]]],
+["COMEME 康蜜蛋塔",0,"06:00-22:00","03-398-3266",[[1,"3F",0]]],
+["D3 Bar",0,"06:00~23:00","03-383-3133＃258",[[2,"3F",0]]],
+["Gontran Cherrier",0,"06:00~20:00","03-398-3266",[[1,"3F",0]]],
+["hómee KITCHEN 好饗廚房",0,"05:00~23:00","0800-055-556",[[1,"3F",0,"05:00~23:00","03-398-3266"],[1,"3F",0]]],
+["hómee KITCHEN 好饗廚房",0,"06:00-23:00","03-393-1411",[[2,"4F",0]]],
+["Hómee RICE",0,"05:00-23:00","03-398-3266",[[1,"3F",0]]],
+["kafeD",0,"09:30-20:00","03-3932668",[[1,"1F",2]]],
+["L.E.A.F CAFÉ",0,"05:00-23:00","03-398-3266",[[1,"3F",0],[1,"3F",0,"00:00~24:00",""]]],
+["SUNMAI BAR",0,"06:00~23:00","03-398-3266",[[1,"3F",0]]],
+["VWI COFFEE BAR",0,"05:00~23:00","03-393-1411",[[2,"3F",0]]],
+["Wing Café",0,"00:00~24:00","",[[1,"3F",0],[2,"4F",0]]],
+["優豈餐飲拉麵自動販賣機",0,"00:00-24:00","03-398-3266",[[1,"3F",0]]],
+["SUBWAY",0,"09:30~21:00","",[[2,"B2",2],[1,"1F",2,"11:00~20:00(週四休)",""]]],
+["一之軒時尚烘焙",0,"05:00-21:30(不定期24小時營業)","03-398-9892",[[1,"B1",2,"05:00~21:30(不定期24小時營業)","03-398-9892"],[2,"B2",2,"06:00~21:30",""]]],
+["三商巧福",0,"09:30~21:30","",[[1,"B1",2]]],
+["上善豆家",0,"10:00-23:00","03-393-1411",[[2,"4F",0]]],
+["仕紳品麵",0,"05:00-22:00","03-383-3353",[[2,"4F",2]]],
+["全家",0,"00:00~24:00","03-409-1583",[[2,"5F",2]]],
+["夢咖啡",0,"05:00~23:00","03-275-4582",[[2,"1F",2]]],
+["誠盟燒臘點心",0,"07:00-20:00","03-275-4576",[[2,"1F",2]]],
+["小王煮瓜",0,"05:00~23:00","03-393-1411",[[2,"3F",0]]],
+["小南門",0,"06:00-22:00","03-393-2883",[[2,"B2",2]]],
+["小南門",0,"05:00~22:30","03-393-1778",[[2,"4F",0]]],
+["山海豆花",0,"06:30~22:00","0988-261-677",[[2,"4F",2]]],
+["老饕吃肉",0,"06:00-22:00","03-383-3353",[[2,"4F",2]]],
+["堡島",0,"06:00~22:00","03-383-3133#616",[[2,"3F",0]]],
+["好好吃大餛飩",0,"05:00~23:00","",[[2,"3F",0]]],
+["星巴克",0,"05:30~20:00","03-383-4802",[[1,"3F",2,"05:30~20:00(週六及週日05:30-19:00)","03-383-4802"],[2,"5F",2,"07:00~20:00","03-383-4150"],[2,"4F",2,"05:30-22:00","03-383-4320"],[2,"B2",2,"07:00~20:00","03-393-1121"],[2,"4F",0,"05:30~23:00","03-393-1720"],[2,"3F",0,"05:30~22:00","03-393-2403"]]],
+["樂沐糕餅舖",0,"00:00~24:00","",[[2,"3F",0],[1,"3F",0,"06:00~21:00","03-398-3266"]]],
+["烙張清真牛肉麵",0,"05:00~23:00","03-393-1411",[[2,"3F",0]]],
+["繼光香香雞",0,"07:00~23:00","",[[2,"3F",0],[2,"B2",2,"11:00~22:00",""],[1,"B1",2,"10:00~21:00",""]]],
+["興波咖啡",0,"05:00-22:00","03-3833133#261",[[2,"3F",0],[2,"4F",0,"05:00-21:00","03-383-3322"]]],
+["金仙滷肉飯",0,"00:00~24:00","",[[2,"3F",0],[2,"5F",2,"11:00~19:00",""]]],
+["阿城鵝肉",0,"06:00~22:30","03-393-1411",[[2,"3F",0]]],
+["雲象泰式餐廳",0,"06:00~22:30","",[[2,"3F",0]]],
+["饗牛 台灣牛肉麵家",0,"04:00~01:00","",[[2,"3F",0]]],
+["馬祖新村",0,"06:00~22:00","03-393-2610",[[2,"3F",0]]],
+["摩斯漢堡",0,"05:00~22:00","",[[2,"4F",0],[2,"4F",2,"06:00~22:00",""],[1,"3F",2,"05:30~21:00(不定期24小時營業)",""]]],
+["春水堂",0,"06:00~22:00","",[[2,"4F",0]]],
+["林東芳牛肉麵",0,"05:00~23:00","03-393-1411",[[2,"4F",0]]],
+["瑞記雞飯",0,"06:00~22:30","",[[2,"4F",0]]],
+["翰林茶棧",0,"06:00~22:00","",[[2,"4F",0]]],
+["翰林茶館",0,"10:00~20:00","",[[1,"3F",2]]],
+["老董牛肉麵",0,"05:00~22:30","03-398-3266",[[2,"4F",0],[1,"3F",0,"06:00~23:00","03-398-3266"]]],
+["萬芳冰室",0,"05:00~22:30","",[[2,"4F",0]]],
+["雙月",0,"06:00~23:00","",[[2,"4F",0]]],
+["麥當勞",0,"00:00~24:00","03-393-1598",[[2,"B2",2],[2,"4F",0,"06:00~23:00","03-393-1916"]]],
+["客意比薩．烤雞",0,"11:00~15:00 16:00~21:00","",[[2,"5F",2]]],
+["富山黑拉麵",0,"07:30~21:30","03-383-4387",[[2,"B2",2],[2,"5F",2,"10:30~19:30(週末10:00~20:00)",""]]],
+["溪仔邊烤肉飯",0,"11:00~14:30、15:30~19:00","",[[2,"5F",2]]],
+["誠屋拉麵",0,"11:00~15:00、17:00~21:00","",[[2,"5F",2]]],
+["漢堡王",0,"06:00~23:00","03-398-3266",[[1,"3F",0],[2,"4F",2,"06:00-21:00","03-398-9906"],[1,"B1",2,"05:45~21:00",""]]],
+["百八漁場桃機店",0,"07:30~21:30","0905-860-822",[[2,"4F",2]]],
+["皇家傳承",0,"07:00~21:00","",[[2,"4F",2,"07:00~21:00(週一至週日營業)",""],[2,"B2",2,"11:00~19:00(週一至週六營業)",""]]],
+["大師兄銷魂麵舖",0,"11:00~21:00","",[[2,"B2",2]]],
+["樂排隊 十全藥燉排骨",0,"10:00~20:00","",[[2,"B2",2]]],
+["洪祖師擔仔麵",0,"11:00~20:00","",[[2,"B2",2],[2,"3F",0,"06:00~22:30",""]]],
+["皇品珍、食饌、中華料理",0,"11:00~20:30","",[[2,"B2",2]]],
+["福勝亭",0,"11:00~21:00","",[[2,"B2",2]]],
+["米ALONE 個人燒肉",0,"11:00~21:00","",[[2,"B2",2]]],
+["義美見學餐廳",0,"07:00~21:00","",[[2,"B2",2]]],
+["航隅食堂 Airport Corner",0,"11:00~19:30","",[[2,"B2",2]]],
+["菘韓館",0,"11:00~21:00","",[[2,"B2",2]]],
+["蜀羊一碗小羊肉",0,"10:00~20:00","",[[2,"B2",2]]],
+["頂呱呱x功夫茶",0,"06:00~23:00","",[[1,"3F",0]]],
+["龜記",0,"06:00~22:00","03-398-3266",[[1,"3F",0]]],
+["台北中東料理坊",0,"07:00~19:30","",[[1,"B1",2]]],
+["壱力麵屋本舖",0,"10:00~20:30","",[[1,"B1",2]]],
+["日出茶太 Chatime",0,"10:00~21:00","",[[1,"B1",2]]],
+["果汁熊",0,"07:00-20:00","03-383-3500",[[1,"B1",2],[2,"B2",2,"07:00-17:00",""]]],
+["異饌小廚",0,"09:00~20:30(不定期24小時營業)","",[[1,"B1",2]]],
+["西雅圖",0,"07:00~20:00","",[[1,"B1",2]]],
+["韓讚閣",0,"09:30~21:30","03-383-3577",[[1,"B1",2]]],
+["VEGE CREEK 蔬河",0,"06:00~23:00","",[[2,"3F",0]]],
+["departure旅行趣",1,"09:00~20:00","03-393-1348",[[1,"3F",2]]],
+["ITravel",1,"06:00~20:00","03-2754596",[[2,"2F",2],[2,"3F",2,"05:00~23:00","03-275-4583"]]],
+["O36°C｜台灣好味館",1,"05:00~23:00","03-383-3440",[[1,"3F",2]]],
+["OLI設計師商店",1,"11:00~20:00","03-383-3440",[[1,"3F",2]]],
+["人氣土特產展銷專區",1,"06:00~22:00","03-393-1942",[[1,"3F",2]]],
+["三麗鷗商店",1,"06:00~23:00","03-393-1411",[[2,"3F",0]]],
+["大樹藥妝",1,"09:00~18:00","03-393-1881",[[1,"3F",2]]],
+["中華民國原住民及視障者就業發展協會",1,"08:00–23:00","03-383-4316",[[2,"4F",0]]],
+["原住民精藝品展售館",1,"06:00~22:00","03-393-2475",[[1,"3F",2]]],
+["飛機館",1,"11:30~18:30","03-383-3796",[[2,"5F",2]]],
+["青鳥旅行",1,"07:00-20:00","03-3833455",[[2,"2F",2],[1,"3F",2,"07:00-20:00","03-3989888"]]],
+["誠盟伴手禮大街-台灣尚好禮",1,"06:00~23:00","03-275-4592",[[2,"2F",2]]],
+["誠盟伴手禮大街-金品茶集",1,"07:00~20:00","03-275-4599",[[2,"2F",2]]],
+["誠盟伴手禮大街-手信坊",1,"07:00~21:00","03-275-4593",[[2,"2F",2]]],
+["誠盟伴手禮大街-糖村",1,"07:00~21:00","03-275-4579",[[2,"2F",2]]],
+["誠盟伴手禮大街-微熱山丘",1,"07:00~20:00","03-275-4591",[[2,"2F",2]]],
+["康是美(COSMED)",1,"07:00-21:00","03-393-2429",[[2,"5F",2],[2,"B1",2]]],
+["御奉",1,"09:00~18:00","03-383-3198",[[1,"3F",2]]],
+["郭元益",1,"07:00~20:00","03-398-2889",[[1,"3F",2]]],
+["台灣特色商品館",1,"05:00~23:00","03-383-3440",[[1,"3F",2]]],
+["漫遊台灣",1,"09:00~18:00","",[[1,"3F",2]]],
+["微熱山丘",1,"07:00~18:30","0972-762-850",[[1,"1F",2]]],
+["春上布丁蛋糕",1,"07:00-18:30","03-3982-220",[[1,"1F",2]]],
+["台灣菸酒",1,"07:30~19:30","03-383-3876",[[1,"3F",2],[1,"3F",0,"00:00~24:00","03-398-2413"],[1,"3F",0,"00:00~24:00","03-398-2414"],[1,"3F",1,"00:00~24:00","03-398-2697"],[1,"3F",1,"00:00~24:00","03-398-2698"]]],
+["Taiwan Top Brands",1,"06:00~22:00","03-383-4885",[[1,"3F",2]]],
+["台灣名品集",1,"06:00~22:00","03-393-2798",[],2],
+["Taiwanese Featured Products",1,"06:00~23:00","03-393-2527",[[1,"1F",2]]],
+["Taiwanese Souvenirs",1,"06:00~23:00","03-383-3239",[[1,"1F",2]]],
+["Travel Accessories",1,"06:00~19:00","03-383-3811",[[1,"1F",2]]],
+["Traveler's Boutique",1,"06:00-22:00","03-393-2432",[[1,"3F",2]]],
+["維格餅家",1,"07:00~20:00","03-398-3899",[[1,"3F",2]]],
+["義美伴手禮專賣店",1,"10:00~19:00","03-393-2920",[[2,"5F",2]]],
+["義美銘品館",1,"06:00-23:00","03-275-4581",[[2,"1F",2]]],
+["台中犂記",1,"07:00-20:00","03-2754598",[[2,"2F",2]]],
+["太陽堂老店",1,"09:30~18:00","",[[2,"5F",2]]],
+["唐舖子",1,"07:00-21:00","03-2754596",[[2,"2F",2]]],
+["桃禮記",1,"06:00~23:00","03-393-1411",[[2,"3F",0]]],
+["社團法人台灣盲人重建協會",1,"10:00–19:00","03-393-1057",[[2,"4F",0]]],
+["昇恆昌免稅商店- Ever Rich Jewelry",1,"06:00~23:30","0800-055-556",[[2,"3F",0],[1,"3F",0,"06:00~23:00","0800-055-556"]]],
+["昇恆昌免稅商店-美妝香氛",1,"06:00~23:00","0800-055-556",[[1,"3F",0],[1,"2F",1],[2,"3F",0]]],
+["昇恆昌免稅商店-童心館",1,"06:00~23:00","0800-055-556",[[1,"3F",1],[1,"3F",0]]],
+["昇恆昌免稅商店-ETERNITY世界時區",1,"06:00~23:00","0800-055-556",[[1,"3F",0]]],
+["昇恆昌免稅商店 - 悅讀書屋",1,"06:00~23:00","0800-055-556",[[1,"3F",0],[1,"3F",1],[1,"1F",0]]],
+["昇恆昌-博物館商店",1,"06:00~23:00","0800-055-556",[[1,"3F",0]]],
+["昇恆昌免稅商店-旅遊藥妝店",1,"06:00~23:00","0800-055-556",[[1,"3F",0],[2,"3F",0]]],
+["昇恆昌免稅商店-Powerport (3C專賣店)",1,"06:00~23:00","0800-055-556",[[1,"3F",0],[2,"3F",0]]],
+["昇恆昌免稅商店-台灣大道",1,"05:00~23:00","0800-055-556",[[2,"3F",0]]],
+["昇恆昌免稅商店-臺灣丰采館",1,"06:00~23:00","0800-055-556",[[1,"3F",1]]],
+["昇恆昌免稅商店-台灣好滋味",1,"06:00~23:00","0800-055-556",[[1,"3F",0],[1,"3F",1],[2,"3F",0,"06:00~23:30","0800-055-556"],[1,"3F",0,"06:00~23:30","0800-055-556"]]],
+["昇恆昌免稅商店-菸酒、巧克力",1,"06:00~23:00","0800-055-556",[[1,"3F",0],[1,"3F",1],[1,"3F",2],[1,"1F",1],[2,"3F",0,"06:00~23:30","0800-055-556"]]],
+["Ever Rich-Watch Gallery",1,"06:00~23:30","0800-055-556",[[2,"3F",0]]],
+["昇恆昌商品服務中心、昇恆昌免稅購物網-提貨中心",1,"06:00~23:30","0800-055-556",[],7],
+["昇恆昌免稅商店-紓壓按摩館",1,"08:00~17:00","0800-055-556",[[1,"3F",0]]],
+["EVERRICH-POWERPORT",1,"06:00-23:00","0800-055-556",[[1,"3F",1]]],
+["昇恆昌免稅商店-運動休閒用品店",1,"06:00~23:00","0800-055-556",[[1,"3F",0]]],
+["采盟免稅商品服務中心",1,"08:30~23:00","0800-001-699",[[2,"3F",0]]],
+["Tasameng-Delicates．Souvenir",1,"08:00~17:00","0800-001-699",[[2,"3F",0]]],
+["Tasameng-ADIDAS",1,"06:00~23:30","0800-001-699",[[2,"3F",0]]],
+["采盟免稅商店-旅遊藥妝店",1,"06:00~23:30","03-383-3133",[[2,"3F",0]]],
+["采盟免稅商店-書店",1,"06:00~23:30","0800-001-699",[],2],
+["采盟免稅商店-美妝香氛",1,"06:00~23:30","0800-001-699",[[2,"3F",0],[2,"2F",1]]],
+["Tasameng-Craft Shop",1,"08:00~23:30","0800-001-699",[[2,"3F",0]]],
+["采盟免稅-GODIVA專門店",1,"06:00~23:30","0800-001-699",[[2,"3F",0]]],
+["Tasameng-i-Travel",1,"06:00~23:30","0800-001-699",[],2],
+["Tasameng-Jewelry Boutique",1,"06:00~23:30","0800-001-699",[[2,"3F",0]]],
+["采盟免稅-菸酒、巧克力專門店",1,"06:00~23:30","0800-001-699",[],9],
+["Tasameng-Museum shop",1,"06:00~23:30","0800-001-699",[[2,"3F",0]]],
+["Tasameng-NIKE",1,"06:00~23:30","0800-001-699",[[2,"3F",0]]],
+["采盟免稅商店-鳳梨酥專門店",1,"06:00~23:30","0800-001-699",[[2,"3F",0]]],
+["Tasameng-PUMA",1,"06:00~23:30","0800-001-699",[[2,"3F",0]]],
+["采盟免稅商店-商品提貨中心",1,"08:30~23:00","0800-011-699",[],2],
+["Tasameng-THE NORTH FACE",1,"08:00~17:00","0800-001-699",[[2,"3F",0]]],
+["Tasameng-Watch Boutiques",1,"06:00~23:30","0800-001-699",[],2],
+["中國國際航空 (CA)",2,"00:00~24:00","03-398-2777",[[2,"3F",2]]],
+["哺(集)乳室",2,"08:00~20:00","03-398-9168",[[2,"3F",0,"05:00-24:00","0800-055-556"],[2,"3F",0,"00:00-24:00","03-306-2000"],[1,"2F",1,"00:00-24:00","03-306-2000"],[1,"2F",0,"00:00-24:00","03-306-2000"],[2,"2F",1,"00:00-24:00","03-306-2000"],[2,"2F",0,"00:00-24:00","03-306-2000"],[1,"1F",1,"00:00-24:00","03-306-2000"],[2,"3F",2,"00:00-24:00","03-306-2000"],[2,"1F",1,"00:00-24:00","03-306-2000"],[1,"B1",2,"00:00~24:00","03-383-3116"],[1,"1F",1,"06:00~22:00","03-393-2527"],[1,"2F",1,"00:00~24:00","0800-055-556"],[1,"3F",0,"00:00~24:00","0800-055-556"],[1,"3F",2,"00:00~24:00","03-383-3116"],[1,"4F",0,"06:00~22:00","03-393-1931"],[2,"B2",2],[2,"1F",2,"00:00~24:00","0800-001-699"],[2,"3F",0,"00:00~24:00","0800-001-699"],[2,"4F",2,"00:00~24:00","0800-001-699"],[2,"4F",0,"05:00~23:00","03-393-1796"],[2,"5F",2]]],
+["捷星日本航空 (GK)",2,"00:00~24:00","0800-185-2015",[[1,"1F",2]]],
+["新加坡航空 (SQ)",2,"00:00~24:00","02-7750-7708",[[2,"3F",2]]],
+["聯合航空 (UA)",2,"07:15~15:30","03-398-2781",[[2,"3F",2]]],
+["24小時外幣兌換服務",2,"00:00~24:00","03-398-3505",[[2,"1F",1],[2,"1F",2,"","03-398-2200#3206"],[1,"1F",1,"","03-398-2213"]]],
+["ezfly Hifi 飛買家",2,"05:30~21:00","0900-100-262",[[2,"1F",2,"04:30~23:00","0900-100-172"],[2,"2F",1,"04:30~23:00","0900-100-117"],[2,"3F",2,"05:30~23:00","0800-100-171"],[1,"1F",2,"10:45~19:15","0900-100-050"],[1,"3F",1,"04:30~20:45","0900-100-135"],[1,"3F",2]]],
+["上海吉祥航空(HO)",2,"00:00~24:00","02-7725-3616",[[1,"1F",2]]],
+["澳門航空(NX)",2,"00:00~24:00","03-383-4140",[[1,"1F",2]]],
+["馬亞洲航空 (AK)",2,"08:00~21:00","02-7728-3081",[[1,"1F",2]]],
+["AREOK AIRLINE (RF)",2,"08:00~18:00","03-383-3519",[[1,"3F",2]]],
+["Bamboo Airways(QH)",2,"00:00~24:00","03-398-2408",[[1,"1F",2]]],
+["臺灣銀行",2,"12:40~18:00","03-398-2623",[],17],
+["Batik Air Malaysia(OD)",2,"09:00~17:00","03-398-2408",[[1,"1F",2]]],
+["Batik Air(ID)",2,"00:00~24:00","02-8770-5008",[[1,"1F",2]]],
+["釜山航空 (BX)",2,"00:00~24:00","02-2516-3355",[[2,"3F",2]]],
+["加拿大航空 (AC)",2,"00:00~24:00","080-909-9101",[[2,"3F",2]]],
+["紐西蘭航空 (NZ)",2,"00:00~24:00","0800-185-2038",[[2,"3F",2]]],
+["全日空航空 (NH)",2,"09:00~18:00","02-2521-1989",[[2,"3F",2]]],
+["韓亞航空 (OZ)",2,"00:00~24:00","03-398-6010",[[2,"3F",2]]],
+["Avis Taiwan",2,"06:00 ~ 24:00","0800-600-601 #112",[[2,"1F",2]]],
+["國泰人壽",2,"05:00~22:30","03-383-3218",[[2,"3F",2]]],
+["靖成公司",2,"06:00~23:30","0922-638-999",[[1,"1F",2,"","0938-809-366"],[2,"1F",2]]],
+["中華航空 (CI)",2,"00:00~24:00","03-398-8888",[],3],
+["中國東方航空 (MU)",2,"00:00~24:00","03-412-8118",[[2,"3F",2]]],
+["中國南方航空 (CZ)",2,"00:00~24:00","03-398-3998",[[2,"3F",2]]],
+["慶賓小客車租賃有限公司",2,"06:00 ~ 24:00","03-3982989",[[2,"1F",2]]],
+["香港快運 (UO)",2,"","03-383-3608",[[1,"1F",2]]],
+["香港航空 (HX)",2,"00:00~24:00","02-2713-2212",[[2,"3F",2]]],
+["Huan Yu VIP Terminal",2,"依航班起降時間及實際需求提供服務","03-393-2525",[[2,"2F",1]]],
+["Information Counter in departure",2,"00:00~24:00","03-306-5086",[],2],
+["日本航空 (JL)",2,"00:00~24:00","03-398-2282",[[2,"3F",2]]],
+["日本越洋航空(NU)",2,"00:00-24:00","03-3833755",[[2,"3F",2]]],
+["JC International Airlines(QD)",2,"00:00~24:00","03-383-3519",[[1,"3F",2]]],
+["濟州航空(7C)",2,"00:00~24:00","",[[1,"1F",2]]],
+["樂桃航空(MM)",2,"09:00~18:00","03-383-3608",[[1,"1F",2]]],
+["菲律賓航空 (PR)",2,"00:00~24:00","03-398-2419",[[1,"1F",2]]],
+["菲亞洲航空(Z2)",2,"00:00~24:00","02-7728-3081",[[1,"1F",2]]],
+["Plaza Premium Lounge",2,"05:00~24:00","",[],4],
+["郵局",2,"09:00~17:00","03-393-2899",[],2],
+["Royal Air Philippines",2,"09:00~17:00","",[[1,"1F",2]]],
+["ROYAL BRUNEI AIRLINES",2,"00:00~24:00","03-383-3608",[[1,"1F",2]]],
+["S7 Airlines(S7)",2,"00:00~24:00","03-351-7755",[[1,"1F",2]]],
+["酷航 (TR)",2,"00:00~24:00","02-7753-5370",[[1,"1F",2]]],
+["新光人壽",2,"05:00~22:30","03-383-3401",[],2],
+["淋浴室",2,"00:00~24:00","",[],9],
+["四川航空(3U)",2,"00:00~24:00","03-398-8888",[[1,"1F",2]]],
+["Spring Airlines(9C)",2,"00:00~24:00","02-8712-3390",[[1,"1F",2]]],
+["STARFLYER INC.(7G)",2,"00:00~24:00","03-351-7755",[[1,"1F",2]]],
+["星宇航空(JX)",2,"","03-260-1899#2527",[[1,"1F",2]]],
+["SUN PHUQUOC AIRWAYS(9G)",2,"09:00 – 17:30","03-3982408",[[1,"1F",2]]],
+["中華航空貴賓室",2,"06:00-23:30","",[],2],
+["自行車組裝區",2,"00:00~24:00","03-263-9372",[[2,"1F",2]]],
+["長榮航空貴賓室",2,"05:30-23:30","",[],4],
+["星宇航空",2,"05:00~23:30","",[[2,"3F",0]]],
+["大有巴士",2,"06:00~00:30","0980-284-977",[[1,"B1",2],[2,"1F",2,"","0980-488-665"]]],
+["大韓航空(KE)",2,"09:30~17:30","03-272-3050",[[1,"1F",2]]],
+["大灣區航空 (HB)",2,"09:00~17:30","03-383-3608",[[1,"1F",2]]],
+["山東航空 (SC)",2,"00:00~24:00","02-2718-0299",[[2,"3F",2]]],
+["中華電信",2,"08:00~19:00","03-393-2401",[],2],
+["國光客運",2,"07:30~22:20","03-383-3157",[[1,"B1",2,"24hr","03-383-4004"],[2,"1F",2]]],
+["深圳航空 (ZH)",2,"00:00~24:00","03-398-2777",[[2,"3F",2]]],
+["統聯客運",2,"06:05~23:50","03-383-3552",[[2,"1F",2]]],
+["荷蘭航空 (KL)",2,"00:00~24:00","03-398-2769",[[2,"3F",2]]],
+["易斯達航空(ZE)",2,"00:00~24:00","03-393-2970",[[1,"1F",2]]],
+["阿提哈德航空 (EY)",2,"09:00-12:30, 13:30-17:30","0801857242",[[2,"3F",2]]],
+["長榮航空 (BR)",2,"00:00~24:00","03-351-6805",[[2,"3F",2]]],
+["台灣虎航(IT)",2,"05:00~23:00","02-7753-1088",[[1,"1F",2]]],
+["泰國國際航空 (TG)",2,"00:00~24:00","03-383-3858",[[1,"1F",2]]],
+["機場排班計程車服務",2,"00:00 ~ 24:00","03-398-2022",[[2,"1F",2]]],
+["達美航空(DL)",2,"10:00 – 18:00","03-393-1702",[[2,"3F",0]]],
+["T'way Air(TW)",2,"00:00~24:00","02-2509-0020",[[1,"1F",2]]],
+["CHO Stay Capsule Hotel",2,"00:00~24:00","03-383-4683",[[2,"5F",2]]],
+["海關課稅處",2,"09:00~15:30","03-398-2298",[[1,"1F",2]]],
+["河北航空(NS)",2,"00:00~24:00","02-2711-5166",[[2,"3F",2]]],
+["越南航空(VN)",2,"00:00~24:00","03-398-3026",[[2,"3F",2]]],
+["華信航空 (AE)",2,"00:00~24:00","03-398-8888",[[2,"3F",2]]],
+["雄獅旅遊",2,"週一到週日 08:00~17:00","03-275-6168",[],2],
+["海南航空 (HU)",2,"00:00~24:00","",[[2,"3F",2]]],
+["愛心服務車",2,"07:00~21:30","",[],4],
+["台灣人壽",2,"05:00~22:30","03-393-2898",[[2,"3F",2]]],
+["台灣大哥大",2,"09:00~20:30","0809-000-852",[[2,"1F",2]]],
+["外籍旅客購物退稅",2,"00:00~24:00","0800-880-288",[[2,"2F",2]]],
+["立榮航空 (B7)",2,"00:00~24:00","03-351-6805",[[2,"3F",2]]],
+["兆豐國際商業銀行",2,"00:00~24:00","03-398-2200#3206",[],6],
+["多圓發有限公司",2,"11:00~20:00","03-383-3602",[[1,"1F",2,"","03-383-3601"],[2,"1F",2]]],
+["越捷航空(VJ)",2,"00:00~24:00","0800-661-886",[[1,"1F",2]]],
+["嗨寵物們航站",2,"24hr","03833316",[[2,"5F",2]]],
+["廈門航空 (MF)",2,"00:00~24:00","02-2711-5166",[[2,"3F",2]]],
+["遠傳電信",2,"08:00~21:00","0800-058-885",[],3]
+];
+var shopFilter = {cat:"", term:"", floor:"", area:"", q:""};
+var shopShowCount = 40;
+function shopLocText(loc){
+  return "T" + loc[0] + "・" + loc[1] + "・" + SHOP_AREAS[loc[2]];
+}
+function shopMatches(shop){
+  if(shopFilter.cat && SHOP_CATS[shop[1]] !== shopFilter.cat) return false;
+  if(shopFilter.q && shop[0].toLowerCase().indexOf(shopFilter.q) < 0) return false;
+  var locs = shop[4] || [];
+  if(shopFilter.term || shopFilter.floor || shopFilter.area){
+    /* 多據點未展開（無據點資料）無法確認位置，篩位置時不顯示，避免誤導 */
+    return locs.some(function(loc){
+      return (!shopFilter.term || String(loc[0]) === shopFilter.term) &&
+             (!shopFilter.floor || loc[1] === shopFilter.floor) &&
+             (!shopFilter.area || SHOP_AREAS[loc[2]] === shopFilter.area);
+    });
+  }
+  return true;
+}
+function renderShops(){
+  var listEl = document.getElementById("shop-list");
+  var countEl = document.getElementById("shop-count");
+  var moreBtn = document.getElementById("shop-more");
+  if(!listEl) return;
+  var hits = SHOP_DATA.filter(shopMatches);
+  countEl.textContent = "共 " + hits.length + " 家" +
+    (hits.length > shopShowCount ? "，先顯示 " + shopShowCount + " 家" : "");
+  listEl.innerHTML = hits.slice(0, shopShowCount).map(function(shop){
+    var locs = shop[4] || [];
+    var locHtml = "";
+    if(locs.length){
+      var locCounts = {}, locOrder = [];
+      locs.forEach(function(loc){
+        var extra = (loc[3] && loc[3] !== shop[2]) ? " " + loc[3] : "";
+        var text = shopLocText(loc) + extra;
+        if(!locCounts[text]){ locCounts[text] = 0; locOrder.push(text); }
+        locCounts[text]++;
+      });
+      locHtml = locOrder.map(function(text){
+        return '<span class="shop-loc">' + esc(text) +
+          (locCounts[text] > 1 ? " ×" + locCounts[text] : "") + "</span>";
+      }).join("");
+    }else{
+      locHtml = '<span class="shop-loc">多據點（共 ' + (shop[5] || "多") + ' 處，位置見官方地圖）</span>';
+    }
+    var meta = [];
+    if(shop[2]) meta.push("營業時間 " + esc(shop[2]));
+    if(shop[3]) meta.push("電話 " + esc(shop[3]));
+    return '<li class="shop-item"><a class="shop-link" href="https://map.taoyuan-airport.com/" ' +
+      'target="_blank" rel="noopener" aria-label="' + esc(shop[0]) + '，開官方室內地圖">' +
+      '<span class="shop-name">' + esc(shop[0]) + '</span>' +
+      '<span class="shop-cat">' + SHOP_CATS[shop[1]] + "</span>" +
+      (meta.length ? '<span class="shop-meta">' + meta.join("・") + "</span>" : "") +
+      '<span class="shop-meta">' + locHtml + "</span>" +
+      '<span class="shop-map-hint">點開官方室內地圖，搜尋「' + esc(shop[0]) + '」看位置 ›</span>' +
+      "</a></li>";
+  }).join("") || '<li class="shop-item"><span class="shop-meta" style="padding:14px 2px;display:block">找不到符合的店家，換個關鍵字或清除篩選試試。</span></li>';
+  moreBtn.hidden = hits.length <= shopShowCount;
+}
+(function initShops(){
+  var toggle = document.getElementById("shop-toggle");
+  var panel = document.getElementById("shop-panel");
+  if(!toggle || !panel) return;
+  var filtersEl = document.getElementById("shop-filters");
+  var groups = [
+    ["類別", "cat", ["", "餐飲", "購物", "服務"], ["全部", "餐飲", "購物", "服務"]],
+    ["航廈", "term", ["", "1", "2"], ["全部", "T1 第一航廈", "T2 第二航廈"]],
+    ["樓層", "floor", ["", "B2", "B1", "1F", "2F", "3F", "4F", "5F"],
+     ["全部", "B2", "B1", "1F", "2F", "3F", "4F", "5F"]],
+    ["區域", "area", ["", "出發區", "抵達區", "非管制區"],
+     ["全部", "出發區（管制內）", "抵達區（管制內）", "非管制區"]]
+  ];
+  filtersEl.innerHTML = groups.map(function(g){
+    return '<div class="shop-filter-row"><span class="shop-filter-label">' + g[0] + "</span>" +
+      g[2].map(function(v, i){
+        return '<button class="shop-chip" type="button" data-shop-filter="' + g[1] +
+          '" data-shop-value="' + esc(v) + '" aria-pressed="' +
+          (v === "" ? "true" : "false") + '">' + esc(g[3][i]) + "</button>";
+      }).join("") + "</div>";
+  }).join("");
+  filtersEl.addEventListener("click", function(e){
+    var btn = e.target && e.target.closest && e.target.closest("[data-shop-filter]");
+    if(!btn) return;
+    var key = btn.getAttribute("data-shop-filter");
+    shopFilter[key] = btn.getAttribute("data-shop-value");
+    Array.prototype.forEach.call(
+      filtersEl.querySelectorAll('[data-shop-filter="' + key + '"]'),
+      function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    shopShowCount = 40;
+    renderShops();
+  });
+  document.getElementById("shop-search").addEventListener("input", function(e){
+    shopFilter.q = (e.target.value || "").trim().toLowerCase();
+    shopShowCount = 40;
+    renderShops();
+  });
+  document.getElementById("shop-more").addEventListener("click", function(){
+    shopShowCount += 60;
+    renderShops();
+  });
+  toggle.addEventListener("click", function(){
+    var open = panel.hidden;
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    var hint = toggle.querySelector(".fb-hint");
+    if(hint) hint.textContent = open ? "點收起" : "點開看";
+    if(open) renderShops();
+  });
+})();
+
+/* ---------- 航線查詢（TDX 看板篩選，今天／明天） ----------
+   選台灣機場＋方向（台灣出發／抵達台灣）＋對方機場，列該航線全部航班。
+   對方機場清單由看板實際航班產生（有飛才出現）；列樣式與追蹤鈕共用看板。 */
+var routeState = {open:false, tw:"TPE", dir:"Departure", other:"", day:0,
+                  flights:null, fetchedAt:0, loading:false, error:false, rows:[]};
+function routeDateStr(offset){
+  var now = new Date(Date.now() + 8*3600*1000 + offset*24*3600*1000);
+  return now.getUTCFullYear() + "-" +
+    ("0" + (now.getUTCMonth() + 1)).slice(-2) + "-" +
+    ("0" + now.getUTCDate()).slice(-2);
+}
+function routeNormalize(flights){
+  var dep = routeState.dir === "Departure";
+  var date = routeDateStr(routeState.day), rows = [];
+  (flights || []).forEach(function(f){
+    if(f.IsCargo) return;
+    if(String(f.FlightDate || "").slice(0, 10) !== date) return;
+    var other = (dep ? f.ArrivalAirportID : f.DepartureAirportID) || "";
+    if(other !== routeState.other) return;
+    var sched = flParseLocal(dep ? f.ScheduleDepartureTime : f.ScheduleArrivalTime);
+    if(!sched) return;
+    var est = flParseLocal(dep ? f.EstimatedDepartureTime : f.EstimatedArrivalTime);
+    var act = flParseLocal(dep ? f.ActualDepartureTime : f.ActualArrivalTime);
+    rows.push({
+      key:(f.AirlineID || "") + (f.FlightNumber || "") + "|" + sched.hm + "|" + other,
+      flight:(f.AirlineID || "") + (f.FlightNumber || ""),
+      airline:f.AirlineID || "", other:other,
+      date:sched.date, schedIso:sched.iso, sched:sched, est:est, act:act,
+      remark:flStatusLabel(dep ? f.DepartureRemark : f.ArrivalRemark,
+                            routeState.dir, act, est, sched),
+      terminal:String(f.Terminal || "").trim(),
+      gate:String(f.Gate || "").trim(),
+      baggage:String(f.BaggageClaim || "").trim(),
+      check:String(f.CheckCounter || "").trim()
+    });
+  });
+  rows.sort(function(a, b){ return a.sched.epoch - b.sched.epoch; });
+  return rows;
+}
+function renderRoute(){
+  var statusEl = document.getElementById("route-status");
+  var listEl = document.getElementById("route-list");
+  if(!statusEl || !listEl) return;
+  var dep = routeState.dir === "Departure";
+  document.getElementById("route-other-label").textContent = dep ? "抵達機場" : "出發機場";
+  if(routeState.loading){
+    statusEl.textContent = "載入看板中…";
+    return;
+  }
+  if(routeState.error){
+    statusEl.textContent = "看板載入失敗，請確認網路後按重新整理。";
+    listEl.innerHTML = "";
+    return;
+  }
+  if(!routeState.flights){
+    statusEl.textContent = "點開後載入看板…";
+    return;
+  }
+  if(!routeState.other){
+    statusEl.textContent = "請先選" + (dep ? "抵達" : "出發") + "機場（清單為看板上有航班的機場）。";
+    listEl.innerHTML = "";
+    routeState.rows = [];
+    return;
+  }
+  var rows = routeNormalize(routeState.flights);
+  routeState.rows = rows;
+  var dateLabel = routeDateStr(routeState.day).slice(5).replace("-", "/");
+  var routeLabel = dep
+    ? routeState.tw + " " + flAirportName(routeState.tw) + " → " +
+      routeState.other + " " + flAirportName(routeState.other)
+    : routeState.other + " " + flAirportName(routeState.other) + " → " +
+      routeState.tw + " " + flAirportName(routeState.tw);
+  statusEl.textContent = dateLabel + "（" + (routeState.day ? "明天" : "今天") + "）" +
+    routeLabel + "，共 " + rows.length + " 班" +
+    (routeState.fetchedAt ? " · 更新 " + flHmTaipei(new Date(routeState.fetchedAt), true) : "");
+  listEl.innerHTML = rows.length
+    ? rows.map(function(r){ return flRowHtml(r, routeState.tw, routeState.dir); }).join("")
+    : '<div class="loading">這天這條航線沒有航班（看板範圍內）。</div>';
+}
+function routePopulateOthers(){
+  var sel = document.getElementById("route-other");
+  if(!sel) return;
+  var dep = routeState.dir === "Departure";
+  var counts = {};
+  (routeState.flights || []).forEach(function(f){
+    if(f.IsCargo) return;
+    var d = String(f.FlightDate || "").slice(0, 10);
+    if(d !== routeDateStr(0) && d !== routeDateStr(1)) return;
+    var other = (dep ? f.ArrivalAirportID : f.DepartureAirportID) || "";
+    if(other) counts[other] = (counts[other] || 0) + 1;
+  });
+  var codes = Object.keys(counts).sort(function(a, b){
+    return counts[b] - counts[a] || (a < b ? -1 : 1);
+  });
+  sel.innerHTML = '<option value="">請選擇' + (dep ? "抵達" : "出發") + "機場</option>" +
+    codes.map(function(code){
+      var name = flAirportName(code);
+      return '<option value="' + esc(code) + '">' + esc(code) +
+        (name ? " " + esc(name) : "") + "（" + counts[code] + " 班）</option>";
+    }).join("");
+  if(routeState.other && counts[routeState.other]) sel.value = routeState.other;
+  else routeState.other = "";
+}
+function routeFetch(force){
+  if(routeState.loading) return;
+  if(!force && routeState.flights &&
+     Date.now() - routeState.fetchedAt < 60*1000 &&
+     routeState.cacheKey === routeState.tw + "|" + routeState.dir){
+    routePopulateOthers();
+    renderRoute();
+    return;
+  }
+  routeState.loading = true;
+  routeState.error = false;
+  renderRoute();
+  var key = routeState.tw + "|" + routeState.dir;
+  fetchJSON(FL_PROXY + "/board?airport=" + routeState.tw + "&dir=" + routeState.dir)
+  .then(function(data){
+    routeState.loading = false;
+    if(key !== routeState.tw + "|" + routeState.dir) return; /* 已換選擇 */
+    routeState.flights = (data && data.flights) || [];
+    routeState.fetchedAt = Date.now();
+    routeState.cacheKey = key;
+    routePopulateOthers();
+    renderRoute();
+  }).catch(function(e){
+    routeState.loading = false;
+    if(key !== routeState.tw + "|" + routeState.dir) return;
+    routeState.error = true;
+    renderRoute();
+  });
+}
+(function initRoute(){
+  var toggle = document.getElementById("route-toggle");
+  var panel = document.getElementById("route-panel");
+  if(!toggle || !panel) return;
+  var twSel = document.getElementById("route-tw");
+  twSel.innerHTML = FL_AIRPORTS.map(function(a){
+    return '<option value="' + a[0] + '">' + esc(a[1]) + " " + a[0] + "</option>";
+  }).join("");
+  routeState.tw = (typeof flAirport !== "undefined" && flAirport) || "TPE";
+  twSel.value = routeState.tw;
+  function setPressed(id, on){
+    document.getElementById(id).setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  function syncDayLabels(){
+    document.getElementById("route-day-0").textContent =
+      "今天 " + routeDateStr(0).slice(5).replace("-", "/");
+    document.getElementById("route-day-1").textContent =
+      "明天 " + routeDateStr(1).slice(5).replace("-", "/");
+  }
+  syncDayLabels();
+  toggle.addEventListener("click", function(){
+    var open = panel.hidden;
+    panel.hidden = !open;
+    routeState.open = open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    var hint = toggle.querySelector(".fb-hint");
+    if(hint) hint.textContent = open ? "點收起" : "點開看";
+    if(open){ syncDayLabels(); routeFetch(false); }
+  });
+  document.getElementById("route-dir-dep").addEventListener("click", function(){
+    if(routeState.dir === "Departure") return;
+    routeState.dir = "Departure"; routeState.other = "";
+    setPressed("route-dir-dep", true); setPressed("route-dir-arr", false);
+    routeFetch(false);
+  });
+  document.getElementById("route-dir-arr").addEventListener("click", function(){
+    if(routeState.dir === "Arrival") return;
+    routeState.dir = "Arrival"; routeState.other = "";
+    setPressed("route-dir-dep", false); setPressed("route-dir-arr", true);
+    routeFetch(false);
+  });
+  document.getElementById("route-day-0").addEventListener("click", function(){
+    routeState.day = 0;
+    setPressed("route-day-0", true); setPressed("route-day-1", false);
+    renderRoute();
+  });
+  document.getElementById("route-day-1").addEventListener("click", function(){
+    routeState.day = 1;
+    setPressed("route-day-0", false); setPressed("route-day-1", true);
+    renderRoute();
+  });
+  twSel.addEventListener("change", function(){
+    routeState.tw = twSel.value;
+    routeFetch(false);
+  });
+  document.getElementById("route-other").addEventListener("change", function(e){
+    routeState.other = e.target.value;
+    renderRoute();
+  });
+  document.getElementById("route-refresh").addEventListener("click", function(){
+    routeFetch(true);
+  });
+  /* 航線列：追蹤鈴鐺＋複製航班號（與看板相同行為） */
+  document.getElementById("route-list").addEventListener("click", function(e){
+    if(!e.target || !e.target.closest) return;
+    var trackBtn = e.target.closest("[data-track-row]");
+    if(trackBtn){
+      var rowKey = trackBtn.getAttribute("data-track-row");
+      var row = routeState.rows.filter(function(r){ return r.key === rowKey; })[0];
+      if(row){
+        var nowOn = flToggleTrack(
+          flTrackEntryFromRow(row, routeState.tw, routeState.dir));
+        trackBtn.outerHTML = flTrackBtnHtml(row, routeState.tw, routeState.dir);
+        if(flBoardData) renderFlBoard(); /* 看板鈴鐺同步 */
+        flShowCopyToast(nowOn
+          ? (flHasBridge()
+              ? "已追蹤 " + row.flight + (routeState.dir === "Departure"
+                  ? "，起飛前會通知櫃台／登機門" : "，抵達後會通知行李轉盤")
+              : "已記錄 " + row.flight + "（通知需安卓 App）")
+          : "已取消追蹤 " + row.flight, nowOn ? 2400 : 1500);
+      }
+      return;
+    }
+    var btn = e.target.closest("[data-copy-flight]");
+    if(btn) flCopyFlightNo(btn.getAttribute("data-copy-flight"));
+  });
+})();
 
 /* ---------- 最近搜尋航班號：最多 5 筆，只存這支手機（localStorage） ----------
    機場看板搜尋與飛機地圖搜尋共用同一份紀錄（同一 key），兩邊都顯示快速點按列：
