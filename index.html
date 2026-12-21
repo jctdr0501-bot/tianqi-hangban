@@ -388,10 +388,26 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
 @media (prefers-color-scheme:dark){ html:not([data-theme="light"]) .fl-est{color:#ff9d94} }
 .fl-act{display:block;font-size:13px;font-weight:700;color:var(--muted)}
 .fl-title{font-size:16.5px;font-weight:900;overflow-wrap:anywhere;line-height:1.35}
+/* 航班號點按複製：虛線底線＋小複製圖示提示可點，複製純航班號方便貼到班機位置搜尋 */
+.fl-flight-copy{display:inline-flex;align-items:center;gap:3px;border:0;background:transparent;color:inherit;font:inherit;font-weight:900;padding:3px 1px;margin:-3px -1px;vertical-align:baseline;-webkit-tap-highlight-color:transparent}
+.fl-flight-copy-text{text-decoration:underline dotted var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.fl-copy-icon{width:13px;height:13px;flex:none;color:var(--muted)}
+.fl-flight-copy:active{color:var(--accent)}
+.fl-flight-copy:active .fl-copy-icon{color:var(--accent)}
+.fl-flight-copy:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.fl-copy-toast{position:fixed;left:50%;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:120;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);font-size:15px;font-weight:800;text-align:center;border-radius:999px;padding:10px 18px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .18s,transform .18s}
+.fl-copy-toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.fl-copy-toast{transition:none}}
+.fl-airline{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:6px;vertical-align:1px}
+.fl-route{font-size:15px;font-weight:800;line-height:1.4;margin-top:1px;overflow-wrap:anywhere}
+.fl-route-code{white-space:nowrap;letter-spacing:.02em}
+.fl-route-arrow{color:var(--muted);font-weight:700;padding:0 2px}
 .fl-meta{font-size:13.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
 .fl-gate{text-align:right}
 .fl-gate-k{display:block;font-size:12px;font-weight:800;color:var(--muted)}
 .fl-gate-v{display:block;font-size:21px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+.fl-check-k{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-top:7px}
+.fl-check-v{display:block;font-size:17px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
 .fl-status{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);white-space:nowrap}
 .fl-status.ok{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok-line)}
 .fl-status.warn{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-line)}
@@ -405,7 +421,7 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
 .plane-g{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media (max-width:420px){
   .fl-row{grid-template-columns:60px 1fr 66px;gap:8px}
-  .fl-sched{font-size:17.5px}.fl-gate-v{font-size:19px}.fl-title{font-size:15.5px}
+  .fl-sched{font-size:17.5px}.fl-gate-v{font-size:19px}.fl-title{font-size:15.5px}.fl-route{font-size:14.5px}
 }
 </style>
 </head>
@@ -761,9 +777,10 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-21 09:53（台北時間）· 原型 v17</p>
-    <p class="set-version-sub">班機搜尋改全球查詢；外觀自動／白底／黑底含地圖</p>
+    <p class="set-version">版本 2026-12-21 10:35（台北時間）· 原型 v18</p>
+    <p class="set-version-sub">看板點航班號複製；路線顯示起訖兩端</p>
     <ul class="changelog">
+      <li><b>v18 · 2026-12-21</b>　機場看板每一列的航班號（含共掛航班號，如 JL5100）可點按複製：航班號加虛線底線與小複製圖示，點按複製純航班號到剪貼簿並跳「已複製 CI130」提示（約 1.5 秒消失），方便貼到上方班機位置搜尋；剪貼簿不可用時自動改用選取文字複製，仍失敗會提示手動複製。看板列排版改三行：第一行航班號大字（可點複製）＋航空公司中文小字，第二行路線「TPE 桃園 → CTS 新千歲」起訖兩端都顯示（出發看板左邊是本機場、抵達看板右邊是本機場，代碼兩邊完整、中文可換行），第三行只剩航廈等次要資訊；時間左欄不變，右欄上登機門大字、下報到櫃台（標籤＋號碼，抵達看板以行李轉盤為主、不顯示報到櫃台），狀態徽章保留。</li>
       <li><b>v17 · 2026-12-21</b>　修正搜尋班機找不到（如 CI511 桃園→北京，起飛兩小時後已在中國上空）：之前只查台灣周邊 250 海里，飛遠就超出範圍。改用呼號全球查詢（CI511 自動轉 CAL511），飛到中國、日本、東南亞都找得到；地圖自動擴大視野，同時顯示飛機與起訖路線，不把飛機畫在圖外，按「回全圖」回完整路線視野、「清除」回台灣地圖。找不到改明說可能還沒起飛、已落地或訊號覆蓋不到。位置資料忙碌時顯示「暫時忙碌，30 秒後自動再查」並保留上次成功位置，不誤報找不到。飛機地圖標題副標縮短、右側「點開看」不再被擠。外觀改三段式：自動（跟隨系統）／淺色（白底）／深色（黑底），設定分頁點按立即切換全站與所有地圖（氣象縣市、颱風、地震、中國、飛機地圖海洋／陸地／格線／標籤一起變），存這支手機、預設自動。</li>
       <li><b>v16 · 2026-12-21</b>　設定改成第六個分頁，放在「航班」右邊（齒輪圖示）；原頁尾設定／更新日誌展開區移除，設定內容、版本號與更新日誌搬到設定分頁，頁尾只留來源與版本。六個分頁在手機寬縮小一號，不擠不重疊。</li>
       <li><b>v15 · 2026-12-21</b>　即時飛機地圖改搜尋制：地圖上方搜尋航班號（如 CI123、JX32），只顯示該班機一架並自動置中，含過去軌跡（實線）、預定路線（虛線）與詳情卡；沒搜尋時只顯示底圖與提示，不再一開就滿圖飛機。最近搜尋 5 筆與機場看板搜尋共用同一份紀錄，兩邊都可快速點按。呼號自動轉換比對（如 CI123＝CAL123、B78782＝UIA8782）；找不到明說可能還沒起飛、已落地或不在台灣周邊，每 30 秒自動再查，按「清除」回到無飛機地圖。詳情卡新增出發／抵達時間（表定／預計／實際，台灣機場看板資料，延誤標紅；國外端時間未公布不猜）、註冊號（機尾編號）、完整機型、營運者與飛機照片；機齡目前免費來源未公布，待 AirLabs 開通後補。地圖飛機圖示換精細俯視客機剪影（後掠翼、引擎、尾翼），搜尋班機放大＋紅圈標示。修正預定路線虛線沒經過飛機位置（如釜山→芽莊直線壓中國沿岸）：改畫起點→飛機目前位置→終點兩段弧，位置更新時同步重畫。</li>
@@ -782,10 +799,12 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 社群資料、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-21 09:53（台北時間）· 原型 v17</div>
+  <div class="version">版本 2026-12-21 10:35（台北時間）· 原型 v18</div>
 </footer>
 
 </div>
+
+<div class="fl-copy-toast" id="fl-copy-toast" role="status" aria-live="polite"></div>
 
 <div class="sheet" id="county-sheet" hidden role="dialog" aria-modal="false" aria-labelledby="sheet-title">
   <div class="sheet-head">
@@ -3929,25 +3948,35 @@ function flRowHtml(r){
     timeHtml += '<span class="fl-est' + (r.est.epoch < r.sched.epoch ? " early" : "") +
       '">預估 ' + r.est.hm + "</span>";
   }
-  var otherName = flAirportName(r.other);
-  var title = esc(r.flight) + " " + (dep ? "→" : "←") + " " + esc(r.other) +
-    (otherName ? " " + esc(otherName) : "");
+  var fromCode = dep ? flAirport : r.other;
+  var toCode = dep ? r.other : flAirport;
+  function routeEnd(code){
+    var name = flAirportName(code);
+    return '<span class="fl-route-code">' + esc(code) + "</span>" + (name ? " " + esc(name) : "");
+  }
+  var route = routeEnd(fromCode) + ' <span class="fl-route-arrow">→</span> ' + routeEnd(toCode);
+  var flightCopy = '<button type="button" class="fl-flight-copy" data-copy-flight="' + esc(r.flight) +
+    '" aria-label="複製航班號 ' + esc(r.flight) + '" title="點按複製航班號">' +
+    '<span class="fl-flight-copy-text">' + esc(r.flight) + "</span>" +
+    '<svg class="fl-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>';
+  var title = flightCopy +
+    (FL_AIRLINE[r.airline] ? '<span class="fl-airline">' + esc(FL_AIRLINE[r.airline]) + "</span>" : "");
   var meta = [];
-  if(FL_AIRLINE[r.airline]) meta.push(FL_AIRLINE[r.airline]);
   if(r.terminal) meta.push("航廈 " + r.terminal);
-  if(dep && r.check) meta.push("報到櫃台 " + r.check);
   var changed = !!flChanged[r.key];
   var gateK = dep ? "登機門" : "行李轉盤";
   var gateV = dep ? r.gate : r.baggage;
   return '<div class="fl-row' + (changed ? " fl-changed" : "") + '">' +
     '<div class="fl-time">' + timeHtml + "</div>" +
     '<div class="fl-main"><div class="fl-title">' + title + "</div>" +
+    '<div class="fl-route">' + route + "</div>" +
     (meta.length ? '<div class="fl-meta">' + esc(meta.join(" · ")) + "</div>" : "") +
     (changed ? '<div class="fl-changed-note">已變更 · 更新時間 ' +
       (flChangedAt ? flHmTaipei(flChangedAt) : "") + "</div>" : "") +
     "</div>" +
     '<div class="fl-gate"><span class="fl-gate-k">' + gateK + '</span>' +
     '<span class="fl-gate-v">' + esc(gateV || "—") + "</span>" +
+    (dep && r.check ? '<span class="fl-check-k">報到櫃台</span><span class="fl-check-v">' + esc(r.check) + "</span>" : "") +
     (r.remark ? '<span class="fl-status ' + flStatusClass(r.remark) + '">' + esc(r.remark) + "</span>" : "") +
     "</div></div>";
 }
@@ -3992,6 +4021,47 @@ function updateFlBoardStatus(){
       ? " · 更新失敗（" + flHmTaipei(flBoardErrorAt || new Date(), true) + "），以下為 " +
         (flFetchedAt ? flHmTaipei(flFetchedAt, true) : "—") + " 的舊資料"
       : (flIsStale(flFetchedAt) ? " · 資料可能過舊" : ""));
+}
+/* 點航班號複製純航班號（如 CI130、共掛 JL5100）：方便貼到上方班機位置搜尋 */
+var flCopyToastTimer = null;
+function flShowCopyToast(msg, ms){
+  var el = document.getElementById("fl-copy-toast");
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if(flCopyToastTimer) clearTimeout(flCopyToastTimer);
+  flCopyToastTimer = setTimeout(function(){ el.classList.remove("show"); }, ms || 1500);
+}
+function flCopyFlightFallback(no){
+  var ta = document.createElement("textarea");
+  ta.value = no;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  ta.style.top = "0";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  var ok = false;
+  try{
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, no.length);
+    ok = document.execCommand("copy");
+  }catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  if(ok) flShowCopyToast("已複製 " + no);
+  else flShowCopyToast("複製失敗，請長按航班號 " + no + " 手動複製", 2600);
+}
+function flCopyFlightNo(no){
+  no = String(no || "").trim();
+  if(!no) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(no).then(function(){
+      flShowCopyToast("已複製 " + no);
+    }).catch(function(){ flCopyFlightFallback(no); });
+  }else{
+    flCopyFlightFallback(no);
+  }
 }
 function renderFlBoard(){
   var boardEl = document.getElementById("fl-board");
@@ -5074,6 +5144,10 @@ function stopFlight(){
   depBtn.addEventListener("click", function(){ setDir("Departure"); });
   arrBtn.addEventListener("click", function(){ setDir("Arrival"); });
   document.getElementById("fl-search").addEventListener("input", renderFlBoard);
+  document.getElementById("fl-board").addEventListener("click", function(e){
+    var btn = e.target && e.target.closest ? e.target.closest("[data-copy-flight]") : null;
+    if(btn) flCopyFlightNo(btn.getAttribute("data-copy-flight"));
+  });
   document.getElementById("fl-refresh").addEventListener("click", function(){
     fetchFlBoard(false);
     if(flMapOpen && flMapQuery) fetchFlPlanes();
