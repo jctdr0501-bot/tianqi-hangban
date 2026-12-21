@@ -328,8 +328,20 @@ footer li{margin-bottom:6px}
 .fl-more-btn.has-selected{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:800}
 .fl-more-btn:focus-visible,.fl-ap:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-search-label{display:block;font-size:13.5px;font-weight:800;color:var(--muted);margin:12px 0 6px}
-#fl-search{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font:inherit;font-size:16px;padding:10px 14px}
-#fl-search:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.fl-search-input{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font:inherit;font-size:16px;padding:10px 14px}
+.fl-search-input:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.fl-map-search-row{display:flex;gap:8px;align-items:stretch}
+.fl-map-search-row .fl-search-input{flex:1 1 auto;min-width:0;width:auto;text-transform:uppercase}
+.fl-map-search-btn{flex:none;min-height:48px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:10px 18px;font-size:15.5px;font-weight:900;-webkit-tap-highlight-color:transparent}
+.fl-map-clear-btn{flex:none;min-height:48px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:800;-webkit-tap-highlight-color:transparent}
+.fl-map-clear-btn[hidden]{display:none}
+.fl-map-search-btn:focus-visible,.fl-map-clear-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fl-delay{color:#c62828;font-weight:900}
+html[data-theme="dark"] .fl-delay{color:#ff9d94}
+@media (prefers-color-scheme:dark){ html:not([data-theme="light"]) .fl-delay{color:#ff9d94} }
+.fl-early{color:var(--ok-ink);font-weight:800}
+.fl-plane-photo{display:block;width:100%;max-width:230px;height:auto;border-radius:12px;border:1px solid var(--line);margin:8px 0 4px}
+.fl-sheet-plane-icon{vertical-align:-6px;margin-right:6px}
 .fl-recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
 .fl-recent[hidden]{display:none}
 .fl-recent-label{font-size:13px;font-weight:800;color:var(--muted);flex:none}
@@ -645,12 +657,19 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
 <!-- ============ 航班 ============ -->
 <section class="panel" id="panel-flights" role="tabpanel" aria-labelledby="tab-flights">
   <h1>航班</h1>
-  <p class="sub">即時飛機地圖（點標題展開）與台灣機場出發／抵達看板。登機門、行李轉盤、時間或狀態變更會標示「已變更」；以航空公司與機場公告為準。</p>
+  <p class="sub">即時飛機地圖（點標題展開，搜尋航班號只顯示該班機）與台灣機場出發／抵達看板。登機門、行李轉盤、時間或狀態變更會標示「已變更」；以航空公司與機場公告為準。</p>
 
   <div class="card">
-    <button class="forecast-btn" id="fl-map-toggle" type="button" aria-expanded="false" aria-controls="fl-map-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L18.2 12 L27 18 L27 20.5 L18.2 17.8 L18.2 23 L21 26 L21 28 L16 26.8 L11 28 L11 26 L13.8 23 L13.8 17.8 L5 20.5 L5 18 L13.8 12 Z" fill="currentColor"/></svg><span class="fb-label"><span class="fb-main">即時飛機地圖</span><span class="fb-place">台灣周邊即時位置 · 每 30 秒更新</span></span><span class="fb-hint">點開看</span><span class="fb-chev" aria-hidden="true">▾</span></button>
+    <button class="forecast-btn" id="fl-map-toggle" type="button" aria-expanded="false" aria-controls="fl-map-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L18.2 12 L27 18 L27 20.5 L18.2 17.8 L18.2 23 L21 26 L21 28 L16 26.8 L11 28 L11 26 L13.8 23 L13.8 17.8 L5 20.5 L5 18 L13.8 12 Z" fill="currentColor"/></svg><span class="fb-label"><span class="fb-main">即時飛機地圖</span><span class="fb-place">搜尋航班號，只顯示該班機 · 每 30 秒更新</span></span><span class="fb-hint">點開看</span><span class="fb-chev" aria-hidden="true">▾</span></button>
     <div id="fl-map-panel" hidden>
-      <div class="src" style="margin-top:10px">一指拖曳移動、雙指縮放，點飛機看過去軌跡（實線）與預定路線（虛線），點空白取消</div>
+      <label class="fl-search-label" for="fl-map-search" style="margin-top:12px">搜尋班機位置（航班號）</label>
+      <div class="fl-map-search-row">
+        <input class="fl-search-input" id="fl-map-search" type="search" inputmode="search" placeholder="例：CI123 或 JX32" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="fl-map-search-btn" id="fl-map-search-btn" type="button">查詢</button>
+        <button class="fl-map-clear-btn" id="fl-map-clear-btn" type="button" hidden>清除</button>
+      </div>
+      <div class="fl-recent" id="fl-map-recent" hidden></div>
+      <div class="src" style="margin-top:10px">搜尋後地圖只顯示該班機：一指拖曳移動、雙指縮放，點飛機看過去軌跡（實線）、預定路線（虛線）與出發／抵達時間</div>
     <div class="mapwrap" style="margin-top:12px">
       <div class="mapbox pz-box" id="fl-map"></div>
       <div class="map-tools map-tools-row">
@@ -660,7 +679,7 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
         <button class="map-tool" id="fl-home-map" type="button" aria-label="回全圖" title="回全圖">回全圖</button>
       </div>
     </div>
-      <div class="src" id="fl-planes-status" style="margin-top:10px">點開地圖後更新飛機位置…</div>
+      <div class="src" id="fl-planes-status" style="margin-top:10px" aria-live="polite">搜尋航班號顯示班機位置</div>
       <div class="note warn fl-stale" id="fl-planes-stale" hidden aria-live="polite"></div>
     </div>
   </div>
@@ -676,7 +695,7 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
       <button class="toggle" id="fl-dir-arr" type="button" aria-pressed="false">抵達</button>
     </div>
     <label class="fl-search-label" for="fl-search">搜尋航班號或機場代碼</label>
-    <input id="fl-search" type="search" inputmode="search" placeholder="例：CI123 或 HKG" autocomplete="off">
+    <input class="fl-search-input" id="fl-search" type="search" inputmode="search" placeholder="例：CI123 或 HKG" autocomplete="off">
     <div class="fl-recent" id="fl-recent" hidden></div>
     <div class="src" id="fl-board-status" style="margin-top:10px">切到航班分頁時更新看板…</div>
     <div class="note warn fl-stale" id="fl-board-stale" hidden aria-live="polite"></div>
@@ -690,7 +709,7 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 社群資料、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-21 08:58（台北時間）· 原型 v14 飛機過去／預定路線、中國地圖精緻化、拖曳誤縮放修正、外觀設定</div>
+  <div class="version">版本 2026-12-21 09:21（台北時間）· 原型 v15 飛機地圖改搜尋單一班機、詳情卡加出發／抵達時間與飛機資料、飛機圖示精細化、預定路線經過飛機位置</div>
   <div class="foot-tools">
     <button class="foot-tool" id="set-toggle" type="button" aria-expanded="false" aria-controls="set-panel">設定</button>
     <button class="foot-tool" id="log-toggle" type="button" aria-expanded="false" aria-controls="log-panel">更新日誌</button>
@@ -737,6 +756,7 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
   </div>
   <div class="foot-panel" id="log-panel" hidden>
     <ul class="changelog">
+      <li><b>v15 · 2026-12-21</b>　即時飛機地圖改搜尋制：地圖上方搜尋航班號（如 CI123、JX32），只顯示該班機一架並自動置中，含過去軌跡（實線）、預定路線（虛線）與詳情卡；沒搜尋時只顯示底圖與提示，不再一開就滿圖飛機。最近搜尋 5 筆與機場看板搜尋共用同一份紀錄，兩邊都可快速點按。呼號自動轉換比對（如 CI123＝CAL123、B78782＝UIA8782）；找不到明說可能還沒起飛、已落地或不在台灣周邊，每 30 秒自動再查，按「清除」回到無飛機地圖。詳情卡新增出發／抵達時間（表定／預計／實際，台灣機場看板資料，延誤標紅；國外端時間未公布不猜）、註冊號（機尾編號）、完整機型、營運者與飛機照片；機齡目前免費來源未公布，待 AirLabs 開通後補。地圖飛機圖示換精細俯視客機剪影（後掠翼、引擎、尾翼），搜尋班機放大＋紅圈標示。修正預定路線虛線沒經過飛機位置（如釜山→芽莊直線壓中國沿岸）：改畫起點→飛機目前位置→終點兩段弧，位置更新時同步重畫。</li>
       <li><b>v14 · 2026-12-21</b>　航班地圖點飛機顯示過去軌跡（實線，開啟頁面後記錄）與預定路線（虛線大圓弧，標起訖機場），點空白／關閉詳情卡路線消失；中國大陸地圖換 Natural Earth 真實海岸線＋省界、漸層海洋（與颱風圖同等級），城市標籤重疊自動換位；修正四張地圖一指拖曳誤變縮放（一指只平移、雙指距離變化超過門檻才縮放）；設定新增外觀（跟隨系統／淺色／深色）；標題改「天氣&amp;航班」並內嵌圖示，供獨立網址與加入主畫面。</li>
       <li><b>v13 · 2026-12-21</b>　搜尋航班號保留最近 5 筆快速點按；機場中文名全部排查補齊（函館等）；頁尾新增設定（預設分頁／機場／中國城市／字體大小）與更新日誌。</li>
       <li><b>v12 · 2026-12-21</b>　機場看板只直接顯示桃園、松山，其餘機場收進「更多機場」。</li>
@@ -1268,7 +1288,7 @@ function bindMyLoc(el){
   });
 }
 function openMySheet(){
-  if(typeof clearPlaneSelection === "function") clearPlaneSelection(false);
+  if(typeof flSheetHex !== "undefined") flSheetHex = null; /* 詳情卡換成我的位置，飛機更新不再覆蓋 */
   if(!myPos){ openSheet("我的位置", "尚未定位。按「我的位置」允許定位。"); return; }
   var near = nearestCounty(myPos.lat, myPos.lng);
   var lines = [];
@@ -1366,8 +1386,8 @@ function openSheet(title, bodyHtml){
 }
 function closeSheet(){
   document.getElementById("county-sheet").hidden = true;
-  /* 關閉詳情卡時，飛機選取與地圖上的過去／預定路線一起消失 */
-  if(typeof clearPlaneSelection === "function") clearPlaneSelection(false);
+  /* 關閉詳情卡只關卡：搜尋的班機與路線留在地圖上，按地圖搜尋「清除」才移除 */
+  if(typeof flSheetHex !== "undefined") flSheetHex = null;
 }
 document.getElementById("sheet-close").addEventListener("click", closeSheet);
 function fetchJSON(url){
@@ -3665,6 +3685,51 @@ var flTrails = {}; /* hex -> {pts:[[lon,lat],...], last:ms} */
 var flBoardTimer = null, flPlanesTimer = null, flStaleTimer = null;
 var FL_STALE_MS = 3*60*1000; /* 超過 3 分鐘未更新視為過舊 */
 var flMapOpen = false, flTabActive = false; /* 飛機地圖預設收合，展開才抓位置 */
+/* 飛機地圖搜尋制：只顯示搜尋的班機。flMapQuery 為正規化航班號（IATA 形式，如 CI123）；
+   flMapMatch 為目前比對到的飛機 {hex, callsign, how:"exact"|"callsign"|"tail", plane}；
+   flMapAmbiguous 為尾數比對多架無法確定時的呼號清單。 */
+var flMapQuery = "", flMapMatch = null, flMapAmbiguous = null;
+var flMapCenteredFor = "", flMapSheetFor = ""; /* 已置中／已自動開詳情卡的「航班號|hex」，避免每 30 秒重複 */
+var flTimes = null; /* 搜尋班機的出發／抵達時間（台灣機場看板），見 flFetchTimes */
+var flAircraftCache = {}; /* hex -> adsbdb 飛機資料（註冊號／機型／營運者／照片）；undefined=查詢中，null=查不到 */
+/* 航空公司 IATA 代碼 -> ADS-B 呼號前綴（ICAO）：CI123 的呼號是 CAL123、B78782 是 UIA8782。
+   KNA=昆明航空 KY、DAC=德安航空 DA（查證 2026-12-21）；查不到對照的航空公司用尾數比對並標示。 */
+var FL_ICAO = {
+  CI:"CAL",BR:"EVA",JX:"SJX",IT:"TTW",AE:"MDA",B7:"UIA",DA:"DAC",EF:"FEA",
+  CX:"CPA",HX:"CRK",UO:"HKE",NX:"AMU",NH:"ANA",JL:"JAL",MM:"APJ",GK:"JJP",BC:"SKY",
+  KE:"KAL",OZ:"AAR",LJ:"JNA",TW:"TWB",BX:"ABL","7C":"JJA",RF:"EOK",
+  MU:"CES",CA:"CCA",CZ:"CSN",MF:"CXA",HU:"CHH",ZH:"CSZ","3U":"CSC",SC:"CDG",FM:"CSH",
+  HO:"DKH","9C":"CQH",GS:"GCR",PN:"CHB",KN:"CUA",KY:"KNA",JD:"CBJ",GJ:"CDC",QW:"QDA",
+  EU:"UEA",AQ:"JYH",BK:"OKA",Y8:"YZR","8L":"LKE",DR:"RLH",NS:"HBH",
+  SQ:"SIA",TR:"TGW",TG:"THA",FD:"AIQ",MH:"MAS",AK:"AXM",OD:"MXD",PR:"PAL","5J":"CEB",
+  Z2:"EZD",VN:"HVN",VJ:"VJC",QH:"BAV",GA:"GIA",QG:"CTV",QZ:"AWQ",ID:"BTK",JT:"LNI",
+  SL:"TLM",DG:"SRQ",PG:"BKP",WE:"THD",XJ:"TAX",D7:"XAX",
+  EK:"UAE",QR:"QTR",EY:"ETD",TK:"THY",KL:"KLM",LH:"DLH",AF:"AFR",BA:"BAW",AY:"FIN",
+  OS:"AUA",LX:"SWR",UA:"UAL",DL:"DAL",AA:"AAL",AS:"ASA",AC:"ACA",QF:"QFA",NZ:"ANZ",
+  AI:"AIC",UL:"ALK",BG:"BBC",RA:"RNA",WY:"OMA",GF:"GFA",SV:"SVA",MS:"MSR",ET:"ETH",
+  FJ:"FJI",PX:"ANG","6E":"IGO",IX:"AXB",SG:"SEJ",UK:"VTI",
+  "5Y":"GTI",FX:"FDX","5X":"UPS",CV:"CLX",KZ:"NCA",PO:"PAC"
+};
+var FL_IATA_BY_ICAO = {};
+Object.keys(FL_ICAO).forEach(function(k){ FL_IATA_BY_ICAO[FL_ICAO[k]] = k; });
+/* 台灣機場代碼（含離島小機場）：判斷出發／抵達哪一端有 TDX 看板時間 */
+var FL_TW_AIRPORTS = {TPE:1,TSA:1,RMQ:1,KHH:1,TNN:1,CYI:1,HUN:1,TTT:1,MZG:1,KNH:1,LZN:1,MFK:1,GNI:1,KYD:1,CMJ:1,WOT:1};
+/* 解析航班號／呼號：前綴（CI、5J、B7、CAL）＋數字＋可選尾字母；解析不了回 null */
+function flParseFlightNo(v){
+  var s = String(v || "").replace(/[\s-]/g, "").toUpperCase();
+  var m = /^([A-Z0-9]{2})(\d{1,4})([A-Z]?)$/.exec(s);
+  if(!m) m = /^([A-Z]{3})(\d{1,4})([A-Z]?)$/.exec(s);
+  if(!m || !/[A-Z]/.test(m[1])) return null;
+  return {prefix:m[1], num:parseInt(m[2], 10), numStr:m[2], suffix:m[3] || ""};
+}
+/* 搜尋輸入正規化成航班號（IATA 形式）：輸入呼號 CAL123 也轉回 CI123；無效回 "" */
+function flMapQueryNorm(v){
+  var p = flParseFlightNo(v);
+  if(!p) return "";
+  var prefix = p.prefix;
+  if(prefix.length === 3 && FL_IATA_BY_ICAO[prefix]) prefix = FL_IATA_BY_ICAO[prefix];
+  return prefix + p.numStr + p.suffix;
+}
 
 function flTodayTaipei(){
   var parts = new Intl.DateTimeFormat("en-US",{timeZone:TAIPEI,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
@@ -3963,33 +4028,101 @@ function flLandSvg(){
   });
   return svg;
 }
-var FL_PLANE_PATH = "M0,-11 L2.2,-3.5 L10,3.5 L10,6 L2.2,3.8 L2.2,8 L5,10.5 L5,12 L0,10.8 L-5,12 L-5,10.5 L-2.2,8 L-2.2,3.8 L-10,6 L-10,3.5 L-2.2,-3.5 Z";
+/* 精細俯視客機剪影（內嵌 SVG，不用外部圖片）：機頭、機身、後掠主翼＋翼尖小翼、
+   雙引擎短艙、水平尾翼、垂直尾翼、駕駛艙窗。白身深描邊，深淺地圖都看得清；
+   機頭朝上（-y），依航向旋轉。座標以機身中心為原點，翼展約 29、機長約 34。 */
+function flPlaneIconSvg(scale, bodyFill){
+  var body = bodyFill || "#f5f9fc", edge = "#16324a", dark = "#2c4a63";
+  return '<g transform="scale(' + scale + ')">' +
+    /* 主翼（後掠）＋翼尖小翼 */
+    '<path d="M2.3,-2.6 L13.2,4.6 L14.4,3.4 L14.6,6.4 L13.4,7.4 L2.5,3.4 Z" fill="' + body + '" stroke="' + edge + '" stroke-width="1.05" stroke-linejoin="round"/>' +
+    '<path d="M-2.3,-2.6 L-13.2,4.6 L-14.4,3.4 L-14.6,6.4 L-13.4,7.4 L-2.5,3.4 Z" fill="' + body + '" stroke="' + edge + '" stroke-width="1.05" stroke-linejoin="round"/>' +
+    /* 水平尾翼（後掠） */
+    '<path d="M1.9,11.2 L7.6,15.2 L7.9,17 L1.9,14.9 Z" fill="' + body + '" stroke="' + edge + '" stroke-width="1.05" stroke-linejoin="round"/>' +
+    '<path d="M-1.9,11.2 L-7.6,15.2 L-7.9,17 L-1.9,14.9 Z" fill="' + body + '" stroke="' + edge + '" stroke-width="1.05" stroke-linejoin="round"/>' +
+    /* 引擎短艙 */
+    '<ellipse cx="6.4" cy="1.6" rx="1.55" ry="2.9" fill="' + dark + '" stroke="' + edge + '" stroke-width="0.9"/>' +
+    '<ellipse cx="-6.4" cy="1.6" rx="1.55" ry="2.9" fill="' + dark + '" stroke="' + edge + '" stroke-width="0.9"/>' +
+    '<ellipse cx="6.4" cy="-0.9" rx="1.05" ry="0.75" fill="#0d1f30"/>' +
+    '<ellipse cx="-6.4" cy="-0.9" rx="1.05" ry="0.75" fill="#0d1f30"/>' +
+    /* 機身：圓尖機頭、等寬中段、尾段上收 */
+    '<path d="M0,-16.5 C1.7,-15.2 2.55,-12.2 2.65,-8 L2.65,7.5 C2.65,10.8 2.05,13.6 1.15,15.4 L-1.15,15.4 C-2.05,13.6 -2.65,10.8 -2.65,7.5 L-2.65,-8 C-2.55,-12.2 -1.7,-15.2 0,-16.5 Z" fill="' + body + '" stroke="' + edge + '" stroke-width="1.1" stroke-linejoin="round"/>' +
+    /* 垂直尾翼（俯視中央鰭） */
+    '<path d="M0,8.6 L1,15.2 L-1,15.2 Z" fill="' + dark + '" stroke="' + edge + '" stroke-width="0.8" stroke-linejoin="round"/>' +
+    /* 駕駛艙窗＋機身中線 */
+    '<path d="M-1.65,-12.9 Q0,-14.15 1.65,-12.9 L1.45,-11.55 Q0,-12.65 -1.45,-11.55 Z" fill="#0d1f30"/>' +
+    '<path d="M0,-10.8 L0,8.2" stroke="' + edge + '" stroke-width="0.55" opacity="0.35"/>' +
+    "</g>";
+}
 function flPlaneSvg(p){
   var xy = flProject(p.lon, p.lat);
   var ground = p.alt_baro === "ground";
   var sel = p.hex && p.hex === flSelectedHex;
-  var fill = sel ? "#d32f2f" : (ground ? "var(--muted)" : "var(--accent)");
   var track = (typeof p.track === "number" && isFinite(p.track)) ? p.track : 0;
   var callsign = String(p.flight || "").trim();
+  var label = flMapQuery && flMapQuery !== callsign ? flMapQuery + " · " + callsign : callsign;
   return '<g class="plane-g pz-keep" data-plane="' + esc(p.hex || "") + '" data-pz-x="' + xy[0].toFixed(1) +
-    '" data-pz-y="' + xy[1].toFixed(1) + '" role="button" aria-label="飛機 ' + esc(callsign || "未知呼號") + '">' +
-    '<circle cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) + '" r="17" fill="rgba(0,0,0,0)"/>' +
+    '" data-pz-y="' + xy[1].toFixed(1) + '" role="button" aria-label="班機 ' + esc(label || "未知呼號") + '">' +
+    '<circle cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) + '" r="22" fill="rgba(0,0,0,0)"/>' +
     (sel ? '<circle cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) +
-      '" r="15" fill="none" stroke="#d32f2f" stroke-width="2.2"/>' : "") +
-    '<g transform="translate(' + xy[0].toFixed(1) + " " + xy[1].toFixed(1) + ") rotate(" + track.toFixed(0) +
-    ") scale(" + (ground ? 0.8 : 1) + ')"><path d="' + FL_PLANE_PATH + '" fill="' + fill +
-    '" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/></g>' +
-    (sel && callsign ? '<text x="' + xy[0].toFixed(1) + '" y="' + (xy[1] - 20).toFixed(1) +
+      '" r="21" fill="none" stroke="#d32f2f" stroke-width="2.4"/>' : "") +
+    '<g transform="translate(' + xy[0].toFixed(1) + " " + xy[1].toFixed(1) + ") rotate(" + track.toFixed(0) + ')">' +
+    flPlaneIconSvg(sel ? 1.12 : 0.92, ground ? "#b9c4cd" : (sel ? "#fff1f0" : "#f5f9fc")) + "</g>" +
+    (label ? '<text x="' + xy[0].toFixed(1) + '" y="' + (xy[1] - 26).toFixed(1) +
       '" text-anchor="middle" font-size="12" font-weight="900" fill="var(--ty-label)" stroke="var(--ty-label-halo)" stroke-width="3.5" paint-order="stroke">' +
-      esc(callsign) + "</text>" : "") +
+      esc(label) + "</text>" : "") +
     "</g>";
 }
+/* 地圖只顯示搜尋到的那一架；沒搜尋或找不到就不顯示任何飛機 */
 function flVisiblePlanes(){
-  if(!flPlanes) return [];
-  return flPlanes.filter(function(p){
-    return typeof p.lat === "number" && typeof p.lon === "number" &&
-      p.lon >= 114.5 && p.lon <= 127.5 && p.lat >= 18.2 && p.lat <= 29.3;
+  if(!flMapQuery || !flMapMatch || !flMapMatch.plane) return [];
+  var p = flMapMatch.plane;
+  return (typeof p.lat === "number" && typeof p.lon === "number") ? [p] : [];
+}
+/* 在台灣周邊飛機清單裡找搜尋的班機：
+   1) 航班號本身或已知呼號轉換（CI123->CAL123）完全比對；
+   2) 航空公司不在對照表、轉不了時，才用尾數（數字＋尾字母）比對並標示 how:"tail"，
+      多架尾數相同無法確定就回 ambiguous，不亂猜是哪一架。
+   已知轉換卻找不到（還沒起飛／已落地／不在範圍）不拿別家同尾數飛機冒充。 */
+function flMatchMapPlane(){
+  flMapMatch = null; flMapAmbiguous = null;
+  if(!flMapQuery || !flPlanes) return;
+  var q = flParseFlightNo(flMapQuery);
+  if(!q) return;
+  var callsignPrefix = FL_ICAO[q.prefix] || null;
+  var exact = [], tail = [];
+  flPlanes.forEach(function(p){
+    if(typeof p.lat !== "number" || typeof p.lon !== "number") return;
+    var cs = String(p.flight || "").trim().toUpperCase();
+    var pp = flParseFlightNo(cs);
+    if(!pp || pp.num !== q.num || pp.suffix !== q.suffix) return;
+    if(pp.prefix === q.prefix || (callsignPrefix && pp.prefix === callsignPrefix))
+      exact.push({plane:p, callsign:cs, how:(cs === flMapQuery ? "exact" : "callsign")});
+    else tail.push({plane:p, callsign:cs, how:"tail"});
   });
+  function pick(list){
+    list.sort(function(a, b){
+      var ga = a.plane.alt_baro === "ground" ? 1 : 0, gb = b.plane.alt_baro === "ground" ? 1 : 0;
+      return ga - gb;
+    });
+    return list[0];
+  }
+  if(exact.length){
+    var m = pick(exact);
+    flMapMatch = {hex:m.plane.hex || null, callsign:m.callsign, how:m.how, plane:m.plane};
+    return;
+  }
+  if(!callsignPrefix && tail.length){
+    var hexes = {};
+    tail.forEach(function(t){ hexes[t.plane.hex || t.callsign] = t; });
+    var uniq = Object.keys(hexes).map(function(k){ return hexes[k]; });
+    if(uniq.length === 1){
+      var t = uniq[0];
+      flMapMatch = {hex:t.plane.hex || null, callsign:t.callsign, how:"tail", plane:t.plane};
+    }else{
+      flMapAmbiguous = uniq.map(function(t){ return t.callsign; }).sort();
+    }
+  }
 }
 /* ---------- 點選飛機的路線：過去軌跡（實線）＋預定路線（虛線大圓弧） ----------
    過去軌跡只記錄頁面開啟後每 30 秒更新到的實際位置（記憶體內，關頁消失），
@@ -4143,7 +4276,21 @@ function flSelectedRouteSvg(){
   var callsign = p ? String(p.flight || "").trim() : "";
   var coords = callsign ? flRouteCoords(flRouteCache[callsign]) : null;
   if(coords){
-    var arc = flGreatCirclePts(coords.origin, coords.destination);
+    /* 預定路線經過飛機目前位置：起點→飛機→終點兩段大圓弧。
+       直線大圓弧常與實際航路差很遠（如釜山→芽莊直線壓中國沿岸、實際走台灣東邊），
+       兩段畫法讓虛線跟著飛機彎，每 30 秒更新位置時同步重畫。 */
+    var arc;
+    if(p && typeof p.lat === "number" && typeof p.lon === "number"){
+      var planePos = {lon:p.lon, lat:p.lat};
+      var seg1 = flGreatCirclePts(coords.origin, planePos);
+      var seg2 = flGreatCirclePts(planePos, coords.destination);
+      /* 跨換日線時第二段經度對齊第一段尾端，避免線跳回地圖另一邊 */
+      var shiftX = Math.round((seg1[seg1.length-1][0] - seg2[0][0]) / (360*FL_SX)) * 360*FL_SX;
+      if(shiftX) seg2 = seg2.map(function(q){ return [q[0] + shiftX, q[1]]; });
+      arc = seg1.concat(seg2.slice(1));
+    }else{
+      arc = flGreatCirclePts(coords.origin, coords.destination);
+    }
     var arcStr = arc.map(function(q){ return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
     lines += '<polyline points="' + arcStr + '" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" pointer-events="none"/>' +
       '<polyline class="fl-planned-route" points="' + arcStr + '" fill="none" stroke="#ef6c00" stroke-width="2.4" stroke-dasharray="8 6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" pointer-events="none"/>';
@@ -4160,28 +4307,45 @@ function flSelectedRouteSvg(){
   }
   return [lines, labels];
 }
-function clearPlaneSelection(closeSheetToo){
-  if(!flSelectedHex && !flSheetHex){
-    if(closeSheetToo) closeSheet();
+/* 清除地圖搜尋：回到無飛機狀態（只剩底圖＋提示），停止抓飛機位置 */
+function clearFlMapSearch(){
+  flMapQuery = ""; flMapMatch = null; flMapAmbiguous = null;
+  flSelectedHex = null; flSheetHex = null;
+  flMapCenteredFor = ""; flMapSheetFor = ""; flTimes = null;
+  var input = document.getElementById("fl-map-search");
+  if(input) input.value = "";
+  var clearBtn = document.getElementById("fl-map-clear-btn");
+  if(clearBtn) clearBtn.hidden = true;
+  closeSheet();
+  renderFlightMap();
+  startFlPlanesTimer();
+}
+/* 搜尋班機：正規化航班號、記最近 5 筆（與看板共用）、抓位置與出發／抵達時間 */
+function searchFlMapFlight(raw){
+  var no = flMapQueryNorm(raw);
+  var statusEl = document.getElementById("fl-planes-status");
+  if(!no){
+    if(statusEl) statusEl.textContent = "請輸入航班號，例如 CI123、JX32（也可輸入呼號 CAL123）";
     return;
   }
-  flSelectedHex = null;
-  flSheetHex = null;
-  if(closeSheetToo) closeSheet();
-  renderFlightMap();
+  flMapQuery = no; flMapMatch = null; flMapAmbiguous = null;
+  flSelectedHex = null; flMapCenteredFor = ""; flMapSheetFor = "";
+  var input = document.getElementById("fl-map-search");
+  if(input) input.value = no;
+  var clearBtn = document.getElementById("fl-map-clear-btn");
+  if(clearBtn) clearBtn.hidden = false;
+  if(typeof flRecentAdd === "function") flRecentAdd(no); /* 與機場看板共用最近 5 筆 */
+  flTimes = null;
+  flFetchTimes(true);
+  renderFlightMap(); /* 先清掉上一架，狀態顯示查詢中 */
+  fetchFlPlanes();
+  startFlPlanesTimer();
 }
 function renderFlightMap(){
   var el = document.getElementById("fl-map");
   var statusEl = document.getElementById("fl-planes-status");
   if(!el) return;
-  var planes = flVisiblePlanes().slice();
-  planes.sort(function(a,b){
-    var ga = a.alt_baro === "ground" ? 0 : 1, gb = b.alt_baro === "ground" ? 0 : 1;
-    if(ga !== gb) return ga - gb;
-    if(a.hex === flSelectedHex) return 1;
-    if(b.hex === flSelectedHex) return -1;
-    return 0;
-  });
+  var planes = flVisiblePlanes(); /* 搜尋制：最多一架 */
   var routeSvg = flSelectedRouteSvg();
   var inner = flLandSvg() + routeSvg[0] + planes.map(flPlaneSvg).join("") + routeSvg[1];
   if(myPos){
@@ -4189,7 +4353,7 @@ function renderFlightMap(){
     if(mxy[0] >= -40 && mxy[0] <= 496 && mxy[1] >= -40 && mxy[1] <= 460)
       inner += myMarkerSvg(mxy, false, true, true);
   }
-  el.innerHTML = '<svg viewBox="0 0 456 420" role="group" aria-label="台灣周邊即時飛機地圖，可縮放拖曳，點飛機看詳細">' +
+  el.innerHTML = '<svg viewBox="0 0 456 420" role="group" aria-label="班機即時位置地圖，搜尋航班號只顯示該班機，可縮放拖曳，點飛機看詳細">' +
     '<rect x="0" y="0" width="456" height="420" fill="var(--sea)"/>' +
     '<g class="pz-layer">' + inner + "</g></svg>";
   Array.prototype.forEach.call(el.querySelectorAll("[data-plane]"), function(g){
@@ -4201,11 +4365,9 @@ function renderFlightMap(){
       if(p) openPlaneSheet(p);
     });
   });
-  /* 點地圖空白處取消選取：路線與詳情卡一起消失（拖曳／縮放已被手勢層擋下） */
+  /* 點地圖空白處只關詳情卡，搜尋的班機與路線保留（拖曳／縮放已被手勢層擋下） */
   var flSvg = el.querySelector("svg");
-  if(flSvg) flSvg.addEventListener("click", function(){
-    if(flSelectedHex) clearPlaneSelection(true);
-  });
+  if(flSvg) flSvg.addEventListener("click", function(){ closeSheet(); });
   bindMyLoc(el);
   pzApply("fl-map");
   flPlanesVisible = planes.length;
@@ -4215,45 +4377,296 @@ function renderFlightMap(){
 function updateFlPlanesStatus(){
   var statusEl = document.getElementById("fl-planes-status");
   if(!statusEl) return;
-  flUpdateStaleBanner("fl-planes-stale", flPlanes ? flPlanesAt : null,
-    flPlanesError ? flPlanesErrorAt : null, "舊位置", "航空公司／機場公告");
-  if(!flPlanes){
-    statusEl.textContent = flPlanesError
-      ? "拿不到飛機位置（adsb.lol 連不上），不顯示假飛機。更新失敗：" +
-        flHmTaipei(flPlanesErrorAt || new Date(), true) + "（台北時間）。請確認網路按「重新整理」。"
-      : (flPlanesStarted ? "正在取得飛機位置…" : "點開地圖後更新飛機位置…");
+  if(!flMapQuery){
+    flUpdateStaleBanner("fl-planes-stale", null, null, "舊位置", "航空公司／機場公告");
+    statusEl.textContent = "搜尋航班號顯示班機位置";
     return;
   }
-  statusEl.textContent = "台灣周邊 " + flPlanes.length + " 架飛機（圖上顯示 " + flPlanesVisible +
-    " 架）· 資料更新時間 " + (flPlanesAt ? flHmTaipei(flPlanesAt, true) : "—") + "（台北時間）" +
-    " · 每 30 秒自動更新 · 點飛機看呼號／機型／高度／速度" +
+  flUpdateStaleBanner("fl-planes-stale", flPlanes ? flPlanesAt : null,
+    flPlanesError ? flPlanesErrorAt : null, "舊位置", "航空公司／機場公告");
+  var atText = flPlanesAt ? flHmTaipei(flPlanesAt, true) : "—";
+  if(!flPlanes){
+    statusEl.textContent = flPlanesError
+      ? "拿不到飛機位置（adsb.lol 連不上），不顯示假位置。更新失敗：" +
+        flHmTaipei(flPlanesErrorAt || new Date(), true) + "（台北時間）。請確認網路，每 30 秒自動再查。"
+      : "正在查詢 " + flMapQuery + " 的即時位置…";
+    return;
+  }
+  var tail = " · 資料更新時間 " + atText + "（台北時間）" +
     (flPlanesError
-      ? " · 更新失敗（" + flHmTaipei(flPlanesErrorAt || new Date(), true) + "），圖上為 " +
-        (flPlanesAt ? flHmTaipei(flPlanesAt, true) : "—") + " 的舊位置"
+      ? " · 更新失敗（" + flHmTaipei(flPlanesErrorAt || new Date(), true) + "），圖上為 " + atText + " 的舊位置"
       : (flIsStale(flPlanesAt) ? " · 資料可能過舊" : ""));
+  if(flMapMatch){
+    var m = flMapMatch;
+    statusEl.textContent = flMapQuery +
+      (m.callsign && m.callsign !== flMapQuery ? "（呼號 " + m.callsign + "）" : "") +
+      (m.how === "tail" ? " · 尾數比對找到 " + m.callsign + "，請確認是否為所查班機" : "") +
+      " · 每 30 秒自動更新位置與軌跡 · 點飛機看詳細" + tail;
+  }else if(flMapAmbiguous && flMapAmbiguous.length){
+    statusEl.textContent = "目前無法確定 " + flMapQuery + " 是哪一架：台灣周邊有 " +
+      flMapAmbiguous.length + " 架尾數相同的飛機（呼號 " +
+      flMapAmbiguous.slice(0, 6).join("、") + (flMapAmbiguous.length > 6 ? "…" : "") +
+      "），請確認航空公司代碼或輸入完整呼號再查。每 30 秒自動再查" + tail;
+  }else{
+    statusEl.textContent = "目前找不到 " + flMapQuery +
+      " 的即時位置（可能還沒起飛、已落地或不在台灣周邊）。每 30 秒自動再查" + tail;
+  }
 }
 function fetchFlPlanes(){
-  if(!flMapOpen) return; /* 地圖收合時不抓飛機位置 */
+  if(!flMapOpen || !flMapQuery) return; /* 地圖收合或沒搜尋班機時不抓飛機位置 */
   flPlanesStarted = true;
+  var queryAtStart = flMapQuery;
   fetchJSON(FL_PROXY + "/planes?lat=23.8&lon=121&dist=250").then(function(data){
+    if(queryAtStart !== flMapQuery) return; /* 已換搜尋／清除，舊結果不套用 */
     flPlanes = (data && Array.isArray(data.ac)) ? data.ac : [];
-    flRecordTrails(flPlanes); /* 記錄實際軌跡，點選時畫實線 */
     flPlanesAt = flValidDate(data && data.fetchedAt) || new Date();
     flPlanesError = false; flPlanesErrorAt = null;
-    renderFlightMap();
-    /* 彈窗開著時同步更新該架飛機數字；已離開範圍就明說 */
-    if(flSheetHex && !document.getElementById("county-sheet").hidden){
-      var p = null;
-      flPlanes.forEach(function(x){ if(x.hex === flSheetHex) p = x; });
-      if(p) updatePlaneSheet(p);
-      else document.getElementById("sheet-body").innerHTML =
-        "這架飛機已離開台灣周邊範圍，或訊號中斷。<br>" +
-        '<span class="src">位置：adsb.lol 社群資料，非官方。</span>';
+    flMatchMapPlane();
+    if(flMapMatch){
+      flSelectedHex = flMapMatch.hex;
+      flRecordTrails([flMapMatch.plane]); /* 只記錄搜尋班機的實際軌跡，畫實線 */
+      flEnsureRoute(flMapMatch.plane);
+      flEnsureAircraft(flMapMatch.plane);
+      flMaybeFetchTimesForRoute();
+    }else{
+      flSelectedHex = null;
     }
+    renderFlightMap();
+    if(flMapMatch){
+      var key = flMapQuery + "|" + (flMapMatch.hex || flMapMatch.callsign);
+      if(flMapCenteredFor !== key){
+        flMapCenteredFor = key;
+        var xy = flProject(flMapMatch.plane.lon, flMapMatch.plane.lat);
+        pzCenter("fl-map", xy[0], xy[1], 2.6); /* 首次找到自動置中放大，之後更新不搶地圖 */
+      }
+      if(flMapSheetFor !== key){
+        flMapSheetFor = key;
+        openPlaneSheet(flMapMatch.plane); /* 首次找到自動開詳情卡，關掉後不再重開 */
+      }else if(flSheetHex && !document.getElementById("county-sheet").hidden){
+        updatePlaneSheet(flMapMatch.plane); /* 詳情卡開著就同步更新數字 */
+      }
+    }else if(flSheetHex && !document.getElementById("county-sheet").hidden){
+      document.getElementById("sheet-body").innerHTML =
+        "目前找不到 " + esc(flMapQuery) + " 的即時位置（可能還沒起飛、已落地或不在台灣周邊）。<br>" +
+        flTimesHtml() +
+        '<span class="src">位置：adsb.lol 社群資料，非官方；每 30 秒自動再查。</span>';
+    }
+    /* 出發／抵達時間跟著刷新（預計時間會變）：有找到看板每 60 秒；
+       找不到時看板整天同一份，5 分鐘再查一次就好，省流量 */
+    if(flTimes && flTimes.fetchedAt && !flTimes.loading &&
+       Date.now() - flTimes.fetchedAt > (flTimes.foundBoards.length ? 55*1000 : 5*60*1000))
+      flFetchTimes(false);
   }).catch(function(e){
+    if(queryAtStart !== flMapQuery) return;
     flPlanesError = true; flPlanesErrorAt = new Date();
     renderFlightMap();
   });
+}
+/* 起訖機場（adsbdb）：查到後補畫虛線預定路線、補抓台灣端看板時間、更新詳情卡 */
+function flEnsureRoute(p){
+  var callsign = String(p.flight || "").trim().toUpperCase();
+  if(!callsign || !/^[A-Z0-9]+$/.test(callsign) || (callsign in flRouteCache)) return;
+  flRouteCache[callsign] = undefined; /* 查詢中 */
+  fetchJSON("https://api.adsbdb.com/v0/callsign/" + encodeURIComponent(callsign)).then(function(data){
+    flRouteCache[callsign] =
+      (data && data.response && data.response.flightroute) ? data.response.flightroute : null;
+  }).catch(function(e){
+    flRouteCache[callsign] = null; /* 查不到留空，不捏造 */
+  }).then(function(){
+    if(flMapMatch && flMapMatch.hex === p.hex){
+      renderFlightMap();
+      flMaybeFetchTimesForRoute();
+      if(flSheetHex === p.hex && !document.getElementById("county-sheet").hidden)
+        updatePlaneSheet(flMapMatch.plane);
+    }
+  });
+}
+/* 飛機資料（adsbdb aircraft 端點）：註冊號、完整機型、營運者、照片。
+   免費來源沒有製造年份，機齡不猜，詳情卡明寫未公布。 */
+function flEnsureAircraft(p){
+  var hex = String(p.hex || "").toLowerCase();
+  if(!hex || !/^[0-9a-f]+$/.test(hex) || (hex in flAircraftCache)) return;
+  flAircraftCache[hex] = undefined; /* 查詢中 */
+  fetchJSON("https://api.adsbdb.com/v0/aircraft/" + encodeURIComponent(hex)).then(function(data){
+    flAircraftCache[hex] =
+      (data && data.response && data.response.aircraft) ? data.response.aircraft : null;
+  }).catch(function(e){
+    flAircraftCache[hex] = null;
+  }).then(function(){
+    if(flMapMatch && flMapMatch.hex === p.hex && flSheetHex === p.hex &&
+       !document.getElementById("county-sheet").hidden)
+      updatePlaneSheet(flMapMatch.plane);
+  });
+}
+/* ---------- 搜尋班機的出發／抵達時間（台灣機場 TDX 看板） ----------
+   看板一張只有一端時間：出發看板給表定／預計／實際出發，抵達看板給抵達端。
+   先查桃園／松山／台中／高雄出發＋抵達看板比對航班號；找到後另一端若是
+   台灣機場再補查該機場看板；國外端免費來源沒有時間，明寫未公布、不猜。
+   AirLabs 開通後在這裡補國外端時間與機齡。 */
+function flTimesBoardKey(ap, dir){ return ap + "|" + dir; }
+function flFetchTimes(first){
+  if(!flMapQuery) return;
+  if(first || !flTimes || flTimes.flight !== flMapQuery){
+    flTimes = {flight:flMapQuery, dep:null, arr:null, depAp:"", arrAp:"",
+               loading:true, error:false, fetchedAt:null, boards:{}, foundBoards:[]};
+    ["TPE","TSA","RMQ","KHH"].forEach(function(ap){
+      flTimes.boards[flTimesBoardKey(ap, "Departure")] = 1;
+      flTimes.boards[flTimesBoardKey(ap, "Arrival")] = 1;
+    });
+  }
+  flRunTimesFetch();
+}
+function flRunTimesFetch(){
+  var t = flTimes;
+  if(!t || t.loading && t.fetchedAt) return;
+  t.loading = true;
+  var flight = t.flight;
+  var keys = Object.keys(t.boards);
+  var jobs = keys.map(function(key){
+    var parts = key.split("|");
+    return fetchJSON(FL_PROXY + "/board?airport=" + parts[0] + "&dir=" + parts[1])
+      .then(function(data){ return {key:key, ap:parts[0], dir:parts[1], flights:(data && data.flights) || []}; })
+      .catch(function(e){ return {key:key, ap:parts[0], dir:parts[1], flights:null}; });
+  });
+  Promise.all(jobs).then(function(results){
+    if(!flTimes || flTimes.flight !== flight) return; /* 已換搜尋 */
+    var anyOk = false, extra = [];
+    results.forEach(function(r){
+      if(!r.flights) return;
+      anyOk = true;
+      var entry = flFindBoardEntry(r.flights, flight);
+      if(!entry) return;
+      if(t.foundBoards.indexOf(r.key) < 0) t.foundBoards.push(r.key);
+      if(r.dir === "Departure"){
+        t.dep = entry; t.depAp = entry.DepartureAirportID || r.ap;
+        if(entry.ArrivalAirportID) t.arrAp = t.arrAp || entry.ArrivalAirportID;
+        if(entry.ArrivalAirportID && FL_TW_AIRPORTS[entry.ArrivalAirportID] && !t.arr)
+          extra.push(flTimesBoardKey(entry.ArrivalAirportID, "Arrival"));
+      }else{
+        t.arr = entry; t.arrAp = entry.ArrivalAirportID || r.ap;
+        if(entry.DepartureAirportID) t.depAp = t.depAp || entry.DepartureAirportID;
+        if(entry.DepartureAirportID && FL_TW_AIRPORTS[entry.DepartureAirportID] && !t.dep)
+          extra.push(flTimesBoardKey(entry.DepartureAirportID, "Departure"));
+      }
+    });
+    t.error = !anyOk;
+    t.fetchedAt = Date.now();
+    t.loading = false;
+    /* 之後刷新只查有這班的看板，省流量；查詢期間新加入的看板保留待查 */
+    var pending = Object.keys(t.boards).filter(function(k){ return keys.indexOf(k) < 0; });
+    if(t.foundBoards.length){
+      t.boards = {};
+      t.foundBoards.forEach(function(k){ t.boards[k] = 1; });
+      pending.forEach(function(k){ t.boards[k] = 1; });
+    }
+    var newBoards = extra.filter(function(k){ return !t.boards[k]; });
+    newBoards.forEach(function(k){ t.boards[k] = 1; });
+    if(newBoards.length || pending.length) flRunTimesFetch(); /* 補查另一端台灣機場看板 */
+    flRefreshPlaneSheet();
+  });
+}
+/* 起訖機場查到後：台灣端機場不在已查清單就補查（國內線小機場、台中／高雄國際線） */
+function flMaybeFetchTimesForRoute(){
+  if(!flMapQuery || !flMapMatch) return;
+  if(!flTimes || flTimes.flight !== flMapQuery){ flFetchTimes(true); return; }
+  var route = flRouteCache[flMapMatch.callsign];
+  if(!route) return;
+  var t = flTimes, added = false;
+  [["origin", "Departure", "dep"], ["destination", "Arrival", "arr"]].forEach(function(spec){
+    var ap = route[spec[0]] && (route[spec[0]].iata_code || "");
+    if(!ap) return;
+    if(spec[2] === "dep") t.depAp = t.depAp || ap; else t.arrAp = t.arrAp || ap;
+    if(FL_TW_AIRPORTS[ap] && !t[spec[2]]){
+      var key = flTimesBoardKey(ap, spec[1]);
+      if(!t.boards[key]){ t.boards[key] = 1; added = true; }
+    }
+  });
+  if(added && !t.loading) flRunTimesFetch();
+}
+function flFindBoardEntry(flights, flight){
+  var q = flParseFlightNo(flight);
+  if(!q) return null;
+  var today = flTodayTaipei(), best = null;
+  (flights || []).forEach(function(f){
+    if(f.IsCargo) return;
+    if(String(f.FlightDate || "").slice(0, 10) !== today) return;
+    var p = flParseFlightNo((f.AirlineID || "") + (f.FlightNumber || ""));
+    if(!p || p.prefix !== q.prefix || p.num !== q.num || p.suffix !== q.suffix) return;
+    best = f;
+  });
+  return best;
+}
+function flRefreshPlaneSheet(){
+  if(flMapMatch && flSheetHex && flSheetHex === flMapMatch.hex &&
+     !document.getElementById("county-sheet").hidden)
+    updatePlaneSheet(flMapMatch.plane);
+}
+function flTimePart(label, sched, est, act, remark, extra){
+  if(!sched) return label + "：時間未公布<br>";
+  var parts = ["表定 <b>" + sched.hm + "</b>"];
+  var diffBase = act || est;
+  if(act) parts.push("實際 <b>" + act.hm + "</b>");
+  else if(est && est.hm !== sched.hm) parts.push("預計 <b>" + est.hm + "</b>");
+  var diff = "";
+  if(diffBase){
+    var mins = Math.round((diffBase.epoch - sched.epoch) / 60000);
+    if(mins > 0) diff = ' <span class="fl-delay">延誤 ' + mins + " 分鐘</span>";
+    else if(mins < 0) diff = ' <span class="fl-early">提早 ' + (-mins) + " 分鐘</span>";
+  }
+  var remarkHtml = "";
+  if(remark){
+    remarkHtml = /取消/.test(remark)
+      ? ' <span class="fl-delay">' + esc(remark) + "</span>"
+      : "（" + esc(remark) + "）";
+  }
+  return label + "：" + parts.join(" · ") + diff + remarkHtml + (extra || "") + "<br>";
+}
+function flTimesHtml(){
+  var t = flTimes;
+  if(!flMapQuery || !t || t.flight !== flMapQuery) return "";
+  var head = '<span class="src">出發／抵達時間（台北時間，台灣機場看板）</span><br>';
+  if(t.loading && !t.dep && !t.arr) return head + "出發／抵達時間查詢中…<br>";
+  if(t.error && !t.dep && !t.arr)
+    return head + "拿不到台灣機場看板時間，不顯示假時間。<br>";
+  if(!t.dep && !t.arr){
+    if(t.loading) return head + "出發／抵達時間查詢中…<br>";
+    return head + "台灣機場看板找不到 " + esc(t.flight) +
+      " 的時間（可能不在今天看板範圍，或為共掛班號）。<br>";
+  }
+  var html = head;
+  /* 出發端 */
+  if(t.dep){
+    var depName = flAirportName(t.depAp);
+    var gate = String(t.dep.Gate || "").trim();
+    html += flTimePart("出發 " + esc(t.depAp) + (depName ? " " + esc(depName) : ""),
+      flParseLocal(t.dep.ScheduleDepartureTime),
+      flParseLocal(t.dep.EstimatedDepartureTime),
+      flParseLocal(t.dep.ActualDepartureTime),
+      flRemarkZh(t.dep.DepartureRemark),
+      gate ? " · 登機門 <b>" + esc(gate) + "</b>" : "");
+  }else if(t.depAp && !FL_TW_AIRPORTS[t.depAp]){
+    var dn = flAirportName(t.depAp);
+    html += "出發 " + esc(t.depAp) + (dn ? " " + esc(dn) : "") + "：國外端時間未公布<br>";
+  }else if(t.loading){
+    html += "出發時間查詢中…<br>";
+  }
+  /* 抵達端 */
+  if(t.arr){
+    var arrName = flAirportName(t.arrAp);
+    var bag = String(t.arr.BaggageClaim || "").trim();
+    html += flTimePart("抵達 " + esc(t.arrAp) + (arrName ? " " + esc(arrName) : ""),
+      flParseLocal(t.arr.ScheduleArrivalTime),
+      flParseLocal(t.arr.EstimatedArrivalTime),
+      flParseLocal(t.arr.ActualArrivalTime),
+      flRemarkZh(t.arr.ArrivalRemark),
+      bag ? " · 行李轉盤 <b>" + esc(bag) + "</b>" : "");
+  }else if(t.arrAp && !FL_TW_AIRPORTS[t.arrAp]){
+    var an = flAirportName(t.arrAp);
+    html += "抵達 " + esc(t.arrAp) + (an ? " " + esc(an) : "") + "：國外端時間未公布<br>";
+  }else if(t.loading){
+    html += "抵達時間查詢中…<br>";
+  }
+  return html;
 }
 function flRouteLine(route){
   if(route === undefined) return "起訖機場查詢中…<br>";
@@ -4268,21 +4681,54 @@ function flRouteLine(route){
   if(route.airline && route.airline.name) line += "（" + esc(route.airline.name) + "）";
   return line + "<br>";
 }
+/* 飛機資料：註冊號（機尾編號）、完整機型、營運者、照片；機齡免費來源未公布，不猜年份 */
+function flAircraftHtml(p){
+  var hex = String(p.hex || "").toLowerCase();
+  var ac = hex ? flAircraftCache[hex] : null;
+  var lines = [];
+  if(ac === undefined){
+    lines.push("飛機資料查詢中…<br>");
+  }else if(ac){
+    if(ac.registration) lines.push("註冊號（機尾編號）：<b>" + esc(ac.registration) + "</b><br>");
+    var typeName = [ac.manufacturer, ac.type].filter(Boolean).join(" ");
+    if(typeName || ac.icao_type)
+      lines.push("完整機型：<b>" + esc(typeName || ac.icao_type) + "</b>" +
+        (typeName && ac.icao_type ? "（" + esc(ac.icao_type) + "）" : "") + "<br>");
+    if(ac.registered_owner) lines.push("營運者：<b>" + esc(ac.registered_owner) + "</b><br>");
+    var photo = ac.url_photo_thumbnail || ac.url_photo || "";
+    if(/^https:\/\//.test(photo))
+      lines.push('<img class="fl-plane-photo" src="' + esc(photo) + '" alt="飛機照片' +
+        (ac.registration ? " " + esc(ac.registration) : "") + '" loading="lazy">');
+  }
+  lines.push("機齡：未公布（待資料來源開通）<br>");
+  return lines.join("");
+}
+function planeSheetTitle(p){
+  var callsign = String(p.flight || "").trim().toUpperCase();
+  if(flMapQuery && callsign && flMapQuery !== callsign) return flMapQuery + " · " + callsign;
+  return flMapQuery || callsign || "未知呼號";
+}
 function planeSheetHtml(p){
-  var callsign = String(p.flight || "").trim();
+  var callsign = String(p.flight || "").trim().toUpperCase();
   var route = callsign ? flRouteCache[callsign] : null;
   var lines = [];
+  lines.push('<svg class="fl-sheet-plane-icon" viewBox="-17 -19 34 38" width="26" height="29" aria-hidden="true">' +
+    flPlaneIconSvg(1, "#f5f9fc") + "</svg>");
+  if(flMapMatch && flMapMatch.how === "tail")
+    lines.push('<b>尾數比對找到 ' + esc(callsign) + "</b>，請確認是否為所查的 " + esc(flMapQuery) + "<br>");
   lines.push(flRouteLine(route));
+  lines.push(flTimesHtml());
   var trailN = flTrailCount(p.hex);
   var plannedNote = (route === undefined)
     ? "虛線預定路線查詢中…"
     : (route && flRouteCoords(route)
-      ? "虛線為預定路線示意，實際航路以航空公司為準"
+      ? "虛線為經過目前位置的預定路線示意，實際航路以航空公司為準"
       : (route ? "起訖機場座標不足，未畫虛線預定路線" : "查不到起訖機場，未畫虛線預定路線"));
-  lines.push('<span class="src">地圖路線：<b style="color:#d32f2f">— 實線</b>為開啟頁面後記錄的實際軌跡（目前 ' +
-    trailN + " 個位置點，每 30 秒記錄一次，剛開啟時較短）；" +
-    '<b style="color:#ef6c00">┄</b> ' + plannedNote + "。點地圖空白處或關閉此卡，路線會消失。</span><br>");
+  lines.push('<span class="src">地圖路線：<b style="color:#d32f2f">— 實線</b>為搜尋後記錄的實際軌跡（目前 ' +
+    trailN + " 個位置點，每 30 秒記錄一次，剛搜尋時較短）；" +
+    '<b style="color:#ef6c00">┄</b> ' + plannedNote + "。按搜尋欄「清除」回到無飛機地圖。</span><br>");
   lines.push("機型：" + (p.t ? "<b>" + esc(p.t) + "</b>" : "未知") + "<br>");
+  lines.push(flAircraftHtml(p));
   if(p.alt_baro === "ground") lines.push("高度：<b>地面</b><br>");
   else if(typeof p.alt_baro === "number")
     lines.push("高度：<b>" + p.alt_baro.toLocaleString("en-US") + " 呎</b>（約 " +
@@ -4293,34 +4739,31 @@ function planeSheetHtml(p){
   else lines.push("地速：未知<br>");
   if(typeof p.track === "number" && isFinite(p.track))
     lines.push("航向：<b>" + Math.round(p.track) + "°</b><br>");
-  lines.push('<span class="src">位置：adsb.lol 社群資料；起訖機場：adsbdb，可能與實際不符，以航空公司公告為準。</span>');
+  lines.push('<span class="src">位置：adsb.lol 社群資料；起訖機場與飛機資料：adsbdb；出發／抵達時間：交通部 TDX 台灣機場看板。皆可能與實際不符，以航空公司公告為準。</span>');
   return lines.join("");
 }
 function updatePlaneSheet(p){
-  document.getElementById("sheet-title").textContent = String(p.flight || "").trim() || "未知呼號";
-  document.getElementById("sheet-body").innerHTML = planeSheetHtml(p);
+  document.getElementById("sheet-title").textContent = planeSheetTitle(p);
+  var body = document.getElementById("sheet-body");
+  body.innerHTML = planeSheetHtml(p);
+  /* 照片載入失敗不顯示破圖 */
+  Array.prototype.forEach.call(body.querySelectorAll("img.fl-plane-photo"), function(img){
+    img.addEventListener("error", function(){ img.style.display = "none"; });
+    if(img.complete && img.naturalWidth === 0) img.style.display = "none";
+  });
 }
 function openPlaneSheet(p){
   flSelectedHex = p.hex || null;
   flSheetHex = p.hex || null;
-  renderFlightMap(); /* 高亮選取的飛機 */
-  openSheet(String(p.flight || "").trim() || "未知呼號", planeSheetHtml(p));
-  var callsign = String(p.flight || "").trim();
-  if(callsign && /^[A-Za-z0-9]+$/.test(callsign) && !(callsign in flRouteCache)){
-    fetchJSON("https://api.adsbdb.com/v0/callsign/" + encodeURIComponent(callsign)).then(function(data){
-      flRouteCache[callsign] =
-        (data && data.response && data.response.flightroute) ? data.response.flightroute : null;
-    }).catch(function(e){
-      flRouteCache[callsign] = null; /* 查不到留空 */
-    }).then(function(){
-      if(flSheetHex === p.hex && !document.getElementById("county-sheet").hidden) updatePlaneSheet(p);
-      if(flSelectedHex === p.hex) renderFlightMap(); /* 起訖查到後補畫虛線預定路線 */
-    });
-  }
+  renderFlightMap(); /* 高亮搜尋的班機 */
+  openSheet(planeSheetTitle(p), planeSheetHtml(p));
+  updatePlaneSheet(p); /* 綁照片失敗隱藏 */
+  flEnsureRoute(p);
+  flEnsureAircraft(p);
 }
 function startFlPlanesTimer(){
   if(flPlanesTimer){ clearInterval(flPlanesTimer); flPlanesTimer = null; }
-  if(flMapOpen && flTabActive)
+  if(flMapOpen && flTabActive && flMapQuery)
     flPlanesTimer = setInterval(function(){ if(!document.hidden) fetchFlPlanes(); }, 30*1000);
 }
 function setFlMapOpen(open){
@@ -4335,17 +4778,17 @@ function setFlMapOpen(open){
   if(panel) panel.hidden = !open;
   if(open){
     renderFlightMap();
-    if(flTabActive) fetchFlPlanes();
+    if(flTabActive && flMapQuery) fetchFlPlanes();
     startFlPlanesTimer();
   }else{
-    clearPlaneSelection(true); /* 收合地圖：選取、路線與詳情卡一起消失 */
-    startFlPlanesTimer(); /* 收合：停掉每 30 秒抓飛機位置 */
+    closeSheet(); /* 收合地圖：關詳情卡、停抓位置；搜尋的班機保留，展開繼續追 */
+    startFlPlanesTimer();
   }
 }
 function startFlight(){
   flTabActive = true;
   fetchFlBoard(flBoardKey !== flAirport + "|" + flDir || !flBoardData);
-  if(flMapOpen) fetchFlPlanes();
+  if(flMapOpen && flMapQuery) fetchFlPlanes();
   stopFlightTimers();
   flBoardTimer = setInterval(function(){ if(!document.hidden) fetchFlBoard(false); }, 60*1000);
   /* 每 15 秒檢查資料年齡：超過 3 分鐘未更新就跳過舊警告（不抓資料） */
@@ -4361,8 +4804,7 @@ function stopFlightTimers(){
 function stopFlight(){
   flTabActive = false;
   stopFlightTimers();
-  flSheetHex = null;
-  flSelectedHex = null; /* 離開分頁取消選取，路線不殘留 */
+  flSheetHex = null; /* 離開分頁停抓資料；搜尋的班機保留，回來繼續追 */
 }
 /* 航班分頁初始化：記住上次機場（同中國頁記城市的作法）、綁控制項、先畫底圖；資料切到分頁才抓 */
 (function initFlight(){
@@ -4384,28 +4826,42 @@ function stopFlight(){
   document.getElementById("fl-search").addEventListener("input", renderFlBoard);
   document.getElementById("fl-refresh").addEventListener("click", function(){
     fetchFlBoard(false);
-    if(flMapOpen) fetchFlPlanes();
+    if(flMapOpen && flMapQuery) fetchFlPlanes();
   });
   document.getElementById("fl-map-toggle").addEventListener("click", function(){
     setFlMapOpen(!flMapOpen);
+  });
+  /* 地圖搜尋欄：查詢鈕／Enter／鍵盤搜尋鍵觸發；清除回到無飛機地圖 */
+  var mapSearchInput = document.getElementById("fl-map-search");
+  document.getElementById("fl-map-search-btn").addEventListener("click", function(){
+    searchFlMapFlight(mapSearchInput.value);
+    mapSearchInput.blur();
+  });
+  document.getElementById("fl-map-clear-btn").addEventListener("click", clearFlMapSearch);
+  mapSearchInput.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); searchFlMapFlight(mapSearchInput.value); mapSearchInput.blur(); }
+  });
+  mapSearchInput.addEventListener("search", function(){
+    if(mapSearchInput.value.trim()) searchFlMapFlight(mapSearchInput.value);
+    else if(flMapQuery) clearFlMapSearch(); /* 按輸入框的 ✕ 清空 */
   });
   document.addEventListener("visibilitychange", function(){
     if(document.hidden || !flTabActive) return;
     updateFlBoardStatus(); updateFlPlanesStatus(); /* 先標舊資料，再抓新的 */
     fetchFlBoard(false);
-    if(flMapOpen) fetchFlPlanes();
+    if(flMapOpen && flMapQuery) fetchFlPlanes();
   });
   renderFlightMap();
 })();
 
 
 /* ---------- 最近搜尋航班號：最多 5 筆，只存這支手機（localStorage） ----------
-   只記航班號（英數＋數字，如 CI123、JX32），機場代碼（HKG）不記。
-   記錄時機：按 Enter／搜尋鍵，或停止輸入後看板上有這班的結果。 */
+   機場看板搜尋與飛機地圖搜尋共用同一份紀錄（同一 key），兩邊都顯示快速點按列：
+   看板搜過的在地圖出現，反之亦然。只記航班號（如 CI123、JX32），機場代碼（HKG）不記；
+   輸入呼號（CAL123）轉回航班號（CI123）再記。 */
 var FL_RECENT_KEY = "fl-recent-flights", flRecentTimer = null;
 function flFlightNoNorm(v){
-  var n = String(v || "").replace(/[\s-]/g, "").toUpperCase();
-  return /^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(n) && /[A-Z]/.test(n.slice(0,2)) ? n : "";
+  return flMapQueryNorm(v);
 }
 function flRecentList(){
   try{
@@ -4431,35 +4887,42 @@ function flRecentAdd(no){
   flRecentSave(list.slice(0, 5));
 }
 function renderFlRecent(){
-  var el = document.getElementById("fl-recent");
-  if(!el) return;
   var list = flRecentList();
-  if(!list.length){ el.hidden = true; el.innerHTML = ""; return; }
-  el.hidden = false;
-  el.innerHTML = '<span class="fl-recent-label">最近搜尋</span>' + list.map(function(no){
-    return '<span class="fl-recent-chip">' +
-      '<button class="fl-recent-go" type="button" data-fl-recent="' + esc(no) +
-        '" aria-label="查詢航班 ' + esc(no) + '">' + esc(no) + "</button>" +
-      '<button class="fl-recent-del" type="button" data-fl-recent-del="' + esc(no) +
-        '" aria-label="刪除最近搜尋 ' + esc(no) + '">✕</button></span>';
-  }).join("") + '<button class="fl-recent-clear" type="button" id="fl-recent-clear">清除全部</button>';
-  Array.prototype.forEach.call(el.querySelectorAll("[data-fl-recent]"), function(btn){
-    btn.addEventListener("click", function(){
-      var no = btn.getAttribute("data-fl-recent");
-      document.getElementById("fl-search").value = no;
-      flRecentAdd(no); /* 點按查詢也算一次搜尋，移到最前 */
-      renderFlBoard();
-      if(flTabActive) fetchFlBoard(false); /* 立刻抓最新看板 */
+  /* 同一份紀錄渲染到看板與地圖兩個快速點按列；點按行為依所在位置不同 */
+  [["fl-recent", "board"], ["fl-map-recent", "map"]].forEach(function(pair){
+    var el = document.getElementById(pair[0]);
+    if(!el) return;
+    if(!list.length){ el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    el.innerHTML = '<span class="fl-recent-label">最近搜尋</span>' + list.map(function(no){
+      return '<span class="fl-recent-chip">' +
+        '<button class="fl-recent-go" type="button" data-fl-recent="' + esc(no) +
+          '" aria-label="查詢航班 ' + esc(no) + '">' + esc(no) + "</button>" +
+        '<button class="fl-recent-del" type="button" data-fl-recent-del="' + esc(no) +
+          '" aria-label="刪除最近搜尋 ' + esc(no) + '">✕</button></span>';
+    }).join("") + '<button class="fl-recent-clear" type="button" data-fl-recent-clear="1">清除全部</button>';
+    Array.prototype.forEach.call(el.querySelectorAll("[data-fl-recent]"), function(btn){
+      btn.addEventListener("click", function(){
+        var no = btn.getAttribute("data-fl-recent");
+        if(pair[1] === "map"){
+          searchFlMapFlight(no); /* 地圖：直接查該班機位置（內含記最近搜尋） */
+        }else{
+          document.getElementById("fl-search").value = no;
+          flRecentAdd(no); /* 點按查詢也算一次搜尋，移到最前 */
+          renderFlBoard();
+          if(flTabActive) fetchFlBoard(false); /* 立刻抓最新看板 */
+        }
+      });
     });
-  });
-  Array.prototype.forEach.call(el.querySelectorAll("[data-fl-recent-del]"), function(btn){
-    btn.addEventListener("click", function(){
-      var no = btn.getAttribute("data-fl-recent-del");
-      flRecentSave(flRecentList().filter(function(x){ return x !== no; }));
+    Array.prototype.forEach.call(el.querySelectorAll("[data-fl-recent-del]"), function(btn){
+      btn.addEventListener("click", function(){
+        var no = btn.getAttribute("data-fl-recent-del");
+        flRecentSave(flRecentList().filter(function(x){ return x !== no; }));
+      });
     });
-  });
-  document.getElementById("fl-recent-clear").addEventListener("click", function(){
-    flRecentSave([]);
+    el.querySelector("[data-fl-recent-clear]").addEventListener("click", function(){
+      flRecentSave([]);
+    });
   });
 }
 /* 停止輸入判定：看板上真的有這一班才記，避免記到打一半的號碼 */
