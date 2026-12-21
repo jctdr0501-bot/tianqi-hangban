@@ -338,6 +338,17 @@ footer li{margin-bottom:6px}
 }
 .sheet-body{font-size:15.5px;margin-top:6px}
 .sheet-body .segs{margin-top:10px}
+/* 未來 7 天列表（台灣縣市／中國城市彈窗共用）：固定三欄對齊、每列同高不換行；
+   哪格字多放不下，就縮那格字體適配（fitSheet7 實測寬度），不換行、不溢出 */
+.sheet7{margin-top:12px}
+.sheet7-row{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1.32fr) minmax(0,1fr);align-items:center;column-gap:6px;min-height:38px;padding:4px 0;border-top:1px solid var(--line)}
+.sheet7-cell{min-width:0;white-space:nowrap;overflow:hidden;line-height:1.25}
+.sheet7-date{font-size:14.5px;font-weight:800}
+.sheet7-mid{display:flex;align-items:center;gap:5px}
+.sheet7-icon{width:24px;height:24px;flex:none}
+.sheet7-icon svg{width:100%;height:100%;display:block}
+.sheet7-cond{font-size:14.5px}
+.sheet7-rain{font-size:13.5px;color:var(--rain);font-weight:700}
 
 /* ---- 航班 ---- */
 .fl-airports{margin-top:12px}
@@ -917,9 +928,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-21 14:38（台北時間）· 原型 v30</p>
-    <p class="set-version-sub">修出發看板顯示行李轉盤／路線錯誤；共掛班號找得到飛機；國外抵達時間推估</p>
+    <p class="set-version">版本 2026-12-21 17:23（台北時間）· 原型 v31</p>
+    <p class="set-version-sub">未來 7 天列表改固定三欄對齊、不換行，放不下的那格自動縮字</p>
     <ul class="changelog">
+      <li><b>v31 · 2026-12-21</b>　未來 7 天列表排版整齊化（台灣縣市彈窗與中國大陸城市彈窗共用同一列表，兩邊一起改）：改固定三欄對齊（日期／圖示+天氣+溫度／降雨機率），每列同高、不再有的行換行有的不換；哪格字數多放不下（例如「12/21（週一）今天」、降雨機率 100%），就只縮小那格字體適配欄寬，不換行、不溢出，特大字體與窄螢幕同樣適用，旋轉螢幕後會重新適配。</li>
       <li><b>v30 · 2026-12-21</b>　修機場看板欄位錯誤：出發看板曾顯示「行李轉盤」、路線右端變航廈數字（如 ICN 仁川 → 1）、路線方向顛倒。原因是列表渲染把列序號誤傳成機場／方向參數，已修正並加防呆（資料與目前機場／方向不一致時不拿舊資料冒充）。出發右欄正確顯示登機門＋報到櫃台，抵達右欄行李轉盤，路線左起飛右抵達。飛機位置：共掛班號（如 PG4902 實際由華航 CI835 執飛）自動從看板比對執飛班號、用執飛呼號查位置，不再查不到；多種呼號改平行查詢，不再循序等 30–40 秒，查詢中顯示已查秒數與呼號、查不到明說原因並每 30 秒自動再查。抵達時間：查證 TDX 出發看板只有出發時間、沒有抵達時間欄位，國外端抵達（與國外出發）改依航線距離推估、明確標「推估」，顯示當地時間＋台北時間；有即時位置時用剩餘距離／地速修正。五分頁全面清查（氣象天氣／颱風／地震、中國大陸、航班、桃機、設定）版面與按鈕。</li>
       <li><b>v29 · 2026-12-21</b>　桃機商家點了直達官方地圖該店：每個據點標籤各自可點，有直達連結的據點（269/387）點開官方地圖直接跳到該店資訊卡，不用再搜尋；少數沒有直達連結的據點開地圖首頁並提示搜尋店名。點店名同樣直達（多據點先到第一個有連結的據點）。來源說明大卡與版本行只保留在設定頁最下面，氣象／中國大陸／航班／桃機各頁底部不再重複顯示。</li>
       <li><b>v28 · 2026-12-21</b>　桃機商家全面核對修正：逐筆對照桃園機場官方目錄、官方室內地圖與品牌公開資料，商家 263 → 270 家（餐飲 77／購物 97／服務 96）。補漏店與服務據點（如環亞／國泰／東方宇逸貴賓室、桃園機場捷運服務台、宅配通等），修正錯誤據點、名稱與營業時間／電話，國際精品補第一航廈 3F 據點（GUCCI、Longchamp、MONCLER、TOD'S、Bottega Veneta、Salvatore Ferragamo、BVLGARI）；查不到的電話不編造、留空，位置與營業時間以官方目錄、地圖與現場為準。</li>
@@ -949,7 +961,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 等社群資料（多來源備援）、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，共 270 家），位置以官方室內地圖為準。世界海岸線：Natural Earth（簡化）。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-21 14:38（台北時間）· 原型 v30</div>
+  <div class="version">版本 2026-12-21 17:23（台北時間）· 原型 v31</div>
 </footer>
 </section>
 
@@ -1637,6 +1649,8 @@ function openSheet(title, bodyHtml){
   document.getElementById("sheet-title").textContent = title;
   document.getElementById("sheet-body").innerHTML = bodyHtml;
   document.getElementById("county-sheet").hidden = false;
+  /* 未來 7 天列表：顯示後實測欄寬，哪格放不下縮哪格字體（不換行） */
+  if(typeof fitSheet7 === "function") fitSheet7(document.getElementById("sheet-body"));
 }
 function closeSheet(){
   document.getElementById("county-sheet").hidden = true;
@@ -2001,17 +2015,38 @@ function sheet7Html(data){
     var d = t.slice(0,10); if(!seen[d]){ seen[d]=1; dates.push(d); }
   });
   var todayStr = todayTaipeiStr();
-  return '<div style="margin-top:12px"><b>未來 7 天</b>' + dates.slice(0,7).map(function(date){
+  return '<div class="sheet7"><b>未來 7 天</b>' + dates.slice(0,7).map(function(date){
     var r = dayRange(data, date); if(!r) return "";
     var p = date.split("-"), wd = WEEK[new Date(Date.UTC(+p[0], +p[1]-1, +p[2])).getUTCDay()];
     var c = condOf(r.code);
-    return '<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)">' +
-      '<span style="min-width:86px;font-weight:800">' + (+p[1]) + "/" + (+p[2]) + "（週" + wd + "）" + (date===todayStr?" 今天":"") + "</span>" +
-      '<span style="width:26px;height:26px;flex:none">' + wxIcon(c[1]) + "</span>" +
-      "<span>" + esc(c[0]) + " " + Math.round(r.lo) + "~" + Math.round(r.hi) + "°</span>" +
-      '<span style="color:var(--rain);font-weight:700">降雨機率 ' + Math.round(r.rain) + "%</span></div>";
+    /* 固定三欄：日期／圖示+天氣+溫度／降雨機率，每列同高不換行；
+       data-base 為該格原字級，fitSheet7 放不下時只縮那格 */
+    return '<div class="sheet7-row">' +
+      '<span class="sheet7-cell sheet7-date sheet7-fit" data-base="14.5">' + (+p[1]) + "/" + (+p[2]) + "（週" + wd + "）" + (date===todayStr?" 今天":"") + "</span>" +
+      '<span class="sheet7-cell sheet7-mid"><span class="sheet7-icon">' + wxIcon(c[1]) + "</span>" +
+      '<span class="sheet7-cell sheet7-cond sheet7-fit" data-base="14.5">' + esc(c[0]) + " " + Math.round(r.lo) + "~" + Math.round(r.hi) + "°</span></span>" +
+      '<span class="sheet7-cell sheet7-rain sheet7-fit" data-base="13.5">降雨機率 ' + Math.round(r.rain) + "%</span></div>";
   }).join("") + "</div>";
 }
+/* 7 天列表單格縮字：實測每格內容寬度，超過欄寬就逐級縮小那格字體到放得下，
+   不換行、不溢出；特大字體（zoom）與窄螢幕同樣適用。先還原原字級再量，
+   旋轉／變寬後重跑可放大回來。 */
+function fitSheet7(root){
+  if(!root) return;
+  Array.prototype.forEach.call(root.querySelectorAll(".sheet7-fit"), function(el){
+    var size = parseFloat(el.getAttribute("data-base")) || 14;
+    el.style.fontSize = size + "px";
+    var guard = 0;
+    while(el.scrollWidth > el.clientWidth + 1 && size > 8.5 && guard++ < 24){
+      size -= 0.5;
+      el.style.fontSize = size + "px";
+    }
+  });
+}
+window.addEventListener("resize", function(){
+  var sheet = document.getElementById("county-sheet");
+  if(sheet && !sheet.hidden) fitSheet7(document.getElementById("sheet-body"));
+});
 function segsHtml(data, dateStr){
   var names = ["上午","下午","晚上"];
   return '<div class="segs">' + segmentSummary(data, dateStr).map(function(seg, i){
