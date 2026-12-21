@@ -400,10 +400,49 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
 .fl-copy-toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.fl-copy-toast{transition:none}}
 .fl-airline{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:6px;vertical-align:1px}
+/* 航空公司名稱後面的 logo 小圖：白底圓角小牌襯底，深色外觀也看得清；
+   查不到真 logo 的航空公司改品牌色底＋代碼徽章後備，不放別家 logo */
+.fl-logo-img{width:24px;height:24px;object-fit:contain;background:#fff;border:1px solid rgba(127,127,127,.35);border-radius:6px;padding:1px;margin-left:6px;vertical-align:-7px}
+.fl-logo{display:inline-flex;align-items:center;justify-content:center;min-width:31px;height:19px;padding:0 5px;margin-left:6px;border-radius:5px;border:1px solid rgba(127,127,127,.4);font-size:10.5px;font-weight:900;letter-spacing:.07em;line-height:1;vertical-align:-4px}
+/* 已過去航班收合展開鈕：更早的航班收進來，點按展開／收合 */
+.fl-past-btn{width:100%;min-height:48px;margin:10px 0 2px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;text-align:left;-webkit-tap-highlight-color:transparent}
+.fl-past-btn:active{background:var(--accent-soft)}
+.fl-past-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fl-past-chev{flex:none;color:var(--muted);font-size:17px;transition:transform .15s}
+.fl-past-btn[aria-expanded="true"] .fl-past-chev{transform:rotate(180deg)}
+.fl-past-rows[hidden]{display:none}
+.fl-past-rows .fl-row{opacity:.72}
 .fl-route{font-size:15px;font-weight:800;line-height:1.4;margin-top:1px;overflow-wrap:anywhere}
 .fl-route-code{white-space:nowrap;letter-spacing:.02em}
 .fl-route-arrow{color:var(--muted);font-weight:700;padding:0 2px}
-.fl-meta{font-size:13.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.fl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13.5px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+/* 追蹤鈴鐺：每列第三行（航廈徽章旁）膠囊按鈕，追蹤中實心鈴鐺＋主色底；390px 寬不擠欄寬 */
+.fl-track-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:4px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:13.5px;font-weight:900;line-height:1.2;-webkit-tap-highlight-color:transparent}
+.fl-track-btn svg{width:16px;height:16px;flex:none}
+.fl-track-btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fl-track-btn:active{border-color:var(--accent);color:var(--accent)}
+.fl-track-btn.on:active{color:var(--accent-ink)}
+.fl-track-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* 追蹤清單小區（航班分頁上方）：航班號＋起訖＋表定時間，可取消 */
+.fl-tracked[hidden]{display:none}
+.fl-tracked-head{font-size:16px;margin-bottom:2px}
+.fl-tracked-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.fl-tracked-main{flex:1;min-width:0;font-size:15.5px;font-weight:800;overflow-wrap:anywhere}
+.fl-tracked-sub{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:1px}
+.fl-tracked-cancel{flex:none;min-height:38px;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:800;-webkit-tap-highlight-color:transparent}
+.fl-tracked-cancel:active{border-color:var(--accent);color:var(--accent)}
+.fl-tracked-cancel:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* 航廈標示：文字維持「航廈 1」「航廈 2」不變，改彩色膠囊徽章明顯一點；
+   航廈 1 藍色、航廈 2 紫色固定分色，掃一眼就分得出走哪個航廈（其他航廈值用中性色） */
+.fl-terminal{display:inline-flex;align-items:center;padding:1px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--ink);font-size:13.5px;font-weight:900;line-height:1.45}
+.fl-terminal.t1{background:#e1f0f6;border-color:#0b6e99;color:#0a4d6e}
+.fl-terminal.t2{background:#efe7fb;border-color:#7c4dbd;color:#4a2a7a}
+html[data-theme="dark"] .fl-terminal.t1{background:#14384c;border-color:#2ea3d4;color:#bfe6f7}
+html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;color:#ddccff}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .fl-terminal.t1{background:#14384c;border-color:#2ea3d4;color:#bfe6f7}
+  html:not([data-theme="light"]) .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;color:#ddccff}
+}
 .fl-gate{text-align:right;align-self:center}
 .fl-gate-k{display:block;font-size:12px;font-weight:800;color:var(--muted)}
 .fl-gate-v{display:block;font-size:21px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
@@ -683,7 +722,9 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
 <!-- ============ 航班 ============ -->
 <section class="panel" id="panel-flights" role="tabpanel" aria-labelledby="tab-flights">
   <h1>航班</h1>
-  <p class="sub">即時飛機地圖（點標題展開，搜尋航班號只顯示該班機）與台灣機場出發／抵達看板。登機門、行李轉盤、時間或狀態變更會標示「已變更」；以航空公司與機場公告為準。</p>
+  <p class="sub">即時飛機地圖（點標題展開，搜尋航班號只顯示該班機）與台灣機場出發／抵達看板。登機門、行李轉盤、時間或狀態變更會標示「已變更」；點看板每列的鈴鐺可追蹤航班，安卓 App 會通知報到櫃台／登機門／行李轉盤。以航空公司與機場公告為準。</p>
+
+  <div class="card fl-tracked" id="fl-tracked" hidden aria-label="追蹤中的航班"></div>
 
   <div class="card">
     <button class="forecast-btn" id="fl-map-toggle" type="button" aria-expanded="false" aria-controls="fl-map-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L18.2 12 L27 18 L27 20.5 L18.2 17.8 L18.2 23 L21 26 L21 28 L16 26.8 L11 28 L11 26 L13.8 23 L13.8 17.8 L5 20.5 L5 18 L13.8 12 Z" fill="currentColor"/></svg><span class="fb-label"><span class="fb-main">即時飛機地圖</span><span class="fb-place">全球查詢，只顯示該班機</span></span><span class="fb-hint">點開看</span><span class="fb-chev" aria-hidden="true">▾</span></button>
@@ -778,9 +819,12 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-21 10:36（台北時間）· 原型 v19</p>
-    <p class="set-version-sub">看板右欄登機門／行李轉盤與左欄時間上下置中</p>
+    <p class="set-version">版本 2026-12-21 11:45（台北時間）· 原型 v22</p>
+    <p class="set-version-sub">航班追蹤鈴鐺＋安卓通知（櫃台／登機門／轉盤）</p>
     <ul class="changelog">
+      <li><b>v22 · 2026-12-21</b>　航班追蹤通知：機場看板每列加「追蹤」鈴鐺按鈕（航廈徽章旁），點按追蹤／取消，追蹤中鈴鐺實心＋主色底。追蹤清單顯示在航班分頁上方（航班號＋起訖＋表定時間，可取消），存這支手機、昨天以前的自動清除。安卓 App 會在背景查看板：起飛前通知航班號、報到櫃台與登機門（登機門／櫃台變更再通知一次），抵達後通知行李轉盤；iPhone／瀏覽器沒有通知，僅記錄清單（清單下方有小字說明）。</li>
+      <li><b>v21 · 2026-12-21</b>　航空公司名稱後面改加該航空公司真正的 logo 小圖（免費公開來源、依航空公司代碼載入，白底小牌襯底深色外觀也看得清；載入失敗自動隱藏不破圖，查不到 logo 的少數航空公司改品牌色代碼徽章，不放別家 logo）。已過去航班改收合：當下時間前 1 小時內的航班直接顯示，更早的收進「已出發航班（N 班）▾」點按展開（抵達看板為「已抵達航班」），延誤還沒出發的不會被收起來；搜尋時不受收合影響，符合搜尋的已過去航班直接顯示。</li>
+      <li><b>v20 · 2026-12-21</b>　機場看板航廈標示改明顯：文字維持「航廈 1」「航廈 2」不變，改成彩色膠囊徽章（航廈 1 藍色、航廈 2 紫色，淺色／深色外觀都看得清），掃一眼就分得出走哪個航廈。補齊部分共掛航空公司中文名（中國聯合、昆明、首都、曼谷航空等）。</li>
       <li><b>v19 · 2026-12-21</b>　機場看板每一列的右欄（登機門／行李轉盤＋報到櫃台＋狀態徽章）整組改在列高內上下置中，不再靠上；左欄時間（表定＋實際／預估）也上下置中對齊。中欄航班號、路線、航廈位置不變。</li>
       <li><b>v18 · 2026-12-21</b>　機場看板每一列的航班號（含共掛航班號，如 JL5100）可點按複製：航班號加虛線底線與小複製圖示，點按複製純航班號到剪貼簿並跳「已複製 CI130」提示（約 1.5 秒消失），方便貼到上方班機位置搜尋；剪貼簿不可用時自動改用選取文字複製，仍失敗會提示手動複製。看板列排版改三行：第一行航班號大字（可點複製）＋航空公司中文小字，第二行路線「TPE 桃園 → CTS 新千歲」起訖兩端都顯示（出發看板左邊是本機場、抵達看板右邊是本機場，代碼兩邊完整、中文可換行），第三行只剩航廈等次要資訊；時間左欄不變，右欄上登機門大字、下報到櫃台（標籤＋號碼，抵達看板以行李轉盤為主、不顯示報到櫃台），狀態徽章保留。</li>
       <li><b>v17 · 2026-12-21</b>　修正搜尋班機找不到（如 CI511 桃園→北京，起飛兩小時後已在中國上空）：之前只查台灣周邊 250 海里，飛遠就超出範圍。改用呼號全球查詢（CI511 自動轉 CAL511），飛到中國、日本、東南亞都找得到；地圖自動擴大視野，同時顯示飛機與起訖路線，不把飛機畫在圖外，按「回全圖」回完整路線視野、「清除」回台灣地圖。找不到改明說可能還沒起飛、已落地或訊號覆蓋不到。位置資料忙碌時顯示「暫時忙碌，30 秒後自動再查」並保留上次成功位置，不誤報找不到。飛機地圖標題副標縮短、右側「點開看」不再被擠。外觀改三段式：自動（跟隨系統）／淺色（白底）／深色（黑底），設定分頁點按立即切換全站與所有地圖（氣象縣市、颱風、地震、中國、飛機地圖海洋／陸地／格線／標籤一起變），存這支手機、預設自動。</li>
@@ -801,7 +845,7 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 社群資料、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-21 10:36（台北時間）· 原型 v19</div>
+  <div class="version">版本 2026-12-21 11:45（台北時間）· 原型 v22</div>
 </footer>
 
 </div>
@@ -3722,13 +3766,64 @@ var FL_AIRLINE = {
   AY:"芬蘭航空",OS:"奧地利航空",LX:"瑞士航空",UA:"聯合航空",DL:"達美航空",AA:"美國航空",
   AS:"阿拉斯加航空",AC:"加拿大航空",QF:"澳洲航空",NZ:"紐西蘭航空",AI:"印度航空",
   UL:"斯里蘭卡航空",BG:"孟加拉航空",RA:"尼泊爾航空",WY:"阿曼航空",GF:"海灣航空",
-  SV:"沙烏地航空",MS:"埃及航空",ET:"衣索比亞航空"
+  SV:"沙烏地航空",MS:"埃及航空",ET:"衣索比亞航空",
+  DA:"德安航空",KN:"中國聯合航空",KY:"昆明航空",JD:"首都航空",GJ:"長龍航空",QW:"青島航空",
+  EU:"成都航空",AQ:"九元航空",BK:"奧凱航空","8L":"祥鵬航空",DR:"瑞麗航空",NS:"河北航空",
+  JT:"獅子航空",SL:"泰國獅子航空",PG:"曼谷航空",WE:"泰國微笑航空",XJ:"泰國亞洲航空X",
+  D7:"亞洲航空X",FJ:"斐濟航空",PX:"新幾內亞航空","6E":"靛藍航空",IX:"印度快運",SG:"香料航空",
+  DG:"宿霧航空"
 };
+/* 航空公司品牌色（名稱後徽章底色／字色，格式 "底色" 或 "底色/字色"，字色預設白）：
+   取各航空公司代表色，如中華紅、長榮綠、星宇金、虎航橘、國泰深青、全日空藍、日航紅 */
+var FL_AIRLINE_COLOR = {
+  CI:"#c8102e",BR:"#006747",JX:"#a67c44",IT:"#e85d04",AE:"#005eb8",B7:"#009444",
+  CX:"#005d63",HX:"#d22630",UO:"#5f259f",NX:"#0072bc",NH:"#13448f",JL:"#cc0000",
+  MM:"#da1884",GK:"#ff671f",BC:"#ffc72c/#14232e",KE:"#0067ac",OZ:"#d31145",LJ:"#7ab929",
+  TW:"#e6002d",BX:"#003a70","7C":"#ff6712",RF:"#5b2cb4",
+  MU:"#005eb8",CA:"#c8102e",CZ:"#003da5",MF:"#0091da",HU:"#c8102e",ZH:"#e31837",
+  "3U":"#c8102e",SC:"#003087",FM:"#c8102e",HO:"#e4007f","9C":"#00a651",GS:"#c8102e",PN:"#005eb8",
+  KN:"#003087",KY:"#0091da",JD:"#e31837",GJ:"#c8102e",QW:"#0091da",EU:"#e31837",AQ:"#f26522",
+  BK:"#005eb8","8L":"#009444",DR:"#c8102e",NS:"#003087",DA:"#009444",
+  SQ:"#00266b/#f2c75c",TR:"#ffc72c/#14232e",TG:"#4b2e83/#f2c75c",FD:"#ed1c24",MH:"#003087",
+  AK:"#ed1c24",OD:"#005eb8",PR:"#003087","5J":"#ffc72c/#14232e",Z2:"#ed1c24",DG:"#005eb8",
+  VN:"#007a87",VJ:"#ed1c24",QH:"#009444",GA:"#007a87",QG:"#ed1c24",ID:"#005eb8",
+  JT:"#003087",SL:"#e31837",PG:"#003087",WE:"#5b2cb4",XJ:"#ed1c24",D7:"#ed1c24",
+  EK:"#d71920",QR:"#5c0632",EY:"#c8a96a/#14232e",TK:"#e81932",KL:"#0077c8",LH:"#05164d/#ffcc00",
+  AF:"#002157",BA:"#0a2a5e",AY:"#0b1560",OS:"#d81e05",LX:"#da291c",
+  UA:"#002244",DL:"#c8102e",AA:"#0078d2",AS:"#01426a",AC:"#d22630",QF:"#e40000",NZ:"#111111",
+  AI:"#da0e29",UL:"#8a1538",BG:"#006a4e",RA:"#003087",WY:"#005eb8",GF:"#b9975b/#14232e",
+  SV:"#006c35",MS:"#003087",ET:"#078930",FJ:"#003087",PX:"#c8102e","6E":"#001b94",
+  IX:"#e31837",SG:"#e31837"
+};
+/* 航空公司 logo 小圖：免費公開來源 Google Flights 航空公司 logo（gstatic，依 IATA 代碼），
+   外部圖片連結單檔匯出到 GitHub Pages 也能載入；載入失敗由下方 error 監聽直接移除，不破圖。
+   2026-12-21 實測 102 家：以下 9 家來源只回通用佔位圖（與不存在代碼同一張），不放佔位圖，
+   改品牌色底＋代碼徽章後備；不在對照表內的代碼同樣只顯示徽章，不亂放別家 logo */
+var FL_LOGO_NONE = {RF:1,PN:1,KY:1,GJ:1,EU:1,AQ:1,NS:1,WE:1,RA:1};
+function flAirlineLogo(code){
+  code = String(code || "").trim().toUpperCase();
+  if(!code) return "";
+  if(FL_AIRLINE_COLOR[code] && !FL_LOGO_NONE[code]){
+    return '<img class="fl-logo-img" src="https://www.gstatic.com/flights/airline_logos/70px/' +
+      code + '.png" alt="" loading="lazy" decoding="async">';
+  }
+  var c = (FL_AIRLINE_COLOR[code] || "#526b7a").split("/");
+  return '<span class="fl-logo" style="background:' + c[0] + ";color:" + (c[1] || "#fff") +
+    '" aria-hidden="true">' + esc(code) + "</span>";
+}
+/* logo 載入失敗（斷網／來源移除）直接移除圖片，不留破圖框；error 不冒泡，用捕捉階段監聽 */
+document.addEventListener("error", function(e){
+  var t = e.target;
+  if(t && t.classList && t.classList.contains("fl-logo-img") && t.parentNode){
+    t.parentNode.removeChild(t);
+  }
+}, true);
 var flAirport = "TPE", flDir = "Departure";
 /* 直接顯示的主要機場只有桃園、松山；其餘收進「更多機場」展開區（預設收起） */
 var FL_MAIN_AIRPORTS = {TPE:1, TSA:1};
 var flMoreOpen = false;
 var flBoardData = null, flBoardKey = "", flBoardError = false, flFetchedAt = null, flBoardErrorAt = null;
+var flPastOpen = false; /* 已過去航班（1 小時以前）收合區是否展開；換機場／出發抵達時收起 */
 var flPrevSigs = null, flPrevKey = "", flChanged = {}, flChangedAt = null, flFetchToken = 0;
 var flPlanes = null, flPlanesAt = null, flPlanesError = false, flPlanesBusy = false, flPlanesErrorAt = null, flPlanesStarted = false, flPlanesVisible = 0;
 var flPlanesFetchToken = 0; /* 換搜尋／清除後，舊查詢結果不套用 */
@@ -3826,6 +3921,8 @@ function flParseLocal(s){
   var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(s || ""));
   if(!m) return null;
   return {hm:m[4] + ":" + m[5],
+          date:m[1] + "-" + m[2] + "-" + m[3],
+          iso:m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + ":" + m[5] + ":00+08:00",
           epoch:Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) - 8*3600*1000};
 }
 function flRemarkZh(r){
@@ -3902,6 +3999,7 @@ function flNormalize(flights){
       flight:(f.AirlineID || "") + (f.FlightNumber || ""),
       airline:f.AirlineID || "",
       other:(dep ? f.ArrivalAirportID : f.DepartureAirportID) || "",
+      date:sched.date, schedIso:sched.iso,
       sched:sched, est:est, act:act,
       remark:flRemarkZh(dep ? f.DepartureRemark : f.ArrivalRemark),
       terminal:String(f.Terminal || "").trim(),
@@ -3918,7 +4016,7 @@ function flNormalize(flights){
 }
 function fetchFlBoard(blank){
   var key = flAirport + "|" + flDir, token = ++flFetchToken;
-  if(blank){ flBoardData = null; flBoardError = false; flBoardErrorAt = null; flFetchedAt = null; renderFlBoard(); }
+  if(blank){ flBoardData = null; flBoardError = false; flBoardErrorAt = null; flFetchedAt = null; flPastOpen = false; renderFlBoard(); }
   fetchJSON(FL_PROXY + "/board?airport=" + flAirport + "&dir=" + flDir).then(function(data){
     if(token !== flFetchToken) return;
     var rows = flNormalize(data && data.flights);
@@ -3961,10 +4059,18 @@ function flRowHtml(r){
     '" aria-label="複製航班號 ' + esc(r.flight) + '" title="點按複製航班號">' +
     '<span class="fl-flight-copy-text">' + esc(r.flight) + "</span>" +
     '<svg class="fl-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>';
+  /* 航空公司名稱後面加該航空公司 logo 小圖；查不到中文名的共掛班號也顯示 logo 認航空公司 */
   var title = flightCopy +
-    (FL_AIRLINE[r.airline] ? '<span class="fl-airline">' + esc(FL_AIRLINE[r.airline]) + "</span>" : "");
-  var meta = [];
-  if(r.terminal) meta.push("航廈 " + r.terminal);
+    (FL_AIRLINE[r.airline]
+      ? '<span class="fl-airline">' + esc(FL_AIRLINE[r.airline]) + flAirlineLogo(r.airline) + "</span>"
+      : flAirlineLogo(r.airline));
+  /* 航廈文字維持「航廈 1」「航廈 2」不變，改彩色膠囊徽章（1 藍、2 紫）明顯一點 */
+  var meta = "";
+  if(r.terminal){
+    var tCls = r.terminal === "1" ? " t1" : (r.terminal === "2" ? " t2" : "");
+    meta = '<span class="fl-terminal' + tCls + '">航廈 ' + esc(r.terminal) + "</span>";
+  }
+  meta += flTrackBtnHtml(r); /* 追蹤鈴鐺：點按追蹤／取消，安卓 App 通知櫃台／登機門／轉盤 */
   var changed = !!flChanged[r.key];
   var gateK = dep ? "登機門" : "行李轉盤";
   var gateV = dep ? r.gate : r.baggage;
@@ -3972,7 +4078,7 @@ function flRowHtml(r){
     '<div class="fl-time">' + timeHtml + "</div>" +
     '<div class="fl-main"><div class="fl-title">' + title + "</div>" +
     '<div class="fl-route">' + route + "</div>" +
-    (meta.length ? '<div class="fl-meta">' + esc(meta.join(" · ")) + "</div>" : "") +
+    '<div class="fl-meta">' + meta + "</div>" +
     (changed ? '<div class="fl-changed-note">已變更 · 更新時間 ' +
       (flChangedAt ? flHmTaipei(flChangedAt) : "") + "</div>" : "") +
     "</div>" +
@@ -4065,6 +4171,128 @@ function flCopyFlightNo(no){
     flCopyFlightFallback(no);
   }
 }
+/* ---------- 航班追蹤：看板每列鈴鐺追蹤／取消，清單存這支手機（localStorage） ----------
+   追蹤資料：航班號、機場代碼、方向、日期（台北）、起訖代碼、表定時間 ISO。
+   頁面載入與每次變更把整份清單交給安卓 App（AndroidBridge.setTrackedFlights），
+   由 App 背景查看板通知：起飛前報到櫃台／登機門（變更再通知）、抵達後行李轉盤。
+   無 bridge（iPhone／瀏覽器）不報錯，僅記錄清單。 */
+var FL_TRACK_KEY = "fl-tracked-flights";
+var flTracked = [];
+function flTrackId(t){
+  return [t.flight, t.airport, t.dir, t.date, t.sched].join("|");
+}
+function flTrackedLoad(){
+  var list = [];
+  try{
+    var raw = window.localStorage && localStorage.getItem(FL_TRACK_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    if(Array.isArray(arr)) list = arr.filter(function(t){
+      return t && t.flight && t.airport &&
+        (t.dir === "Departure" || t.dir === "Arrival") &&
+        t.date && t.from && t.to && t.sched;
+    });
+  }catch(e){ list = []; }
+  var today = flTodayTaipei(), seen = {}, out = [];
+  list.forEach(function(t){
+    if(t.date < today) return; /* 昨天以前的追蹤自動清掉 */
+    var id = flTrackId(t);
+    if(seen[id]) return;
+    seen[id] = 1;
+    out.push({flight:String(t.flight), airport:String(t.airport), dir:t.dir,
+              date:String(t.date), from:String(t.from), to:String(t.to),
+              sched:String(t.sched)});
+  });
+  flTracked = out;
+}
+function flTrackedSave(){
+  try{
+    if(window.localStorage) localStorage.setItem(FL_TRACK_KEY, JSON.stringify(flTracked));
+  }catch(e){}
+}
+function flHasBridge(){
+  return !!(window.AndroidBridge && AndroidBridge.setTrackedFlights);
+}
+function flSyncTrackedBridge(){
+  try{
+    if(window.AndroidBridge && AndroidBridge.setTrackedFlights)
+      AndroidBridge.setTrackedFlights(JSON.stringify(flTracked));
+  }catch(e){}
+}
+function flIsTracked(entry){
+  var id = flTrackId(entry);
+  return flTracked.some(function(t){ return flTrackId(t) === id; });
+}
+function flTrackEntryFromRow(r){
+  var dep = flDir === "Departure";
+  return {flight:r.flight, airport:flAirport, dir:flDir, date:r.date,
+          from:dep ? flAirport : r.other, to:dep ? r.other : flAirport,
+          sched:r.schedIso};
+}
+function flBellSvg(filled){
+  return '<svg viewBox="0 0 24 24" fill="' + (filled ? "currentColor" : "none") +
+    '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+}
+function flTrackBtnHtml(r){
+  var on = flIsTracked(flTrackEntryFromRow(r));
+  return '<button type="button" class="fl-track-btn' + (on ? " on" : "") +
+    '" data-track-row="' + esc(r.key) + '" aria-pressed="' + (on ? "true" : "false") +
+    '" aria-label="' + (on ? "取消追蹤 " : "追蹤 ") + esc(r.flight) +
+    '" title="' + (on ? "取消追蹤"
+      : (flDir === "Departure" ? "追蹤這班，起飛前通知櫃台／登機門" : "追蹤這班，抵達後通知行李轉盤")) + '">' +
+    flBellSvg(on) + "<span>" + (on ? "已追蹤" : "追蹤") + "</span></button>";
+}
+/* 追蹤清單小區（航班分頁上方）：航班號＋起訖＋表定時間，可取消；沒追蹤時整區隱藏 */
+function renderFlTracked(){
+  var el = document.getElementById("fl-tracked");
+  if(!el) return;
+  if(!flTracked.length){ el.hidden = true; el.innerHTML = ""; return; }
+  var items = flTracked.slice().sort(function(a, b){
+    return a.sched < b.sched ? -1 : (a.sched > b.sched ? 1 : 0);
+  }).map(function(t){
+    var md = t.date.slice(5).replace("-", "/"), hm = t.sched.slice(11, 16);
+    return '<div class="fl-tracked-item"><div class="fl-tracked-main"><b>' + esc(t.flight) +
+      "</b>　" + esc(t.from) + " → " + esc(t.to) +
+      '<span class="fl-tracked-sub">' + esc(md) + " 表定 " + esc(hm) +
+      (t.dir === "Departure" ? " 出發" : " 抵達") + " · " +
+      esc(flAirportName(t.airport)) + " " + esc(t.airport) + "</span></div>" +
+      '<button type="button" class="fl-tracked-cancel" data-track-cancel="' + esc(flTrackId(t)) +
+      '" aria-label="取消追蹤 ' + esc(t.flight) + '">取消</button></div>';
+  }).join("");
+  el.innerHTML = '<div class="fl-tracked-head"><b>追蹤中（' + flTracked.length + " 班）</b></div>" +
+    items +
+    '<div class="src" style="margin-top:8px">' + (flHasBridge()
+      ? "安卓 App 會在起飛前通知報到櫃台／登機門（變更再通知一次），抵達後通知行李轉盤。"
+      : "通知需安卓 App，iPhone 僅記錄清單。") + "</div>";
+  el.hidden = false;
+}
+/* 切換追蹤：存 localStorage、同步給安卓 App、重畫清單；回傳切換後是否追蹤中 */
+function flToggleTrack(entry){
+  var id = flTrackId(entry), on = flIsTracked(entry);
+  if(on) flTracked = flTracked.filter(function(t){ return flTrackId(t) !== id; });
+  else flTracked.push(entry);
+  flTrackedSave();
+  flSyncTrackedBridge();
+  renderFlTracked();
+  return !on;
+}
+/* 載入追蹤清單（清掉過期）、畫清單、把清單交給安卓 App；清單取消鈕用事件委派 */
+flTrackedLoad();
+flTrackedSave();
+renderFlTracked();
+flSyncTrackedBridge();
+document.getElementById("fl-tracked").addEventListener("click", function(e){
+  var btn = e.target && e.target.closest && e.target.closest("[data-track-cancel]");
+  if(!btn) return;
+  var id = btn.getAttribute("data-track-cancel");
+  var hit = flTracked.filter(function(t){ return flTrackId(t) === id; })[0];
+  flTracked = flTracked.filter(function(t){ return flTrackId(t) !== id; });
+  flTrackedSave();
+  flSyncTrackedBridge();
+  renderFlTracked();
+  if(flBoardData) renderFlBoard(); /* 看板鈴鐺狀態同步 */
+  if(hit) flShowCopyToast("已取消追蹤 " + hit.flight);
+});
 function renderFlBoard(){
   var boardEl = document.getElementById("fl-board");
   if(!boardEl) return;
@@ -4086,7 +4314,33 @@ function renderFlBoard(){
       (q ? "找不到符合「" + esc(q) + "」的航班。" : "這個時段沒有客運航班。") + "</div>";
     return;
   }
-  boardEl.innerHTML = rows.map(flRowHtml).join("");
+  /* 搜尋時不受收合影響：符合搜尋的已過去航班直接顯示 */
+  if(q){
+    boardEl.innerHTML = rows.map(flRowHtml).join("");
+    return;
+  }
+  /* 已過去航班收合：當下時間前 1 小時內的直接顯示，更早的收進展開鈕。
+     以實際／預估時間判斷（延誤還沒出發的不算已過去），沒有才用表定時間 */
+  var cutoff = Date.now() - 3600*1000, past = [], current = [];
+  rows.forEach(function(r){
+    var eff = r.act ? r.act.epoch : (r.est ? r.est.epoch : r.sched.epoch);
+    (eff < cutoff ? past : current).push(r);
+  });
+  var html = "";
+  if(past.length){
+    var pastLabel = (flDir === "Departure" ? "已出發航班" : "已抵達航班") +
+      "（" + past.length + " 班）";
+    html += '<button type="button" class="fl-past-btn" data-fl-past-toggle aria-expanded="' +
+      (flPastOpen ? "true" : "false") + '" aria-controls="fl-past-rows"><span>' + pastLabel +
+      '</span><span class="fl-past-chev" aria-hidden="true">▾</span></button>' +
+      '<div class="fl-past-rows" id="fl-past-rows"' + (flPastOpen ? "" : " hidden") + ">" +
+      past.map(flRowHtml).join("") + "</div>";
+  }
+  html += current.length
+    ? current.map(flRowHtml).join("")
+    : '<div class="loading">' +
+      (flDir === "Departure" ? "目前沒有即將出發的航班。" : "目前沒有即將抵達的航班。") + "</div>";
+  boardEl.innerHTML = html;
 }
 
 /* ---------- 即時飛機地圖（真實海岸線底圖 TY_COAST_PATH，涵蓋 100–160°E／0–45°N） ----------
@@ -5147,7 +5401,34 @@ function stopFlight(){
   arrBtn.addEventListener("click", function(){ setDir("Arrival"); });
   document.getElementById("fl-search").addEventListener("input", renderFlBoard);
   document.getElementById("fl-board").addEventListener("click", function(e){
-    var btn = e.target && e.target.closest ? e.target.closest("[data-copy-flight]") : null;
+    if(!e.target || !e.target.closest) return;
+    /* 已過去航班收合展開：只切換顯示不重畫列表，60 秒自動更新時依 flPastOpen 保持展開狀態 */
+    var pastBtn = e.target.closest("[data-fl-past-toggle]");
+    if(pastBtn){
+      flPastOpen = !flPastOpen;
+      pastBtn.setAttribute("aria-expanded", flPastOpen ? "true" : "false");
+      var pastRows = document.getElementById("fl-past-rows");
+      if(pastRows) pastRows.hidden = !flPastOpen;
+      return;
+    }
+    /* 追蹤鈴鐺：切換追蹤並原地更新按鈕狀態（不重畫整份看板，不跳捲動位置） */
+    var trackBtn = e.target.closest("[data-track-row]");
+    if(trackBtn){
+      var rowKey = trackBtn.getAttribute("data-track-row");
+      var row = (flBoardData || []).filter(function(r){ return r.key === rowKey; })[0];
+      if(row){
+        var nowOn = flToggleTrack(flTrackEntryFromRow(row));
+        trackBtn.outerHTML = flTrackBtnHtml(row);
+        flShowCopyToast(nowOn
+          ? (flHasBridge()
+              ? "已追蹤 " + row.flight + (flDir === "Departure"
+                  ? "，起飛前會通知櫃台／登機門" : "，抵達後會通知行李轉盤")
+              : "已記錄 " + row.flight + "（通知需安卓 App）")
+          : "已取消追蹤 " + row.flight, nowOn ? 2400 : 1500);
+      }
+      return;
+    }
+    var btn = e.target.closest("[data-copy-flight]");
     if(btn) flCopyFlightNo(btn.getAttribute("data-copy-flight"));
   });
   document.getElementById("fl-refresh").addEventListener("click", function(){
