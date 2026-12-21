@@ -20,35 +20,35 @@
 <style>
 :root{
   color-scheme:light dark;
-  --bg:#eef3f6; --surface:#ffffff; --surface2:#f4f8fa; --ink:#14232e; --muted:#5b6f7c;
-  --line:#d7e2e9; --accent:#0b6e99; --accent-ink:#ffffff; --accent-soft:#e1f0f6;
+  --bg:#ffffff; --surface:#ffffff; --surface2:#eef4f8; --ink:#14232e; --muted:#526b7a;
+  --line:#cfdde6; --accent:#0b6e99; --accent-ink:#ffffff; --accent-soft:#e1f0f6;
   --warn-bg:#fff4e0; --warn-ink:#7a4a00; --warn-line:#ecc987;
   --bad-bg:#fdecec; --bad-ink:#8c1d18; --bad-line:#f0b8b3;
   --ok-bg:#e6f4ea; --ok-ink:#14532d; --ok-line:#a9d6b5;
-  --rain:#1d7fc4; --shadow:0 2px 10px rgba(20,50,70,.08); --sea:#d9ecf4; --land:#cfe0d8;
-  --ty-sea1:#5ea9d4; --ty-sea2:#b7dff0; --ty-land:#e7e1c9; --ty-coast:#7d9b8a; --cn-neighbor:#c9d6c6; --ty-label:#17384a; --ty-label-halo:rgba(255,255,255,.6);
+  --rain:#1d7fc4; --shadow:0 2px 10px rgba(20,50,70,.10); --sea:#dceef6; --land:#cfe0d8;
+  --ty-sea1:#7db9dc; --ty-sea2:#cfeaf6; --ty-land:#e7e1c9; --ty-coast:#7d9b8a; --cn-neighbor:#c9d6c6; --ty-label:#17384a; --ty-label-halo:rgba(255,255,255,.65);
 }
-/* 外觀：預設跟隨系統；設定選淺色／深色時以 data-theme 覆寫（存這支手機） */
+/* 外觀：自動（跟隨系統，預設）／淺色白底／深色黑底；卡片、分頁列與所有地圖底圖都吃這組變數，一起切換 */
 html[data-theme="light"]{color-scheme:light}
 html[data-theme="dark"]{
   color-scheme:dark;
-    --bg:#0d161d; --surface:#16222c; --surface2:#1b2a36; --ink:#e8f1f6; --muted:#9db4c2;
-    --line:#2a3d4b; --accent:#2ea3d4; --accent-ink:#06222f; --accent-soft:#14384c;
+    --bg:#000000; --surface:#10181f; --surface2:#18222b; --ink:#f2f7fa; --muted:#a9bfcc;
+    --line:#2a3a46; --accent:#2ea3d4; --accent-ink:#06222f; --accent-soft:#14384c;
     --warn-bg:#3a2c10; --warn-ink:#ffd38a; --warn-line:#7a5c1e;
     --bad-bg:#3d1714; --bad-ink:#ffb4ab; --bad-line:#7c322c;
     --ok-bg:#123524; --ok-ink:#a9e5bb; --ok-line:#2c6b45;
-    --rain:#5db8ef; --shadow:0 2px 10px rgba(0,0,0,.35); --sea:#0f2735; --land:#274036;
-    --ty-sea1:#0d3550; --ty-sea2:#071f31; --ty-land:#2e4d3f; --ty-coast:#6f9a86; --cn-neighbor:#22392f; --ty-label:#e8f1f6; --ty-label-halo:rgba(6,30,45,.65);
+    --rain:#5db8ef; --shadow:0 2px 10px rgba(0,0,0,.55); --sea:#05121d; --land:#274036;
+    --ty-sea1:#0a2a42; --ty-sea2:#030d16; --ty-land:#2c4a3c; --ty-coast:#6f9a86; --cn-neighbor:#1e332a; --ty-label:#f2f7fa; --ty-label-halo:rgba(0,0,0,.7);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0d161d; --surface:#16222c; --surface2:#1b2a36; --ink:#e8f1f6; --muted:#9db4c2;
-    --line:#2a3d4b; --accent:#2ea3d4; --accent-ink:#06222f; --accent-soft:#14384c;
+    --bg:#000000; --surface:#10181f; --surface2:#18222b; --ink:#f2f7fa; --muted:#a9bfcc;
+    --line:#2a3a46; --accent:#2ea3d4; --accent-ink:#06222f; --accent-soft:#14384c;
     --warn-bg:#3a2c10; --warn-ink:#ffd38a; --warn-line:#7a5c1e;
     --bad-bg:#3d1714; --bad-ink:#ffb4ab; --bad-line:#7c322c;
     --ok-bg:#123524; --ok-ink:#a9e5bb; --ok-line:#2c6b45;
-    --rain:#5db8ef; --shadow:0 2px 10px rgba(0,0,0,.35); --sea:#0f2735; --land:#274036;
-    --ty-sea1:#0d3550; --ty-sea2:#071f31; --ty-land:#2e4d3f; --ty-coast:#6f9a86; --cn-neighbor:#22392f; --ty-label:#e8f1f6; --ty-label-halo:rgba(6,30,45,.65);
+    --rain:#5db8ef; --shadow:0 2px 10px rgba(0,0,0,.55); --sea:#05121d; --land:#274036;
+    --ty-sea1:#0a2a42; --ty-sea2:#030d16; --ty-land:#2c4a3c; --ty-coast:#6f9a86; --cn-neighbor:#1e332a; --ty-label:#f2f7fa; --ty-label-halo:rgba(0,0,0,.7);
   }
 }
 *{box-sizing:border-box}
@@ -120,11 +120,11 @@ h1{font-size:24px;margin:8px 0 2px;font-weight:900;letter-spacing:.01em}
 .day{padding:14px 16px}
 .forecast-btn{width:100%;min-height:54px;margin-top:14px;border:1.5px solid var(--accent);border-radius:14px;background:var(--accent-soft);color:var(--ink);font-size:16.5px;font-weight:900;display:flex;align-items:center;gap:10px;padding:9px 14px;text-align:left;-webkit-tap-highlight-color:transparent}
 .forecast-btn svg{width:30px;height:30px;flex:none}
-.forecast-btn .fb-label{flex:1;min-width:0;line-height:1.3}
+.forecast-btn .fb-label{flex:1 1 auto;min-width:0;line-height:1.3}
 .forecast-btn .fb-main{display:block}
 .forecast-btn .fb-place{display:block;font-size:13px;font-weight:700;color:var(--muted)}
 .forecast-btn[aria-expanded="true"] .fb-place{color:inherit;opacity:.85}
-.forecast-btn .fb-hint{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.forecast-btn .fb-hint{flex:none;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
 .forecast-btn .fb-chev{flex:none;font-size:18px;color:var(--accent);transition:transform .15s}
 .forecast-btn[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
 .forecast-btn[aria-expanded="true"] .fb-hint{color:inherit;opacity:.85}
@@ -365,9 +365,11 @@ html[data-theme="dark"] .fl-delay{color:#ff9d94}
 .set-label{flex:1 1 128px;font-size:14.5px;font-weight:800}
 .set-label small{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
 .set-select{flex:1 1 150px;min-width:0;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:8px 10px}
-.set-seg{display:inline-flex;flex:none;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
-.set-seg button{border:0;background:transparent;color:var(--muted);font-size:14.5px;font-weight:800;padding:9px 15px;min-height:42px;-webkit-tap-highlight-color:transparent}
-.set-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.set-seg{display:flex;flex:1 1 250px;min-width:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface2)}
+.set-seg button{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--muted);font-size:14.5px;font-weight:800;padding:9px 4px;min-height:44px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.set-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:900;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.set-seg button[data-theme-btn]{font-size:13px;padding:0 2px}
+.set-seg button[data-theme-btn="system"]{flex:1.5 1 0}
 .set-clear{min-height:42px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800}
 .changelog{list-style:none;margin:0;padding:0}
 .changelog li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
@@ -667,7 +669,7 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
   <p class="sub">即時飛機地圖（點標題展開，搜尋航班號只顯示該班機）與台灣機場出發／抵達看板。登機門、行李轉盤、時間或狀態變更會標示「已變更」；以航空公司與機場公告為準。</p>
 
   <div class="card">
-    <button class="forecast-btn" id="fl-map-toggle" type="button" aria-expanded="false" aria-controls="fl-map-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L18.2 12 L27 18 L27 20.5 L18.2 17.8 L18.2 23 L21 26 L21 28 L16 26.8 L11 28 L11 26 L13.8 23 L13.8 17.8 L5 20.5 L5 18 L13.8 12 Z" fill="currentColor"/></svg><span class="fb-label"><span class="fb-main">即時飛機地圖</span><span class="fb-place">搜尋航班號，只顯示該班機 · 每 30 秒更新</span></span><span class="fb-hint">點開看</span><span class="fb-chev" aria-hidden="true">▾</span></button>
+    <button class="forecast-btn" id="fl-map-toggle" type="button" aria-expanded="false" aria-controls="fl-map-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L18.2 12 L27 18 L27 20.5 L18.2 17.8 L18.2 23 L21 26 L21 28 L16 26.8 L11 28 L11 26 L13.8 23 L13.8 17.8 L5 20.5 L5 18 L13.8 12 Z" fill="currentColor"/></svg><span class="fb-label"><span class="fb-main">即時飛機地圖</span><span class="fb-place">全球查詢，只顯示該班機</span></span><span class="fb-hint">點開看</span><span class="fb-chev" aria-hidden="true">▾</span></button>
     <div id="fl-map-panel" hidden>
       <label class="fl-search-label" for="fl-map-search" style="margin-top:12px">搜尋班機位置（航班號）</label>
       <div class="fl-map-search-row">
@@ -737,11 +739,11 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
       <select class="set-select" id="set-cn-city" aria-label="中國預設城市"></select>
     </div>
     <div class="set-row">
-      <span class="set-label">外觀<small>只存在這支手機，立即生效</small></span>
+      <span class="set-label">外觀<small>全站與地圖一起切換，立即生效，只存這支手機</small></span>
       <span class="set-seg" role="group" aria-label="外觀">
-        <button type="button" data-theme-btn="system" aria-pressed="true">跟隨系統</button>
-        <button type="button" data-theme-btn="light" aria-pressed="false">淺色</button>
-        <button type="button" data-theme-btn="dark" aria-pressed="false">深色</button>
+        <button type="button" data-theme-btn="system" aria-pressed="true">自動（跟隨系統）</button>
+        <button type="button" data-theme-btn="light" aria-pressed="false">淺色（白）</button>
+        <button type="button" data-theme-btn="dark" aria-pressed="false">深色（黑）</button>
       </span>
     </div>
     <div class="set-row">
@@ -759,9 +761,10 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-21 09:26（台北時間）· 原型 v16</p>
-    <p class="set-version-sub">設定改第六分頁（航班右邊）、頁尾只留來源與版本</p>
+    <p class="set-version">版本 2026-12-21 09:53（台北時間）· 原型 v17</p>
+    <p class="set-version-sub">班機搜尋改全球查詢；外觀自動／白底／黑底含地圖</p>
     <ul class="changelog">
+      <li><b>v17 · 2026-12-21</b>　修正搜尋班機找不到（如 CI511 桃園→北京，起飛兩小時後已在中國上空）：之前只查台灣周邊 250 海里，飛遠就超出範圍。改用呼號全球查詢（CI511 自動轉 CAL511），飛到中國、日本、東南亞都找得到；地圖自動擴大視野，同時顯示飛機與起訖路線，不把飛機畫在圖外，按「回全圖」回完整路線視野、「清除」回台灣地圖。找不到改明說可能還沒起飛、已落地或訊號覆蓋不到。位置資料忙碌時顯示「暫時忙碌，30 秒後自動再查」並保留上次成功位置，不誤報找不到。飛機地圖標題副標縮短、右側「點開看」不再被擠。外觀改三段式：自動（跟隨系統）／淺色（白底）／深色（黑底），設定分頁點按立即切換全站與所有地圖（氣象縣市、颱風、地震、中國、飛機地圖海洋／陸地／格線／標籤一起變），存這支手機、預設自動。</li>
       <li><b>v16 · 2026-12-21</b>　設定改成第六個分頁，放在「航班」右邊（齒輪圖示）；原頁尾設定／更新日誌展開區移除，設定內容、版本號與更新日誌搬到設定分頁，頁尾只留來源與版本。六個分頁在手機寬縮小一號，不擠不重疊。</li>
       <li><b>v15 · 2026-12-21</b>　即時飛機地圖改搜尋制：地圖上方搜尋航班號（如 CI123、JX32），只顯示該班機一架並自動置中，含過去軌跡（實線）、預定路線（虛線）與詳情卡；沒搜尋時只顯示底圖與提示，不再一開就滿圖飛機。最近搜尋 5 筆與機場看板搜尋共用同一份紀錄，兩邊都可快速點按。呼號自動轉換比對（如 CI123＝CAL123、B78782＝UIA8782）；找不到明說可能還沒起飛、已落地或不在台灣周邊，每 30 秒自動再查，按「清除」回到無飛機地圖。詳情卡新增出發／抵達時間（表定／預計／實際，台灣機場看板資料，延誤標紅；國外端時間未公布不猜）、註冊號（機尾編號）、完整機型、營運者與飛機照片；機齡目前免費來源未公布，待 AirLabs 開通後補。地圖飛機圖示換精細俯視客機剪影（後掠翼、引擎、尾翼），搜尋班機放大＋紅圈標示。修正預定路線虛線沒經過飛機位置（如釜山→芽莊直線壓中國沿岸）：改畫起點→飛機目前位置→終點兩段弧，位置更新時同步重畫。</li>
       <li><b>v14 · 2026-12-21</b>　航班地圖點飛機顯示過去軌跡（實線，開啟頁面後記錄）與預定路線（虛線大圓弧，標起訖機場），點空白／關閉詳情卡路線消失；中國大陸地圖換 Natural Earth 真實海岸線＋省界、漸層海洋（與颱風圖同等級），城市標籤重疊自動換位；修正四張地圖一指拖曳誤變縮放（一指只平移、雙指距離變化超過門檻才縮放）；設定新增外觀（跟隨系統／淺色／深色）；標題改「天氣&amp;航班」並內嵌圖示，供獨立網址與加入主畫面。</li>
@@ -779,7 +782,7 @@ html[data-theme="dark"] .fl-est{color:#ff9d94}
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 社群資料、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-21 09:26（台北時間）· 原型 v16</div>
+  <div class="version">版本 2026-12-21 09:53（台北時間）· 原型 v17</div>
 </footer>
 
 </div>
@@ -943,7 +946,7 @@ var pzViews = {
   "ty-map": {scale:1, tx:0, ty:0, w:456, h:420, max:8},
   "eq-map": {scale:1, tx:0, ty:0, w:450, h:630, max:6},
   "cn-map": {scale:1, tx:0, ty:0, w:450, h:412, max:6},
-  "fl-map": {scale:1, tx:0, ty:0, w:456, h:420, max:8}
+  "fl-map": {scale:1, tx:0, ty:0, w:456, h:420, max:20} /* 班機圖可能框到整條長程路線，放大上限拉高 */
 };
 var pzPendingCenter = null; /* 按定位 icon 時尚未定位：定位成功後置中這張圖 */
 function pzClamp(v){
@@ -1461,7 +1464,21 @@ function centerMapOnMe(id){
     pzCenter(id, txy[0], txy[1], 2.8);
   }else if(id === "fl-map"){
     var fxy = flProject(myPos.lng, myPos.lat);
-    pzCenter(id, fxy[0], fxy[1], 3);
+    if(fxy[0] < 24 || fxy[0] > 432 || fxy[1] < 64 || fxy[1] > 396){
+      /* 我的位置不在目前視野（班機在國外、視野已擴大）：框住我＋班機（或台灣） */
+      var pts = [{lon:myPos.lng, lat:myPos.lat}];
+      if(typeof flMapMatch !== "undefined" && flMapMatch && flMapMatch.plane)
+        pts.push({lon:flMapMatch.plane.lon, lat:flMapMatch.plane.lat});
+      else pts.push({lon:121, lat:23.8});
+      flFitFlightMap(pts);
+      renderFlightMap();
+      fxy = flProject(myPos.lng, myPos.lat);
+      pzCenter(id, fxy[0], fxy[1], 1.6);
+    }else{
+      /* 放大到約台灣框的細節程度（視野越寬、倍率越高） */
+      pzCenter(id, fxy[0], fxy[1],
+        Math.max(1.6, Math.min(8, 45/flView.sx)));
+    }
   }
 }
 [["ty-locate-map","ty-map"],["eq-locate-map","eq-map"],["cn-locate-map","cn-map"],["fl-locate-map","fl-map"]].forEach(function(pair){
@@ -2215,7 +2232,7 @@ function mountTyphoonMap(demo){
     });
     [0,1,2,3].forEach(function(k){
       var xy = tyProject(cwa[k][0], cwa[k][1]);
-      inner += '<circle cx="'+xy[0].toFixed(0)+'" cy="'+xy[1].toFixed(0)+'" r="6" fill="'+(k===0?"#d84315":"#14232e")+
+      inner += '<circle cx="'+xy[0].toFixed(0)+'" cy="'+xy[1].toFixed(0)+'" r="6" fill="'+(k===0?"#d84315":"var(--ink)")+
         '" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>' +
         (k === 0
           ? tyLabelPill(xy, "目前", "#d84315", 12, -12, placedLabels)
@@ -2275,7 +2292,7 @@ function mountTyphoonMap(demo){
         if(!pos) return;
         var xy = tyProject(pos.lng, pos.lat);
         var label = pos.timeMs ? fmtTaipeiShort(pos.timeMs) : "+" + h + "h";
-        inner += '<circle cx="'+xy[0].toFixed(1)+'" cy="'+xy[1].toFixed(1)+'" r="6.5" fill="#14232e" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"><title>' +
+        inner += '<circle cx="'+xy[0].toFixed(1)+'" cy="'+xy[1].toFixed(1)+'" r="6.5" fill="var(--ink)" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"><title>' +
           esc(label) + (pos.timeMs ? "（台北時間）" : "") + " 預估中心（" + esc(pos.agency.label) + "路徑內插）</title></circle>" +
           tyForecastLabel(xy, label, i, placedLabels);
       });
@@ -2344,7 +2361,7 @@ function renderTyLegend(){
     html += "<h3>模式系集（細線，示範）</h3>";
     MODELS.forEach(function(m){ html += '<div><span class="sw thin" style="border-top-color:' + m[1] + '"></span>' + m[0] + "</div>"; });
     html += '<div><span class="sw circle"></span>暴風圈示意</div>' +
-      '<div><span class="sw" style="border-top-color:#14232e"></span>預估中心（示範，標籤為日期時間，台北時間）</div>';
+      '<div><span class="sw" style="border-top-color:var(--ink)"></span>預估中心（示範，標籤為日期時間，台北時間）</div>';
   }else if(tyActiveList().length){
     var seen = {};
     html = "<h3>路徑</h3>" +
@@ -2362,7 +2379,7 @@ function renderTyLegend(){
       '<div><span class="sw circle"></span>七級風暴風圈</div>';
     if(c && Array.isArray(c.radius10)) html += '<div><span class="sw circle" style="border-color:#c62828;background:rgba(198,40,40,.18)"></span>十級風暴風圈</div>';
     if(c && Array.isArray(c.radius12)) html += '<div><span class="sw circle" style="border-color:#8e0000;background:rgba(142,0,0,.22)"></span>十二級風暴風圈</div>';
-    html += '<div><span class="sw" style="border-top-color:#14232e"></span>預估中心（標籤為日期時間，台北時間）</div>';
+    html += '<div><span class="sw" style="border-top-color:var(--ink)"></span>預估中心（標籤為日期時間，台北時間）</div>';
   }else if(tyData && tyRecentStopped()){
     html = "<h3>路徑</h3>" +
       '<div><span class="sw thin" style="border-top-color:#8a9ba5"></span>最近停編路徑（已停編）</div>' +
@@ -3692,7 +3709,8 @@ var FL_MAIN_AIRPORTS = {TPE:1, TSA:1};
 var flMoreOpen = false;
 var flBoardData = null, flBoardKey = "", flBoardError = false, flFetchedAt = null, flBoardErrorAt = null;
 var flPrevSigs = null, flPrevKey = "", flChanged = {}, flChangedAt = null, flFetchToken = 0;
-var flPlanes = null, flPlanesAt = null, flPlanesError = false, flPlanesErrorAt = null, flPlanesStarted = false, flPlanesVisible = 0;
+var flPlanes = null, flPlanesAt = null, flPlanesError = false, flPlanesBusy = false, flPlanesErrorAt = null, flPlanesStarted = false, flPlanesVisible = 0;
+var flPlanesFetchToken = 0; /* 換搜尋／清除後，舊查詢結果不套用 */
 var flSelectedHex = null, flSheetHex = null, flRouteCache = {};
 /* 過去軌跡：頁面開啟期間每 30 秒更新位置時記錄（只在記憶體，關頁消失） */
 var flTrails = {}; /* hex -> {pts:[[lon,lat],...], last:ms} */
@@ -3999,40 +4017,85 @@ function renderFlBoard(){
   boardEl.innerHTML = rows.map(flRowHtml).join("");
 }
 
-/* ---------- 即時飛機地圖（既有真實海岸線底圖 TY_COAST_PATH，台灣周邊框定） ---------- */
-var FL_SX = 456/11, FL_SY = FL_SX * 1.108, FL_LNG0 = 115.5;
-var FL_LATTOP = 23.8 + (420/FL_SY)/2;
-function flProject(lng, lat){ return [(lng - FL_LNG0) * FL_SX, (FL_LATTOP - lat) * FL_SY]; }
+/* ---------- 即時飛機地圖（真實海岸線底圖 TY_COAST_PATH，涵蓋 100–160°E／0–45°N） ----------
+   預設框定台灣周邊；搜尋班機飛出此範圍（如 CI511 飛到中國上空）時，依飛機＋
+   起訖路線自動擴大視野（flFitFlightMap），中國／日本／東南亞都畫得出來，
+   不把飛機畫在圖外。清除搜尋／換搜尋回預設框定。 */
+var FL_VIEW_DEFAULT = {lng0:115.5, latTop:23.8 + 210/((456/11)*1.108), sx:456/11, sy:(456/11)*1.108};
+var flView = {lng0:FL_VIEW_DEFAULT.lng0, latTop:FL_VIEW_DEFAULT.latTop,
+              sx:FL_VIEW_DEFAULT.sx, sy:FL_VIEW_DEFAULT.sy};
+var flMapFittedFor = "", flMapRouteFittedFor = ""; /* 已自動框定的「航班號|hex」 */
+function flResetFlightView(){
+  flView = {lng0:FL_VIEW_DEFAULT.lng0, latTop:FL_VIEW_DEFAULT.latTop,
+            sx:FL_VIEW_DEFAULT.sx, sy:FL_VIEW_DEFAULT.sy};
+  var v = pzViews["fl-map"];
+  if(v){ v.scale = 1; v.tx = 0; v.ty = 0; }
+  flMapFittedFor = ""; flMapRouteFittedFor = "";
+}
+function flViewIsDefault(){
+  return flView.sx === FL_VIEW_DEFAULT.sx && flView.lng0 === FL_VIEW_DEFAULT.lng0 &&
+         flView.latTop === FL_VIEW_DEFAULT.latTop;
+}
+/* 經度展開到參考經度 ±180° 內：跨換日線航線（往美洲）連續畫，不跳回地圖另一邊 */
+function flUnwrapLon(lon, ref){
+  var d = lon - ref;
+  while(d > 180){ lon -= 360; d -= 360; }
+  while(d < -180){ lon += 360; d += 360; }
+  return lon;
+}
+function flProject(lng, lat){
+  var center = flView.lng0 + 228/flView.sx;
+  return [(flUnwrapLon(lng, center) - flView.lng0) * flView.sx,
+          (flView.latTop - lat) * flView.sy];
+}
 function flLandSvg(){
   var svg = "";
-  var scaleX = FL_SX/10, scaleY = FL_SY/10;
-  var tx = FL_SX*(100 - FL_LNG0), ty = FL_SY*(FL_LATTOP - 45);
-  svg += '<g transform="translate(' + tx.toFixed(1) + " " + ty.toFixed(1) + ") scale(" +
-    scaleX.toFixed(3) + " " + scaleY.toFixed(3) + ')">' +
-    '<path d="' + TY_COAST_PATH + '" fill="var(--ty-land)" stroke="var(--ty-coast)" stroke-width="' +
-    (1.05/scaleX).toFixed(2) + '" stroke-linejoin="round" fill-rule="evenodd"/></g>';
-  for(var lng = 116; lng <= 126; lng += 2){
-    var gx = flProject(lng, 0)[0];
-    svg += '<line x1="' + gx.toFixed(0) + '" y1="0" x2="' + gx.toFixed(0) + '" y2="420" stroke="var(--ink)" stroke-width="1" opacity="0.14" vector-effect="non-scaling-stroke"/>' +
-      '<g class="pz-keep" data-pz-x="' + gx.toFixed(0) + '" data-pz-y="13"><text x="' + (gx+3).toFixed(0) +
-      '" y="13" font-size="10.5" font-weight="700" fill="var(--ty-label)" opacity="0.75">' + lng + "°E</text></g>";
+  var scaleX = flView.sx/10, scaleY = flView.sy/10;
+  /* 海岸線座標系 x=(lng-100)*10；視野跨換日線時補畫 ±360° 的副本 */
+  [-360, 0, 360].forEach(function(shift){
+    var tx = flView.sx*(100 + shift - flView.lng0), ty = flView.sy*(flView.latTop - 45);
+    if(tx + 600*scaleX < -60 || tx > 516) return;
+    svg += '<g transform="translate(' + tx.toFixed(1) + " " + ty.toFixed(1) + ") scale(" +
+      scaleX.toFixed(4) + " " + scaleY.toFixed(4) + ')">' +
+      '<path d="' + TY_COAST_PATH + '" fill="var(--ty-land)" stroke="var(--ty-coast)" stroke-width="' +
+      (1.05/scaleX).toFixed(2) + '" stroke-linejoin="round" fill-rule="evenodd"/></g>';
+  });
+  /* 經緯格線：間距依視野範圍調整 */
+  var lngSpan = 456/flView.sx, latSpan = 420/flView.sy;
+  var step = lngSpan > 70 ? 20 : lngSpan > 34 ? 10 : lngSpan > 16 ? 5 : 2;
+  for(var lng = Math.ceil(flView.lng0/step)*step; lng <= flView.lng0 + lngSpan; lng += step){
+    var gx = (lng - flView.lng0) * flView.sx;
+    var norm = ((lng + 540) % 360) - 180;
+    var lngLabel = norm === 0 ? "0°" : Math.abs(norm) + "°" + (norm > 0 ? "E" : "W");
+    svg += '<line x1="' + gx.toFixed(0) + '" y1="0" x2="' + gx.toFixed(0) + '" y2="420" stroke="var(--ink)" stroke-width="1" opacity="0.14" vector-effect="non-scaling-stroke"/>';
+    if(gx < 424)
+      svg += '<g class="pz-keep" data-pz-x="' + gx.toFixed(0) + '" data-pz-y="13"><text x="' + (gx+3).toFixed(0) +
+        '" y="13" font-size="10.5" font-weight="700" fill="var(--ty-label)" opacity="0.75">' + lngLabel + "</text></g>";
   }
-  for(var lat = 20; lat <= 28; lat += 2){
-    var gy = flProject(0, lat)[1];
+  var latBottom = flView.latTop - latSpan;
+  for(var lat = Math.ceil(latBottom/step)*step; lat <= flView.latTop; lat += step){
+    if(lat > 85 || lat < -85) continue;
+    var gy = (flView.latTop - lat) * flView.sy;
+    var latLabel = lat === 0 ? "0°" : Math.abs(lat) + "°" + (lat > 0 ? "N" : "S");
     svg += '<line x1="0" y1="' + gy.toFixed(0) + '" x2="456" y2="' + gy.toFixed(0) + '" stroke="var(--ink)" stroke-width="1" opacity="0.14" vector-effect="non-scaling-stroke"/>' +
       '<g class="pz-keep" data-pz-x="8" data-pz-y="' + gy.toFixed(0) + '"><text x="8" y="' + (gy-4).toFixed(0) +
-      '" font-size="10.5" font-weight="700" fill="var(--ty-label)" opacity="0.75">' + lat + "°N</text></g>";
+      '" font-size="10.5" font-weight="700" fill="var(--ty-label)" opacity="0.75">' + latLabel + "</text></g>";
   }
-  [["中國",117.6,27.7],["台灣",123.8,23.7]].forEach(function(lab){
+  /* 地區標籤：只畫視野內的（預設台灣框只會出現中國／台灣） */
+  [["中國",117.6,27.7],["台灣",123.8,23.7],["日本",138.2,37.8],["韓國",129.6,36.2],
+   ["菲律賓",124.8,13.2],["越南",106.8,16.2],["泰國",101.2,15.6],["馬來西亞",102.2,4.5]
+  ].forEach(function(lab){
     var xy = flProject(lab[1], lab[2]);
+    if(xy[0] < 26 || xy[0] > 430 || xy[1] < 26 || xy[1] > 404) return;
     svg += '<g class="pz-keep" data-pz-x="' + xy[0].toFixed(0) + '" data-pz-y="' + xy[1].toFixed(0) + '">' +
       '<text x="' + xy[0].toFixed(0) + '" y="' + xy[1].toFixed(0) +
       '" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ty-label)" opacity="0.92" stroke="var(--ty-label-halo)" stroke-width="3" paint-order="stroke">' +
       lab[0] + "</text></g>";
   });
-  /* 機場小點＋代碼 */
+  /* 台灣機場小點＋代碼（視野外不畫） */
   FL_AIRPORTS.forEach(function(a){
     var xy = flProject(a[2], a[3]);
+    if(xy[0] < -16 || xy[0] > 472 || xy[1] < -16 || xy[1] > 436) return;
     svg += '<g class="pz-keep" data-pz-x="' + xy[0].toFixed(1) + '" data-pz-y="' + xy[1].toFixed(1) + '">' +
       '<circle cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) +
       '" r="2.8" fill="var(--ink)" stroke="#ffffff" stroke-width="1.2"/>' +
@@ -4093,11 +4156,11 @@ function flVisiblePlanes(){
   var p = flMapMatch.plane;
   return (typeof p.lat === "number" && typeof p.lon === "number") ? [p] : [];
 }
-/* 在台灣周邊飛機清單裡找搜尋的班機：
+/* 在查詢回傳的飛機清單裡找搜尋的班機（全球呼號查詢，或備援的台灣周邊清單）：
    1) 航班號本身或已知呼號轉換（CI123->CAL123）完全比對；
    2) 航空公司不在對照表、轉不了時，才用尾數（數字＋尾字母）比對並標示 how:"tail"，
       多架尾數相同無法確定就回 ambiguous，不亂猜是哪一架。
-   已知轉換卻找不到（還沒起飛／已落地／不在範圍）不拿別家同尾數飛機冒充。 */
+   已知轉換卻找不到（還沒起飛／已落地／訊號覆蓋不到）不拿別家同尾數飛機冒充。 */
 function flMatchMapPlane(){
   flMapMatch = null; flMapAmbiguous = null;
   if(!flMapQuery || !flPlanes) return;
@@ -4117,7 +4180,10 @@ function flMatchMapPlane(){
   function pick(list){
     list.sort(function(a, b){
       var ga = a.plane.alt_baro === "ground" ? 1 : 0, gb = b.plane.alt_baro === "ground" ? 1 : 0;
-      return ga - gb;
+      if(ga !== gb) return ga - gb; /* 空中優先於地面 */
+      var sa = typeof a.plane.seen_pos === "number" ? a.plane.seen_pos : 1e9;
+      var sb = typeof b.plane.seen_pos === "number" ? b.plane.seen_pos : 1e9;
+      return sa - sb; /* 同呼號多架時取位置最新的一架 */
     });
     return list[0];
   }
@@ -4191,7 +4257,7 @@ function flRouteCoords(route){
   return (o && d) ? {origin:o, destination:d} : null;
 }
 /* 大圓弧取樣（slerp）；經度連續展開，跨換日線的航線往東出圖、不橫穿地圖 */
-function flGreatCirclePts(o, d){
+function flGreatCircleLonLat(o, d){
   var rad = Math.PI/180;
   function vec(p){
     var la = p.lat*rad, lo = p.lon*rad;
@@ -4214,9 +4280,12 @@ function flGreatCirclePts(o, d){
       while(lon - prevLon < -180) lon += 360;
     }
     prevLon = lon;
-    pts.push(flProject(lon, lat));
+    pts.push([lon, lat]);
   }
   return pts;
+}
+function flGreatCirclePts(o, d){
+  return flGreatCircleLonLat(o, d).map(function(q){ return flProject(q[0], q[1]); });
 }
 function flRecordTrails(planes){
   var now = Date.now();
@@ -4299,7 +4368,7 @@ function flSelectedRouteSvg(){
       var seg1 = flGreatCirclePts(coords.origin, planePos);
       var seg2 = flGreatCirclePts(planePos, coords.destination);
       /* 跨換日線時第二段經度對齊第一段尾端，避免線跳回地圖另一邊 */
-      var shiftX = Math.round((seg1[seg1.length-1][0] - seg2[0][0]) / (360*FL_SX)) * 360*FL_SX;
+      var shiftX = Math.round((seg1[seg1.length-1][0] - seg2[0][0]) / (360*flView.sx)) * 360*flView.sx;
       if(shiftX) seg2 = seg2.map(function(q){ return [q[0] + shiftX, q[1]]; });
       arc = seg1.concat(seg2.slice(1));
     }else{
@@ -4321,11 +4390,67 @@ function flSelectedRouteSvg(){
   }
   return [lines, labels];
 }
+/* 自動框定視野：同時看得到飛機與起訖路線。起訖已知時含整條預定路線弧線；
+   未知時先含飛機＋台灣，起訖查到後再框一次（flEnsureRoute）。
+   全部點都在預設台灣框內就不動視野，維持原本置中放大體驗。回傳視野是否改變。 */
+function flFlightFitPoints(p){
+  var pts = [{lon:p.lon, lat:p.lat}];
+  var callsign = String(p.flight || "").trim().toUpperCase();
+  var coords = callsign ? flRouteCoords(flRouteCache[callsign]) : null;
+  if(coords){
+    pts.push(coords.origin, coords.destination);
+    var planePos = {lon:p.lon, lat:p.lat};
+    [flGreatCircleLonLat(coords.origin, planePos),
+     flGreatCircleLonLat(planePos, coords.destination)].forEach(function(arc){
+      arc.forEach(function(q, i){ if(i % 6 === 0) pts.push({lon:q[0], lat:q[1]}); });
+    });
+  }else{
+    pts.push({lon:121, lat:23.8}); /* 台灣，給位置脈絡 */
+  }
+  return pts;
+}
+function flFitFlightMap(points){
+  if(!points || !points.length) return false;
+  var d = FL_VIEW_DEFAULT;
+  var allInDefault = points.every(function(pt){
+    var lon = flUnwrapLon(pt.lon, 121);
+    return lon >= d.lng0 + 0.4 && lon <= d.lng0 + 456/d.sx - 0.4 &&
+           pt.lat <= d.latTop - 0.4 && pt.lat >= d.latTop - 420/d.sy + 0.4;
+  });
+  if(allInDefault){
+    if(flViewIsDefault()) return false;
+    flResetFlightView();
+    return true;
+  }
+  var ref = points[0].lon;
+  var minLon = 1e9, maxLon = -1e9, minLat = 1e9, maxLat = -1e9;
+  points.forEach(function(pt){
+    var lon = flUnwrapLon(pt.lon, ref);
+    minLon = Math.min(minLon, lon); maxLon = Math.max(maxLon, lon);
+    minLat = Math.min(minLat, pt.lat); maxLat = Math.max(maxLat, pt.lat);
+  });
+  var lonSpan = (maxLon - minLon) + Math.max(4, (maxLon - minLon) * 0.28);
+  var latSpan = (maxLat - minLat) + Math.max(4, (maxLat - minLat) * 0.28);
+  /* 高度扣掉右上工具列約 56px，中心下移 28px，起訖標籤不被工具列壓住 */
+  var sx = Math.min(456/lonSpan, 364/(latSpan * 1.108));
+  sx = Math.max(2.4, Math.min(FL_VIEW_DEFAULT.sx, sx));
+  var sy = sx * 1.108;
+  var latTop = (minLat + maxLat)/2 + 238/sy;
+  if(latTop > 88) latTop = 88;
+  if(latTop - 420/sy < -88) latTop = -88 + 420/sy;
+  flView = {lng0:(minLon + maxLon)/2 - 228/sx, latTop:latTop, sx:sx, sy:sy};
+  var v = pzViews["fl-map"];
+  if(v){ v.scale = 1; v.tx = 0; v.ty = 0; }
+  return true;
+}
 /* 清除地圖搜尋：回到無飛機狀態（只剩底圖＋提示），停止抓飛機位置 */
 function clearFlMapSearch(){
   flMapQuery = ""; flMapMatch = null; flMapAmbiguous = null;
   flSelectedHex = null; flSheetHex = null;
   flMapCenteredFor = ""; flMapSheetFor = ""; flTimes = null;
+  flPlanes = null; flPlanesAt = null; flPlanesError = false; flPlanesBusy = false; flPlanesErrorAt = null;
+  flPlanesFetchToken++; /* 進行中的查詢結果不再套用 */
+  flResetFlightView(); /* 回台灣預設框定 */
   var input = document.getElementById("fl-map-search");
   if(input) input.value = "";
   var clearBtn = document.getElementById("fl-map-clear-btn");
@@ -4344,6 +4469,8 @@ function searchFlMapFlight(raw){
   }
   flMapQuery = no; flMapMatch = null; flMapAmbiguous = null;
   flSelectedHex = null; flMapCenteredFor = ""; flMapSheetFor = "";
+  flPlanes = null; flPlanesAt = null; flPlanesError = false; flPlanesBusy = false; flPlanesErrorAt = null;
+  flResetFlightView(); /* 先回台灣框定，找到後依飛機位置自動擴大視野 */
   var input = document.getElementById("fl-map-search");
   if(input) input.value = no;
   var clearBtn = document.getElementById("fl-map-clear-btn");
@@ -4400,14 +4527,18 @@ function updateFlPlanesStatus(){
     flPlanesError ? flPlanesErrorAt : null, "舊位置", "航空公司／機場公告");
   var atText = flPlanesAt ? flHmTaipei(flPlanesAt, true) : "—";
   if(!flPlanes){
-    statusEl.textContent = flPlanesError
+    statusEl.textContent = flPlanesBusy
+      ? "位置資料暫時忙碌，30 秒後自動再查。"
+      : flPlanesError
       ? "拿不到飛機位置（adsb.lol 連不上），不顯示假位置。更新失敗：" +
         flHmTaipei(flPlanesErrorAt || new Date(), true) + "（台北時間）。請確認網路，每 30 秒自動再查。"
       : "正在查詢 " + flMapQuery + " 的即時位置…";
     return;
   }
   var tail = " · 資料更新時間 " + atText + "（台北時間）" +
-    (flPlanesError
+    (flPlanesBusy
+      ? " · 位置資料暫時忙碌，30 秒後自動再查，圖上為 " + atText + " 的舊位置"
+      : flPlanesError
       ? " · 更新失敗（" + flHmTaipei(flPlanesErrorAt || new Date(), true) + "），圖上為 " + atText + " 的舊位置"
       : (flIsStale(flPlanesAt) ? " · 資料可能過舊" : ""));
   if(flMapMatch){
@@ -4417,24 +4548,106 @@ function updateFlPlanesStatus(){
       (m.how === "tail" ? " · 尾數比對找到 " + m.callsign + "，請確認是否為所查班機" : "") +
       " · 每 30 秒自動更新位置與軌跡 · 點飛機看詳細" + tail;
   }else if(flMapAmbiguous && flMapAmbiguous.length){
-    statusEl.textContent = "目前無法確定 " + flMapQuery + " 是哪一架：台灣周邊有 " +
+    statusEl.textContent = "目前無法確定 " + flMapQuery + " 是哪一架：即時資料中有 " +
       flMapAmbiguous.length + " 架尾數相同的飛機（呼號 " +
       flMapAmbiguous.slice(0, 6).join("、") + (flMapAmbiguous.length > 6 ? "…" : "") +
       "），請確認航空公司代碼或輸入完整呼號再查。每 30 秒自動再查" + tail;
+  }else if(flPlanesError){
+    /* 查詢失敗（忙碌／連不上）不說找不到，避免誤判班機沒飛 */
+    statusEl.textContent = flPlanesBusy
+      ? "位置資料暫時忙碌，30 秒後自動再查。"
+      : "拿不到飛機位置（連不上），不顯示假位置。每 30 秒自動再查。";
   }else{
     statusEl.textContent = "目前找不到 " + flMapQuery +
-      " 的即時位置（可能還沒起飛、已落地或不在台灣周邊）。每 30 秒自動再查" + tail;
+      " 的即時位置（可能還沒起飛、已落地，或訊號覆蓋不到）。每 30 秒自動再查" + tail;
   }
 }
+/* 搜尋班機的呼號候選：已知航空公司先查 ICAO 呼號（CI511->CAL511），
+   再查航班號本身（少數飛機以 IATA 形式廣播）；未知代碼只查輸入本身。 */
+function flCallsignCandidates(){
+  var q = flParseFlightNo(flMapQuery);
+  if(!q) return [];
+  var list = [], icao = FL_ICAO[q.prefix];
+  if(icao) list.push(icao + q.numStr + q.suffix);
+  var own = q.prefix + q.numStr + q.suffix;
+  if(list.indexOf(own) < 0) list.push(own);
+  return list;
+}
+/* 代理回傳格式容錯：adsb.lol 原始 {ac:[...]}，或包裝過的單架物件 */
+function flPlaneListFromData(data){
+  if(Array.isArray(data)) return data;
+  if(!data) return [];
+  if(Array.isArray(data.ac)) return data.ac;
+  if(Array.isArray(data.aircraft)) return data.aircraft;
+  if(data.plane && typeof data.plane === "object") return [data.plane];
+  if(data.aircraft && typeof data.aircraft === "object") return [data.aircraft];
+  if(data.response && Array.isArray(data.response.ac)) return data.response.ac;
+  return [];
+}
+function flPlanesFetchedAt(data){
+  var v = data && (data.fetchedAt || data.now);
+  if(typeof v === "number" && isFinite(v)) return new Date(v < 1e12 ? v * 1000 : v);
+  return flValidDate(v) || new Date();
+}
+/* 查搜尋班機即時位置：先用呼號全球查詢（代理 /plane，轉發 adsb.lol
+   /v2/callsign/{callsign}），飛出台灣周邊也找得到（CI511 在中國上空的修正）。
+   全球查詢連不上、或航空公司不在呼號對照表（只能尾數比對）時，
+   才退回台灣周邊 250 海里清單（/planes）備援。404 視為查無此呼號，不算連線失敗。 */
 function fetchFlPlanes(){
   if(!flMapOpen || !flMapQuery) return; /* 地圖收合或沒搜尋班機時不抓飛機位置 */
   flPlanesStarted = true;
-  var queryAtStart = flMapQuery;
-  fetchJSON(FL_PROXY + "/planes?lat=23.8&lon=121&dist=250").then(function(data){
-    if(queryAtStart !== flMapQuery) return; /* 已換搜尋／清除，舊結果不套用 */
-    flPlanes = (data && Array.isArray(data.ac)) ? data.ac : [];
-    flPlanesAt = flValidDate(data && data.fetchedAt) || new Date();
-    flPlanesError = false; flPlanesErrorAt = null;
+  var token = ++flPlanesFetchToken, queryAtStart = flMapQuery;
+  var prevPlanes = flPlanes; /* 查詢失敗時恢復舊位置顯示並標舊資料 */
+  var candidates = flCallsignCandidates();
+  var sawError = false, sawBusy = false, lastAt = null;
+  function stillCurrent(){ return token === flPlanesFetchToken && queryAtStart === flMapQuery; }
+  function tryCandidate(i){
+    if(i >= candidates.length){ finishNoMatch(); return; }
+    fetchJSON(FL_PROXY + "/plane?callsign=" + encodeURIComponent(candidates[i]))
+    .then(function(data){
+      if(!stillCurrent()) return;
+      if(data && data.error){ /* 代理忙碌如 {"error":"adsb 429"}，不算找不到 */
+        sawError = true;
+        if(/429|busy|rate/i.test(String(data.error))) sawBusy = true;
+        tryCandidate(i + 1); return;
+      }
+      var list = flPlaneListFromData(data);
+      lastAt = flPlanesFetchedAt(data);
+      flPlanes = list; flMatchMapPlane();
+      if(flMapMatch || flMapAmbiguous){ applyResult(list, lastAt); return; }
+      tryCandidate(i + 1);
+    }).catch(function(e){
+      if(!stillCurrent()) return;
+      var em = String((e && e.message) || e);
+      if(!/HTTP 404/.test(em)) sawError = true;
+      if(/HTTP 429/.test(em)) sawBusy = true;
+      tryCandidate(i + 1);
+    });
+  }
+  function finishNoMatch(){
+    var q = flParseFlightNo(queryAtStart);
+    var unknownPrefix = !!(q && !FL_ICAO[q.prefix]);
+    if(!sawError && !unknownPrefix){ applyResult([], lastAt || new Date()); return; }
+    fetchJSON(FL_PROXY + "/planes?lat=23.8&lon=121&dist=250").then(function(data){
+      if(!stillCurrent()) return;
+      var list = flPlaneListFromData(data);
+      flPlanes = list; flMatchMapPlane();
+      if(flMapMatch || flMapAmbiguous){ applyResult(list, flPlanesFetchedAt(data)); return; }
+      if(sawError) applyError(); else applyResult([], lastAt || new Date());
+    }).catch(function(e){
+      if(/HTTP 429/.test(String((e && e.message) || e))) sawBusy = true;
+      if(stillCurrent()) applyError();
+    });
+  }
+  function applyError(){
+    flPlanes = prevPlanes; flMatchMapPlane(); /* 恢復舊位置，狀態行標明舊資料 */
+    flPlanesError = true; flPlanesBusy = sawBusy; flPlanesErrorAt = new Date();
+    renderFlightMap();
+  }
+  function applyResult(list, at){
+    flPlanes = list;
+    flPlanesAt = at;
+    flPlanesError = false; flPlanesBusy = false; flPlanesErrorAt = null;
     flMatchMapPlane();
     if(flMapMatch){
       flSelectedHex = flMapMatch.hex;
@@ -4442,6 +4655,15 @@ function fetchFlPlanes(){
       flEnsureRoute(flMapMatch.plane);
       flEnsureAircraft(flMapMatch.plane);
       flMaybeFetchTimesForRoute();
+      /* 首次找到自動框定飛機＋起訖路線；之後飛機飛出目前視野才再框，不搶地圖 */
+      var fitKey = flMapQuery + "|" + (flMapMatch.hex || flMapMatch.callsign);
+      var planeXy = flProject(flMapMatch.plane.lon, flMapMatch.plane.lat);
+      var planeOutside = planeXy[0] < 24 || planeXy[0] > 432 ||
+                         planeXy[1] < 64 || planeXy[1] > 396;
+      if(flMapFittedFor !== fitKey || planeOutside){
+        flFitFlightMap(flFlightFitPoints(flMapMatch.plane));
+        flMapFittedFor = fitKey;
+      }
     }else{
       flSelectedHex = null;
     }
@@ -4450,8 +4672,11 @@ function fetchFlPlanes(){
       var key = flMapQuery + "|" + (flMapMatch.hex || flMapMatch.callsign);
       if(flMapCenteredFor !== key){
         flMapCenteredFor = key;
-        var xy = flProject(flMapMatch.plane.lon, flMapMatch.plane.lat);
-        pzCenter("fl-map", xy[0], xy[1], 2.6); /* 首次找到自動置中放大，之後更新不搶地圖 */
+        /* 台灣範圍內維持置中放大；已擴大視野框整條路線時不再放大，路線才看得全 */
+        if(flViewIsDefault()){
+          var xy = flProject(flMapMatch.plane.lon, flMapMatch.plane.lat);
+          pzCenter("fl-map", xy[0], xy[1], 2.6);
+        }
       }
       if(flMapSheetFor !== key){
         flMapSheetFor = key;
@@ -4461,7 +4686,7 @@ function fetchFlPlanes(){
       }
     }else if(flSheetHex && !document.getElementById("county-sheet").hidden){
       document.getElementById("sheet-body").innerHTML =
-        "目前找不到 " + esc(flMapQuery) + " 的即時位置（可能還沒起飛、已落地或不在台灣周邊）。<br>" +
+        "目前找不到 " + esc(flMapQuery) + " 的即時位置（可能還沒起飛、已落地，或訊號覆蓋不到）。<br>" +
         flTimesHtml() +
         '<span class="src">位置：adsb.lol 社群資料，非官方；每 30 秒自動再查。</span>';
     }
@@ -4470,11 +4695,8 @@ function fetchFlPlanes(){
     if(flTimes && flTimes.fetchedAt && !flTimes.loading &&
        Date.now() - flTimes.fetchedAt > (flTimes.foundBoards.length ? 55*1000 : 5*60*1000))
       flFetchTimes(false);
-  }).catch(function(e){
-    if(queryAtStart !== flMapQuery) return;
-    flPlanesError = true; flPlanesErrorAt = new Date();
-    renderFlightMap();
-  });
+  }
+  tryCandidate(0);
 }
 /* 起訖機場（adsbdb）：查到後補畫虛線預定路線、補抓台灣端看板時間、更新詳情卡 */
 function flEnsureRoute(p){
@@ -4488,6 +4710,20 @@ function flEnsureRoute(p){
     flRouteCache[callsign] = null; /* 查不到留空，不捏造 */
   }).then(function(){
     if(flMapMatch && flMapMatch.hex === p.hex){
+      /* 起訖查到後補框一次：起訖不在目前視野內就擴大到整條路線；
+         已在視野內不動，避免搶使用者正在看的地圖 */
+      var routeKey = flMapQuery + "|" + (flMapMatch.hex || flMapMatch.callsign);
+      var coords = flRouteCoords(flRouteCache[callsign]);
+      if(coords && flMapRouteFittedFor !== routeKey){
+        var pts = [flMapMatch.plane, coords.origin, coords.destination].map(function(pt){
+          return flProject(pt.lon, pt.lat);
+        });
+        var inside = pts.every(function(xy){
+          return xy[0] >= 28 && xy[0] <= 428 && xy[1] >= 66 && xy[1] <= 394;
+        });
+        if(!inside) flFitFlightMap(flFlightFitPoints(flMapMatch.plane));
+        flMapRouteFittedFor = routeKey;
+      }
       renderFlightMap();
       flMaybeFetchTimesForRoute();
       if(flSheetHex === p.hex && !document.getElementById("county-sheet").hidden)
@@ -5005,17 +5241,33 @@ function syncSettingsSelects(){
         if(CN_CITIES[i].name === cnSel.value){ selectCnCity(i, false, false); break; }
     });
   }
-  /* 外觀：跟隨系統（預設）／淺色／深色，存這支手機、立即生效 */
+  /* 外觀：自動（跟隨系統，預設）／淺色白底／深色黑底，存這支手機、立即生效。
+     全站與所有地圖底圖都吃 CSS 變數，切換即時反映；自動模式由
+     prefers-color-scheme 媒體查詢即時跟隨系統，不需重畫。 */
   var themeBtns = Array.prototype.slice.call(document.querySelectorAll(".set-seg [data-theme-btn]"));
+  var currentTheme = "system";
+  var systemDarkMq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   function applyTheme(t){
-    if(t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
-    else document.documentElement.removeAttribute("data-theme");
+    currentTheme = (t === "light" || t === "dark") ? t : "system";
+    if(currentTheme === "system") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", currentTheme);
     themeBtns.forEach(function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-theme-btn") === t ? "true" : "false");
+      b.setAttribute("aria-pressed", b.getAttribute("data-theme-btn") === currentTheme ? "true" : "false");
     });
+    /* 狀態列／瀏覽器框顏色跟著白底／黑底 */
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta){
+      var darkNow = currentTheme === "dark" ||
+        (currentTheme === "system" && systemDarkMq && systemDarkMq.matches);
+      meta.setAttribute("content", darkNow ? "#000000" : "#ffffff");
+    }
   }
   var savedTheme = read("ui-theme");
   applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : "system");
+  if(systemDarkMq && systemDarkMq.addEventListener)
+    systemDarkMq.addEventListener("change", function(){
+      if(currentTheme === "system") applyTheme("system"); /* 系統切換深淺時同步狀態列顏色 */
+    });
   themeBtns.forEach(function(b){
     b.addEventListener("click", function(){
       var t = b.getAttribute("data-theme-btn");
