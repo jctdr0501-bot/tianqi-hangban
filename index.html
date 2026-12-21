@@ -69,7 +69,7 @@ a{color:var(--accent)}
   padding:12px 14px 10px;
 }
 .tabbar-inner{
-  max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;
+  max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
   background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow);
 }
 .tab{
@@ -80,17 +80,24 @@ a{color:var(--accent)}
 .tab svg{width:22px;height:22px;flex:none}
 .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 .tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-/* 六個分頁：手機寬縮小一號，四字標籤（颱風追蹤／中國大陸）不重疊、不溢出，高度維持可點 */
+/* 五個主分頁：手機寬四字標籤（中國大陸）不重疊、不溢出，高度維持可點 */
 @media (max-width:480px){
   .tabbar{padding-left:10px;padding-right:10px}
   .tabbar-inner{gap:4px;padding:5px}
-  .tab{font-size:12.5px;min-height:56px;padding:6px 1px;gap:1px}
-  .tab svg{width:18px;height:18px}
+  .tab{font-size:13.5px;min-height:56px;padding:6px 1px;gap:1px}
+  .tab svg{width:19px;height:19px}
 }
-@media (max-width:360px){ .tab{font-size:11.5px} .tab svg{width:17px;height:17px} }
+@media (max-width:360px){ .tab{font-size:12.5px} .tab svg{width:18px;height:18px} }
 
 .panel{display:none}
 .panel.active{display:block}
+/* 氣象二級選單：天氣／颱風／地震，只在氣象主分頁顯示 */
+.wx-subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;box-shadow:var(--shadow);margin:2px 0 14px}
+.wx-subtabs[hidden]{display:none}
+.subtab{min-height:46px;min-width:0;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:15.5px;font-weight:800;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 2px;-webkit-tap-highlight-color:transparent}
+.subtab svg{width:19px;height:19px;flex:none}
+.subtab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.subtab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 h1{font-size:24px;margin:8px 0 2px;font-weight:900;letter-spacing:.01em}
 .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
@@ -131,6 +138,14 @@ h1{font-size:24px;margin:8px 0 2px;font-weight:900;letter-spacing:.01em}
 .forecast-btn[aria-expanded="true"] .fb-chev{color:inherit;transform:rotate(180deg)}
 .forecast-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .forecast-panel{margin-top:12px}
+/* 桃機官方室內地圖入口卡：桃機分頁最上方，整卡可點、新分頁全屏開官方地圖 */
+.taoyuan-map-entry{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--accent)}
+.taoyuan-map-entry svg{width:34px;height:34px;flex:none}
+.taoyuan-map-entry .fb-label{flex:1 1 auto;min-width:0;line-height:1.35}
+.taoyuan-map-entry .fb-main{display:block;font-size:18px;font-weight:900}
+.taoyuan-map-entry .fb-place{display:block;font-size:13px;font-weight:700;opacity:.88}
+.taoyuan-map-entry .fb-hint{flex:none;font-size:13.5px;font-weight:900;white-space:nowrap}
+.taoyuan-map-entry:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .forecast-panel[hidden]{display:none}
 .day7{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 12px 13px;margin-bottom:10px}
 .day7:last-child{margin-bottom:0}
@@ -154,6 +169,9 @@ h1{font-size:24px;margin:8px 0 2px;font-weight:900;letter-spacing:.01em}
 /* ---- 固定形狀圖（不縮放、不拖曳，點區塊彈窗） ---- */
 .mapbox{margin:0 -6px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--sea);position:relative}
 .mapbox svg{display:block;width:100%;height:auto}
+/* 縣市地圖左下空白處：資料更新時間小字，不擋地圖、不吃點擊 */
+.wx-map-wrap{position:relative;margin-top:12px}
+.wx-map-updated{position:absolute;left:10px;bottom:8px;pointer-events:none;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface);background:color-mix(in srgb, var(--surface) 78%, transparent);border-radius:999px;padding:2px 8px;line-height:1.5}
 .county-g{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .county-g:focus{outline:none}
 .county-g:focus-visible polygon,.county-g:focus-visible rect{stroke:var(--ink);stroke-width:3.5}
@@ -522,14 +540,6 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       氣象
     </button>
-    <button class="tab" role="tab" id="tab-typhoon" aria-controls="panel-typhoon" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12c.2-2.4 2-4 4.2-3.8C18.6 8.4 20 10.2 19.8 12.4c-.2 2.6-2.4 4.4-5 4.2-3-.2-5.2-2.6-5-5.6.2-3.4 3-6 6.4-5.8"/><path d="M12 12c-.2 2.4-2 4-4.2 3.8C5.4 15.6 4 13.8 4.2 11.6c.2-2.6 2.4-4.4 5-4.2 3 .2 5.2 2.6 5 5.6-.2 3.4-3 6-6.4 5.8"/></svg>
-      颱風追蹤
-    </button>
-    <button class="tab" role="tab" id="tab-quake" aria-controls="panel-quake" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-7 4 14 3-9 1.5 2H22"/></svg>
-      地震
-    </button>
     <button class="tab" role="tab" id="tab-china" aria-controls="panel-china" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
       中國大陸
@@ -537,6 +547,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
     <button class="tab" role="tab" id="tab-flights" aria-controls="panel-flights" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
       航班
+    </button>
+    <button class="tab" role="tab" id="tab-taoyuan" aria-controls="panel-taoyuan" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+      桃機
     </button>
     <button class="tab" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -547,7 +561,14 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 
 <div class="wrap">
 
-<!-- ============ 氣象 ============ -->
+<!-- 氣象二級選單：天氣／颱風／地震 -->
+<div class="wx-subtabs" id="wx-subtabs" role="tablist" aria-label="氣象子分頁">
+  <button class="subtab" role="tab" id="subtab-daily" aria-controls="panel-daily" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>天氣</button>
+  <button class="subtab" role="tab" id="subtab-typhoon" aria-controls="panel-typhoon" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12c.2-2.4 2-4 4.2-3.8C18.6 8.4 20 10.2 19.8 12.4c-.2 2.6-2.4 4.4-5 4.2-3-.2-5.2-2.6-5-5.6.2-3.4 3-6 6.4-5.8"/><path d="M12 12c-.2 2.4-2 4-4.2 3.8C5.4 15.6 4 13.8 4.2 11.6c.2-2.6 2.4-4.4 5-4.2 3 .2 5.2 2.6 5 5.6-.2 3.4-3 6-6.4 5.8"/></svg>颱風</button>
+  <button class="subtab" role="tab" id="subtab-quake" aria-controls="panel-quake" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-7 4 14 3-9 1.5 2H22"/></svg>地震</button>
+</div>
+
+<!-- ============ 氣象（天氣） ============ -->
 <section class="panel active" id="panel-daily" role="tabpanel" aria-labelledby="tab-daily">
   <div id="daily-alerts" aria-live="polite"></div>
 
@@ -570,7 +591,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
       <b style="font-size:17px">台灣各縣市當下狀態</b>
       <span class="src">點縣市看預報</span>
     </div>
-    <div class="mapbox" id="wx-map" style="margin-top:12px"></div>
+    <div class="wx-map-wrap"><div class="mapbox" id="wx-map"></div><div class="wx-map-updated" id="wx-map-updated" aria-live="polite">資料更新中…</div></div>
     <div class="map-legend">
       <span><span class="dot" style="background:#1565c0"></span>≤12°</span>
       <span><span class="dot" style="background:#039be5"></span>13–16°</span>
@@ -587,7 +608,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 </section>
 
 <!-- ============ 颱風追蹤 ============ -->
-<section class="panel" id="panel-typhoon" role="tabpanel" aria-labelledby="tab-typhoon">
+<section class="panel" id="panel-typhoon" role="tabpanel" aria-labelledby="subtab-typhoon">
   <h1>颱風追蹤</h1>
   <p class="sub">實況路徑、暴風圈與各機構預報路徑同圖比較。警報以中央氣象署為準。</p>
 
@@ -651,7 +672,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 </section>
 
 <!-- ============ 地震 ============ -->
-<section class="panel" id="panel-quake" role="tabpanel" aria-labelledby="tab-quake">
+<section class="panel" id="panel-quake" role="tabpanel" aria-labelledby="subtab-quake">
   <h1>地震</h1>
 
   <div class="note bad" style="padding:10px 14px">
@@ -661,7 +682,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   <h2 style="font-size:19px;margin:18px 0 4px">即時震度（每秒更新，非官方）</h2>
   <p class="sub">地圖只顯示震度 1 級以上測站點（顏色依級距）；只在此分頁連線。<b>民間觀測、非官方預警，本頁不發警報</b>。</p>
   <div class="card" style="padding:13px 16px">
-    <div id="rts-status" style="font-weight:800;font-size:15.5px">尚未連線（切到地震分頁時自動連線）</div>
+    <div id="rts-status" style="font-weight:800;font-size:15.5px">尚未連線（切到地震時自動連線）</div>
     <div id="rts-max" style="margin-top:4px;font-size:15px">—</div>
     <div class="map-legend" style="margin-top:8px">
       <span><span class="dot" style="background:#0000cd;border-radius:50%"></span>0級</span>
@@ -771,7 +792,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <!-- ============ 航班 ============ -->
 <section class="panel" id="panel-flights" role="tabpanel" aria-labelledby="tab-flights">
   <h1>航班</h1>
-  <p class="sub">即時飛機地圖（點標題展開，搜尋航班號只顯示該班機，地圖可全球拖曳縮放）、台灣機場出發／抵達看板與桃園機場商家餐廳。登機門、行李轉盤、時間或狀態變更會標示「已變更」；點看板每列的鈴鐺可追蹤航班，安卓 App 會通知報到櫃台／登機門／行李轉盤。以航空公司與機場公告為準。</p>
+  <p class="sub">即時飛機地圖（點標題展開，搜尋航班號只顯示該班機，地圖可全球拖曳縮放）、台灣機場出發／抵達看板。登機門、行李轉盤、時間或狀態變更會標示「已變更」；點看板每列的鈴鐺可追蹤航班，安卓 App 會通知報到櫃台／登機門／行李轉盤。以航空公司與機場公告為準。</p>
 
   <div class="card fl-tracked" id="fl-tracked" hidden aria-label="追蹤中的航班"></div>
 
@@ -819,33 +840,19 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
     <div id="fl-board"><div class="loading">切到航班分頁時更新看板…</div></div>
   </div>
 
-  <div class="card">
-    <button class="forecast-btn" id="route-toggle" type="button" aria-expanded="false" aria-controls="route-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="26" r="3"/><circle cx="26" cy="6" r="3"/><path d="M8.5 23.5 C14 18, 18 14, 23.5 8.5" stroke-dasharray="3.5 3.5"/></svg><span class="fb-label"><span class="fb-main">航線查詢</span><span class="fb-place">選台灣機場與對方機場，看今天／明天全部航班</span></span><span class="fb-hint">點開看</span><span class="fb-chev" aria-hidden="true">▾</span></button>
-    <div id="route-panel" hidden>
-      <div class="shop-filter-row" style="margin-top:12px">
-        <span class="shop-filter-label">方向</span>
-        <button class="shop-chip" id="route-dir-dep" type="button" aria-pressed="true">台灣出發</button>
-        <button class="shop-chip" id="route-dir-arr" type="button" aria-pressed="false">抵達台灣</button>
-        <span class="shop-filter-label" style="margin-left:8px">日期</span>
-        <button class="shop-chip" id="route-day-0" type="button" aria-pressed="true">今天</button>
-        <button class="shop-chip" id="route-day-1" type="button" aria-pressed="false">明天</button>
-      </div>
-      <label class="fl-search-label" for="route-tw">台灣機場</label>
-      <select class="set-select" id="route-tw" style="width:100%" aria-label="台灣機場"></select>
-      <label class="fl-search-label" for="route-other" id="route-other-label">抵達機場</label>
-      <select class="set-select" id="route-other" style="width:100%" aria-label="對方機場"></select>
-      <div class="row-between" style="margin-top:12px">
-        <span class="src" id="route-status" aria-live="polite">點開後載入看板…</span>
-        <button class="refresh" id="route-refresh" type="button">重新整理</button>
-      </div>
-      <div id="route-list"></div>
-      <p class="src" style="margin:12px 0 0">航線航班由交通部 TDX 機場看板篩選（今天與明天），狀態標籤為統一白話，標「推估」者依時間推估、非官方公告。以航空公司與機場公告為準。</p>
-    </div>
-  </div>
+  <div class="note info"><b>國際航班查詢</b><br>國外機場的登機門／行李轉盤查詢，等 AirLabs 開通後加入；目前先看台灣端看板與即時飛機地圖。</div>
+</section>
+
+<!-- ============ 桃機 ============ -->
+<section class="panel" id="panel-taoyuan" role="tabpanel" aria-labelledby="tab-taoyuan">
+  <h1>桃園機場</h1>
+  <p class="sub">官方室內地圖看樓層平面圖與商家餐廳位置（可切換 T1／T2／T3 與樓層、搜尋商店餐廳設施）；下方清單可依類別、航廈、樓層、區域篩選。</p>
+
+  <a class="card taoyuan-map-entry" href="https://map.taoyuan-airport.com/" target="_blank" rel="noopener" aria-label="桃園機場室內地圖（樓層平面圖），新分頁開啟官方地圖"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 4 7.5 V27 L11 24.5 L21 27 L28 24.5 V5 L21 7.5 Z"/><path d="M11 5 V24.5 M21 7.5 V27"/><circle cx="16" cy="15" r="3"/></svg><span class="fb-label"><span class="fb-main">桃園機場室內地圖（樓層平面圖）</span><span class="fb-place">官方地圖：切換航廈 T1／T2／T3 與樓層，搜尋商店、餐廳、設施</span></span><span class="fb-hint">開啟地圖 ↗</span></a>
 
   <div class="card">
-    <button class="forecast-btn" id="shop-toggle" type="button" aria-expanded="false" aria-controls="shop-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 L7 4 H25 L27 11"/><path d="M5 11 a3.6 3.6 0 0 0 7.2 0 a3.6 3.6 0 0 0 7.3 0 a3.6 3.6 0 0 0 7.5 0"/><path d="M7 17 V28 H25 V17"/><path d="M12.5 28 V21 H19.5 V28"/></svg><span class="fb-label"><span class="fb-main">桃機商家餐廳</span><span class="fb-place">第一／第二航廈，點店家開官方室內地圖</span></span><span class="fb-hint">點開看</span><span class="fb-chev" aria-hidden="true">▾</span></button>
-    <div id="shop-panel" hidden>
+    <button class="forecast-btn" id="shop-toggle" type="button" aria-expanded="true" aria-controls="shop-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 L7 4 H25 L27 11"/><path d="M5 11 a3.6 3.6 0 0 0 7.2 0 a3.6 3.6 0 0 0 7.3 0 a3.6 3.6 0 0 0 7.5 0"/><path d="M7 17 V28 H25 V17"/><path d="M12.5 28 V21 H19.5 V28"/></svg><span class="fb-label"><span class="fb-main">桃機商家餐廳</span><span class="fb-place">第一／第二航廈，點店家開官方室內地圖</span></span><span class="fb-hint">點收起</span><span class="fb-chev" aria-hidden="true">▾</span></button>
+    <div id="shop-panel">
       <label class="fl-search-label" for="shop-search" style="margin-top:12px">搜尋店名</label>
       <input class="fl-search-input" id="shop-search" type="search" inputmode="search" placeholder="例：星巴克、免稅、7-11" autocomplete="off" spellcheck="false">
       <div class="shop-filters" id="shop-filters"></div>
@@ -856,7 +863,6 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
     </div>
   </div>
 
-  <div class="note info"><b>國際航班查詢</b><br>國外機場的登機門／行李轉盤查詢，等 AirLabs 開通後加入；目前先看台灣端看板與即時飛機地圖。</div>
 </section>
 
 <!-- ============ 設定 ============ -->
@@ -868,11 +874,12 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
     <div class="set-row">
       <span class="set-label">開啟時預設分頁<small>下次開啟時生效</small></span>
       <select class="set-select" id="set-tab" aria-label="開啟時預設分頁">
-        <option value="daily">氣象</option>
-        <option value="typhoon">颱風追蹤</option>
-        <option value="quake">地震</option>
+        <option value="daily">氣象・天氣</option>
+        <option value="typhoon">氣象・颱風</option>
+        <option value="quake">氣象・地震</option>
         <option value="china">中國大陸</option>
         <option value="flights">航班</option>
+        <option value="taoyuan">桃機</option>
       </select>
     </div>
     <div class="set-row">
@@ -906,9 +913,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-21 12:53（台北時間）· 原型 v25</p>
-    <p class="set-version-sub">桃機商家餐廳、飛機地圖全球拖曳、狀態標籤統一、航線查詢</p>
+    <p class="set-version">版本 2026-12-21 13:04（台北時間）· 原型 v26</p>
+    <p class="set-version-sub">移除航線查詢；五分頁＋氣象二級選單；新增桃機分頁</p>
     <ul class="changelog">
+      <li><b>v26 · 2026-12-21</b>　移除航班分頁「航線查詢」整個區塊（不再需要）。新增「桃機」分頁（航班與設定之間）：最上方放明顯入口卡「桃園機場室內地圖（樓層平面圖）」，點開官方室內地圖全屏新分頁（可切 T1／T2／T3 與樓層），不再藏在點商家之後；商家餐廳清單從航班分頁移到桃機分頁下方（篩選保留、預設展開），航班分頁不再放商家。分頁結構改五個主分頁（氣象、中國大陸、航班、桃機、設定）：颱風追蹤與地震併入氣象頁頂部二級選單（天氣／颱風／地震），警報橫幅點按直接切到對應子分頁；設定「開啟時預設分頁」加桃機、颱風／地震改列氣象子項（舊設定值相容），深連結 open_tab=typhoon／earthquake 對應氣象子分頁。飛機地圖全球拖曳、看板狀態標籤統一（登機中推估等）保留不變。台灣縣市地圖左下空白處加「資料更新 HH:MM」（台北時間）小字，離線顯示上次資料時間、拿不到資料顯示更新失敗時間。</li>
       <li><b>v25 · 2026-12-21</b>　航班分頁新增「桃機商家餐廳」：桃園機場官方目錄 240 家（餐飲 77／購物 73／服務 90）內嵌清單，可依類別、航廈 T1/T2、樓層、區域（出發／抵達／非管制）篩選與關鍵字搜尋，顯示營業時間、電話與據點位置，點店家開官方室內地圖看樓層平面圖（資料來源：桃園國際機場，2026-12-21 整理，以官方目錄為準）。飛機地圖改全球圖：世界海岸線底圖（Mercator），一指拖曳可滑到全球、雙指縮放從全球到機場，搜尋班機自動置中該機／框整條路線，「回全圖」有搜尋回路線、沒搜尋回全球；手動拖過地圖後位置更新不再搶地圖。查位置不再卡在「正在查詢」：顯示已查秒數與查詢進度、單次查詢 15 秒逾時換備援，查詢期間先顯示看板資訊（起訖／時間／狀態／航廈登機門）；查不到位置先對照看板，已抵達直接顯示「已抵達時間・航廈・登機門／行李轉盤」、未起飛顯示預計起飛時間。看板狀態標籤統一白話：TDX 的出發／已飛統一「已出發」、已到／抵達統一「已抵達」、延誤／延遲統一「延誤」，只剩未出發／登機中／已出發／延誤／取消／已抵達（抵達端未抵達／即將抵達）；官方只給準時等籠統狀態時依時間推估並標明：起飛前 40–10 分鐘「登機中（推估）」、最後 10 分鐘「即將起飛（推估）」、表定已過未出發「延誤（推估）」、抵達前 30 分鐘起「即將抵達（推估）」，官方狀態優先、推估都標明。新增「航線查詢」：選台灣機場、方向（台灣出發／抵達台灣）、對方機場與日期（今天／明天），列該航線全部航班（時間／狀態／航廈／登機門／追蹤鈕），由 TDX 看板篩選。</li>
       <li><b>v24 · 2026-12-21</b>　緊急修正機場看板偶爾整板顯示「共 0 班」：資料來源暫時異常回空資料時，舊版會直接覆蓋成空看板。現在異常空結果不會覆蓋上次好資料、也不存空的離線快照，會標示更新失敗並自動重抓；看板時段改只用表定時間判斷，跨午夜（如下午看隔天凌晨班次）照常顯示。</li>
       <li><b>v23 · 2026-12-21</b>　中國大陸地圖縮放／拖曳卡頓修正（颱風／地震／飛機地圖同步）：舊版手指每移動一次就全圖重算標籤碰撞＋重寫全部標籤，雙指還算兩遍；改成手勢中只搬整張地圖、放手才校正標籤大小與碰撞，並用畫面更新節流合併。看板每列三行都不換行：航班號＋航空公司＋logo 永遠同行，名稱太長（馬來西亞航空、荷蘭皇家航空等）名稱與 logo 一起縮小、最後才省略；路線長地名先縮字級；航廈＋追蹤同行不掉行。離線快照：看板、台灣天氣、中國天氣最後成功資料存手機，飛航模式開啟先顯示上次資料並明標「離線顯示上次資料・更新時間」，不空白；追蹤清單直接顯示航廈／櫃台／登機門／行李轉盤與更新時間，離線看得到。整遍檢查六分頁（淺色／深色、標準／特大字體）：修設定外觀按鈕特大字體被擠切、縣市／城市小卡文字換行。</li>
@@ -935,7 +943,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 等社群資料（多來源備援）、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。桃機商家：桃園國際機場官方目錄（2026-12-21 整理），位置以官方室內地圖為準。世界海岸線：Natural Earth（簡化）。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-21 12:53（台北時間）· 原型 v25</div>
+  <div class="version">版本 2026-12-21 13:04（台北時間）· 原型 v26</div>
 </footer>
 
 </div>
@@ -1683,23 +1691,68 @@ function fetchJSON(url, timeoutMs){
 var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
 var tyMapMounted = false, eqMapReady = false, eqData = null;
 var tyData = null, tyError = false, tyLoading = false, tyLastAttempt = 0, tyLastSuccess = null, tyStaleLocal = false;
-function selectTab(tab){
+/* 主分頁五個：氣象／中國大陸／航班／桃機／設定。
+   颱風、地震是氣象頁頂部二級選單（天氣／颱風／地震），面板沿用原 id。 */
+var wxSub = "daily"; /* 氣象子分頁：daily 天氣／typhoon 颱風／quake 地震 */
+var mainTab = "daily";
+function applyTabState(){
   tabs.forEach(function(t){
-    var on = t === tab;
-    t.setAttribute("aria-selected", on ? "true" : "false");
-    document.getElementById(t.getAttribute("aria-controls")).classList.toggle("active", on);
+    var name = t.id.replace("tab-", "");
+    t.setAttribute("aria-selected", name === mainTab ? "true" : "false");
+    if(name !== "daily")
+      document.getElementById(t.getAttribute("aria-controls"))
+        .classList.toggle("active", name === mainTab);
   });
+  ["daily", "typhoon", "quake"].forEach(function(sub){
+    document.getElementById("panel-" + sub)
+      .classList.toggle("active", mainTab === "daily" && wxSub === sub);
+    document.getElementById("subtab-" + sub)
+      .setAttribute("aria-selected", wxSub === sub ? "true" : "false");
+  });
+  document.getElementById("wx-subtabs").hidden = mainTab !== "daily";
+  var view = mainTab === "daily" ? wxSub : mainTab;
+  if(view === "typhoon" && !tyMapMounted){ tyMapMounted = true; mountTyphoonMap(tyDemo); mountTyCountyMap(); }
+  if(view === "typhoon" && typeof loadTyphoons === "function" &&
+     Date.now() - tyLastAttempt >= 5*60*1000) loadTyphoons(true);
+  if(view === "quake" && eqData && !eqMapReady){ mountQuakeMap(); }
+  if(view === "quake"){ startRts(); } else { stopRts(); }
+  if(view === "china" && !cnLoaded){ cnLoaded = true; loadChina(); }
+  if(view === "flights"){ startFlight(); } else { stopFlight(); }
+}
+function selectTab(tab){
+  var name = (typeof tab === "string" ? tab : tab.id.replace("tab-", ""));
+  if(name === "typhoon" || name === "quake"){ selectWxSub(name); return; }
+  mainTab = name;
   closeSheet();
   window.scrollTo(0,0);
-  if(tab.id === "tab-typhoon" && !tyMapMounted){ tyMapMounted = true; mountTyphoonMap(tyDemo); mountTyCountyMap(); }
-  if(tab.id === "tab-typhoon" && typeof loadTyphoons === "function" &&
-     Date.now() - tyLastAttempt >= 5*60*1000) loadTyphoons(true);
-  if(tab.id === "tab-quake" && eqData && !eqMapReady){ mountQuakeMap(); }
-  if(tab.id === "tab-quake"){ startRts(); } else { stopRts(); }
-  if(tab.id === "tab-china" && !cnLoaded){ cnLoaded = true; loadChina(); }
-  if(tab.id === "tab-flights"){ startFlight(); } else { stopFlight(); }
+  applyTabState();
+}
+function selectWxSub(sub){
+  wxSub = sub;
+  mainTab = "daily";
+  closeSheet();
+  window.scrollTo(0,0);
+  applyTabState();
 }
 tabs.forEach(function(tab){ tab.addEventListener("click", function(){ selectTab(tab); }); });
+["daily", "typhoon", "quake"].forEach(function(sub){
+  document.getElementById("subtab-" + sub)
+    .addEventListener("click", function(){ selectWxSub(sub); });
+});
+/* 深連結相容：open_tab=typhoon／earthquake 對應氣象子分頁（颱風／地震），
+   weather／daily 天氣，china／flights／taoyuan／settings 主分頁。
+   網址參數 ?open_tab=… 與安卓 App 呼叫 window.open_tab("…") 都走這裡。 */
+function openTabByName(name){
+  name = String(name || "").toLowerCase();
+  if(name === "typhoon"){ selectWxSub("typhoon"); return true; }
+  if(name === "earthquake" || name === "quake"){ selectWxSub("quake"); return true; }
+  if(name === "weather" || name === "daily"){ selectWxSub("daily"); return true; }
+  if(["china", "flights", "taoyuan", "settings"].indexOf(name) >= 0){
+    selectTab(name); return true;
+  }
+  return false;
+}
+window.open_tab = openTabByName;
 ["wx-locate","ty-locate","eq-locate"].forEach(function(id){
   var btn = document.getElementById(id);
   if(btn) btn.addEventListener("click", locateMe);
@@ -1778,7 +1831,7 @@ function renderDailyAlerts(){
         '<span class="ab-title">地震報告：規模 ' + (q.mag==null?"—":Number(q.mag).toFixed(1)) + '</span>' +
         esc(fmtTaipei(new Date(q.time))) + "（台北時間，約 " + mins + " 分鐘前）· " + esc(q.place) +
         (q.depth==null ? "" : " · 深度 " + Math.round(q.depth) + " km") +
-        ' <span class="ab-go">點按看地震分頁 →</span><br>' +
+        ' <span class="ab-go">點按看地震 →</span><br>' +
         '<span class="ab-note">USGS 報告，非官方警報；預警以國家級警報與地震速報 App 為準。1 小時後自動消失。</span></button>';
     }
   }
@@ -1804,7 +1857,7 @@ function renderDailyAlerts(){
         esc(tyFmtTime(c.time)) + "（台北時間）中心 " + Number(c.lat).toFixed(1) + "°N, " + Number(c.lng).toFixed(1) + "°E" +
         (c.speed!=null && isFinite(Number(c.speed)) ? " · 最大風速 " + esc(Number(c.speed)) + " m/s" : "") +
         (c.pressure!=null && isFinite(Number(c.pressure)) ? " · " + esc(Number(c.pressure)) + " hPa" : "") + distTxt +
-        ' <span class="ab-go">點按看颱風分頁 →</span><br>' +
+        ' <span class="ab-go">點按看颱風 →</span><br>' +
         '<span class="ab-note">來源：颱風說 taifengshuo.com' +
         (tyStaleLocal ? "；更新失敗，顯示上次資料（" +
           (tyLastSuccess ? esc(fmtTaipei(tyLastSuccess)) : "時間不明") + "）" : "") +
@@ -1814,16 +1867,16 @@ function renderDailyAlerts(){
     html += '<button type="button" class="alert-banner typhoon" id="alert-typhoon-demo">' +
       '<span class="ab-title">颱風提示（示範資料、非真實颱風）</span>' +
       '示範路徑開著，路徑與暴風圈都是假的。' +
-      ' <span class="ab-go">點按看颱風分頁 →</span><br>' +
+      ' <span class="ab-go">點按看颱風 →</span><br>' +
       '<span class="ab-note">真颱風警報以中央氣象署為準。</span></button>';
   }
   box.innerHTML = html;
   var qb = document.getElementById("alert-quake");
-  if(qb) qb.addEventListener("click", function(){ selectTab(document.getElementById("tab-quake")); });
+  if(qb) qb.addEventListener("click", function(){ selectWxSub("quake"); });
   Array.prototype.forEach.call(box.querySelectorAll('[id^="alert-typhoon-"]'), function(tb){
     tb.addEventListener("click", function(){
       if(tb.id !== "alert-typhoon-demo" && typeof setTyphoonMode === "function" && tyDemo) setTyphoonMode(false);
-      selectTab(document.getElementById("tab-typhoon"));
+      selectWxSub("typhoon");
     });
   });
 }
@@ -1867,6 +1920,18 @@ function wxIcon(kind){
 var WEEK = ["日","一","二","三","四","五","六"];
 var wxData = null;              /* 22 縣市 Open-Meteo 結果，順序同 COUNTIES */
 var wxFetchedAt = null;         /* 氣象資料更新時間，顯示在大卡下方整合行 */
+var wxFailedAt = null;          /* 最近一次更新失敗時間（無資料時地圖左下顯示） */
+function wxHmTaipei(d){
+  return new Intl.DateTimeFormat("en-GB",{timeZone:TAIPEI,hour:"2-digit",minute:"2-digit",hour12:false}).format(d);
+}
+function setWxMapUpdated(){
+  var el = document.getElementById("wx-map-updated");
+  if(!el) return;
+  el.textContent = wxFetchedAt
+    ? "資料更新 " + wxHmTaipei(wxFetchedAt) + (wxSnapState === "offline" ? "（上次資料）" : "")
+    : wxFailedAt ? "更新失敗 " + wxHmTaipei(wxFailedAt)
+    : "資料更新中…";
+}
 var wxSnapState = "", wxSnapAt = null; /* 離線快照狀態：loading 顯示上次／offline 離線顯示 */
 var wxCountyIdx = 4;            /* 地圖/7天預報選取縣市，預設新竹市 */
 var wxHomeIdx = 4;              /* 最上方大卡：所在縣市（定位判斷），未定位預設新竹市 */
@@ -2061,6 +2126,7 @@ function mountWxMap(){
     /* 氣象地圖不顯示「我」藍點；所在縣市大卡仍吃定位判斷。藍點只在颱風／地震地圖。 */
     onClick: function(i){ selectCounty(i, true); }
   });
+  setWxMapUpdated(); /* 地圖左下更新時間跟著每次重畫同步 */
 }
 function loadWeather(){
   var nowEl = document.getElementById("wx-now");
@@ -2084,7 +2150,7 @@ function loadWeather(){
     "&hourly=temperature_2m,precipitation_probability,weather_code" +
     "&timezone=Asia%2FTaipei&forecast_days=7";
   fetchJSON(url).then(function(data){
-    wxFetchedAt = new Date();
+    wxFetchedAt = new Date(); wxFailedAt = null;
     wxData = Array.isArray(data) ? data : [data];
     wxSnapState = ""; wxSnapAt = null;
     snapSave("snap-wx", snapWxTrim(wxData));
@@ -2092,6 +2158,7 @@ function loadWeather(){
     mountWxMap();
     renderCountyWeather();
   }).catch(function(e){
+    wxFailedAt = new Date();
     if(wxSnapAt){ /* 離線：保留上次資料並明標，不顯示錯誤頁 */
       wxSnapState = "offline";
       renderWxChips(); mountWxMap(); renderCountyWeather();
@@ -3439,7 +3506,7 @@ function startRts(){
 function stopRts(){
   rtsWant = false;
   if(rtsES){ rtsES.close(); rtsES = null; }
-  setRtsStatus("已離開地震分頁，串流斷開；回來自動重連。");
+  setRtsStatus("已離開地震頁，串流斷開；回來自動重連。");
 }
 document.addEventListener("visibilitychange", function(){
   if(document.hidden){ if(rtsES){ rtsES.close(); rtsES = null; } }
@@ -6853,226 +6920,7 @@ function renderShops(){
     if(hint) hint.textContent = open ? "點收起" : "點開看";
     if(open) renderShops();
   });
-})();
-
-/* ---------- 航線查詢（TDX 看板篩選，今天／明天） ----------
-   選台灣機場＋方向（台灣出發／抵達台灣）＋對方機場，列該航線全部航班。
-   對方機場清單由看板實際航班產生（有飛才出現）；列樣式與追蹤鈕共用看板。 */
-var routeState = {open:false, tw:"TPE", dir:"Departure", other:"", day:0,
-                  flights:null, fetchedAt:0, loading:false, error:false, rows:[]};
-function routeDateStr(offset){
-  var now = new Date(Date.now() + 8*3600*1000 + offset*24*3600*1000);
-  return now.getUTCFullYear() + "-" +
-    ("0" + (now.getUTCMonth() + 1)).slice(-2) + "-" +
-    ("0" + now.getUTCDate()).slice(-2);
-}
-function routeNormalize(flights){
-  var dep = routeState.dir === "Departure";
-  var date = routeDateStr(routeState.day), rows = [];
-  (flights || []).forEach(function(f){
-    if(f.IsCargo) return;
-    if(String(f.FlightDate || "").slice(0, 10) !== date) return;
-    var other = (dep ? f.ArrivalAirportID : f.DepartureAirportID) || "";
-    if(other !== routeState.other) return;
-    var sched = flParseLocal(dep ? f.ScheduleDepartureTime : f.ScheduleArrivalTime);
-    if(!sched) return;
-    var est = flParseLocal(dep ? f.EstimatedDepartureTime : f.EstimatedArrivalTime);
-    var act = flParseLocal(dep ? f.ActualDepartureTime : f.ActualArrivalTime);
-    rows.push({
-      key:(f.AirlineID || "") + (f.FlightNumber || "") + "|" + sched.hm + "|" + other,
-      flight:(f.AirlineID || "") + (f.FlightNumber || ""),
-      airline:f.AirlineID || "", other:other,
-      date:sched.date, schedIso:sched.iso, sched:sched, est:est, act:act,
-      remark:flStatusLabel(dep ? f.DepartureRemark : f.ArrivalRemark,
-                            routeState.dir, act, est, sched),
-      terminal:String(f.Terminal || "").trim(),
-      gate:String(f.Gate || "").trim(),
-      baggage:String(f.BaggageClaim || "").trim(),
-      check:String(f.CheckCounter || "").trim()
-    });
-  });
-  rows.sort(function(a, b){ return a.sched.epoch - b.sched.epoch; });
-  return rows;
-}
-function renderRoute(){
-  var statusEl = document.getElementById("route-status");
-  var listEl = document.getElementById("route-list");
-  if(!statusEl || !listEl) return;
-  var dep = routeState.dir === "Departure";
-  document.getElementById("route-other-label").textContent = dep ? "抵達機場" : "出發機場";
-  if(routeState.loading){
-    statusEl.textContent = "載入看板中…";
-    return;
-  }
-  if(routeState.error){
-    statusEl.textContent = "看板載入失敗，請確認網路後按重新整理。";
-    listEl.innerHTML = "";
-    return;
-  }
-  if(!routeState.flights){
-    statusEl.textContent = "點開後載入看板…";
-    return;
-  }
-  if(!routeState.other){
-    statusEl.textContent = "請先選" + (dep ? "抵達" : "出發") + "機場（清單為看板上有航班的機場）。";
-    listEl.innerHTML = "";
-    routeState.rows = [];
-    return;
-  }
-  var rows = routeNormalize(routeState.flights);
-  routeState.rows = rows;
-  var dateLabel = routeDateStr(routeState.day).slice(5).replace("-", "/");
-  var routeLabel = dep
-    ? routeState.tw + " " + flAirportName(routeState.tw) + " → " +
-      routeState.other + " " + flAirportName(routeState.other)
-    : routeState.other + " " + flAirportName(routeState.other) + " → " +
-      routeState.tw + " " + flAirportName(routeState.tw);
-  statusEl.textContent = dateLabel + "（" + (routeState.day ? "明天" : "今天") + "）" +
-    routeLabel + "，共 " + rows.length + " 班" +
-    (routeState.fetchedAt ? " · 更新 " + flHmTaipei(new Date(routeState.fetchedAt), true) : "");
-  listEl.innerHTML = rows.length
-    ? rows.map(function(r){ return flRowHtml(r, routeState.tw, routeState.dir); }).join("")
-    : '<div class="loading">這天這條航線沒有航班（看板範圍內）。</div>';
-}
-function routePopulateOthers(){
-  var sel = document.getElementById("route-other");
-  if(!sel) return;
-  var dep = routeState.dir === "Departure";
-  var counts = {};
-  (routeState.flights || []).forEach(function(f){
-    if(f.IsCargo) return;
-    var d = String(f.FlightDate || "").slice(0, 10);
-    if(d !== routeDateStr(0) && d !== routeDateStr(1)) return;
-    var other = (dep ? f.ArrivalAirportID : f.DepartureAirportID) || "";
-    if(other) counts[other] = (counts[other] || 0) + 1;
-  });
-  var codes = Object.keys(counts).sort(function(a, b){
-    return counts[b] - counts[a] || (a < b ? -1 : 1);
-  });
-  sel.innerHTML = '<option value="">請選擇' + (dep ? "抵達" : "出發") + "機場</option>" +
-    codes.map(function(code){
-      var name = flAirportName(code);
-      return '<option value="' + esc(code) + '">' + esc(code) +
-        (name ? " " + esc(name) : "") + "（" + counts[code] + " 班）</option>";
-    }).join("");
-  if(routeState.other && counts[routeState.other]) sel.value = routeState.other;
-  else routeState.other = "";
-}
-function routeFetch(force){
-  if(routeState.loading) return;
-  if(!force && routeState.flights &&
-     Date.now() - routeState.fetchedAt < 60*1000 &&
-     routeState.cacheKey === routeState.tw + "|" + routeState.dir){
-    routePopulateOthers();
-    renderRoute();
-    return;
-  }
-  routeState.loading = true;
-  routeState.error = false;
-  renderRoute();
-  var key = routeState.tw + "|" + routeState.dir;
-  fetchJSON(FL_PROXY + "/board?airport=" + routeState.tw + "&dir=" + routeState.dir)
-  .then(function(data){
-    routeState.loading = false;
-    if(key !== routeState.tw + "|" + routeState.dir) return; /* 已換選擇 */
-    routeState.flights = (data && data.flights) || [];
-    routeState.fetchedAt = Date.now();
-    routeState.cacheKey = key;
-    routePopulateOthers();
-    renderRoute();
-  }).catch(function(e){
-    routeState.loading = false;
-    if(key !== routeState.tw + "|" + routeState.dir) return;
-    routeState.error = true;
-    renderRoute();
-  });
-}
-(function initRoute(){
-  var toggle = document.getElementById("route-toggle");
-  var panel = document.getElementById("route-panel");
-  if(!toggle || !panel) return;
-  var twSel = document.getElementById("route-tw");
-  twSel.innerHTML = FL_AIRPORTS.map(function(a){
-    return '<option value="' + a[0] + '">' + esc(a[1]) + " " + a[0] + "</option>";
-  }).join("");
-  routeState.tw = (typeof flAirport !== "undefined" && flAirport) || "TPE";
-  twSel.value = routeState.tw;
-  function setPressed(id, on){
-    document.getElementById(id).setAttribute("aria-pressed", on ? "true" : "false");
-  }
-  function syncDayLabels(){
-    document.getElementById("route-day-0").textContent =
-      "今天 " + routeDateStr(0).slice(5).replace("-", "/");
-    document.getElementById("route-day-1").textContent =
-      "明天 " + routeDateStr(1).slice(5).replace("-", "/");
-  }
-  syncDayLabels();
-  toggle.addEventListener("click", function(){
-    var open = panel.hidden;
-    panel.hidden = !open;
-    routeState.open = open;
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    var hint = toggle.querySelector(".fb-hint");
-    if(hint) hint.textContent = open ? "點收起" : "點開看";
-    if(open){ syncDayLabels(); routeFetch(false); }
-  });
-  document.getElementById("route-dir-dep").addEventListener("click", function(){
-    if(routeState.dir === "Departure") return;
-    routeState.dir = "Departure"; routeState.other = "";
-    setPressed("route-dir-dep", true); setPressed("route-dir-arr", false);
-    routeFetch(false);
-  });
-  document.getElementById("route-dir-arr").addEventListener("click", function(){
-    if(routeState.dir === "Arrival") return;
-    routeState.dir = "Arrival"; routeState.other = "";
-    setPressed("route-dir-dep", false); setPressed("route-dir-arr", true);
-    routeFetch(false);
-  });
-  document.getElementById("route-day-0").addEventListener("click", function(){
-    routeState.day = 0;
-    setPressed("route-day-0", true); setPressed("route-day-1", false);
-    renderRoute();
-  });
-  document.getElementById("route-day-1").addEventListener("click", function(){
-    routeState.day = 1;
-    setPressed("route-day-0", false); setPressed("route-day-1", true);
-    renderRoute();
-  });
-  twSel.addEventListener("change", function(){
-    routeState.tw = twSel.value;
-    routeFetch(false);
-  });
-  document.getElementById("route-other").addEventListener("change", function(e){
-    routeState.other = e.target.value;
-    renderRoute();
-  });
-  document.getElementById("route-refresh").addEventListener("click", function(){
-    routeFetch(true);
-  });
-  /* 航線列：追蹤鈴鐺＋複製航班號（與看板相同行為） */
-  document.getElementById("route-list").addEventListener("click", function(e){
-    if(!e.target || !e.target.closest) return;
-    var trackBtn = e.target.closest("[data-track-row]");
-    if(trackBtn){
-      var rowKey = trackBtn.getAttribute("data-track-row");
-      var row = routeState.rows.filter(function(r){ return r.key === rowKey; })[0];
-      if(row){
-        var nowOn = flToggleTrack(
-          flTrackEntryFromRow(row, routeState.tw, routeState.dir));
-        trackBtn.outerHTML = flTrackBtnHtml(row, routeState.tw, routeState.dir);
-        if(flBoardData) renderFlBoard(); /* 看板鈴鐺同步 */
-        flShowCopyToast(nowOn
-          ? (flHasBridge()
-              ? "已追蹤 " + row.flight + (routeState.dir === "Departure"
-                  ? "，起飛前會通知櫃台／登機門" : "，抵達後會通知行李轉盤")
-              : "已記錄 " + row.flight + "（通知需安卓 App）")
-          : "已取消追蹤 " + row.flight, nowOn ? 2400 : 1500);
-      }
-      return;
-    }
-    var btn = e.target.closest("[data-copy-flight]");
-    if(btn) flCopyFlightNo(btn.getAttribute("data-copy-flight"));
-  });
+  renderShops(); /* 桃機分頁清單預設展開，先渲染 */
 })();
 
 /* ---------- 最近搜尋航班號：最多 5 筆，只存這支手機（localStorage） ----------
@@ -7270,11 +7118,15 @@ function syncSettingsSelects(){
     clearBtn.textContent = "已清除";
     setTimeout(function(){ clearBtn.textContent = "清除最近搜尋"; }, 1600);
   });
-  /* 開啟時套用預設分頁（氣象是預設，不用切；設定本身不當預設） */
-  if(savedTab && savedTab !== "daily" && savedTab !== "settings" &&
-     tabSel && tabSel.querySelector('option[value="' + savedTab + '"]')){
-    var tab = document.getElementById("tab-" + savedTab);
-    if(tab) selectTab(tab);
+  /* 開啟時套用：深連結 ?open_tab=… 優先，其次上次存的預設分頁
+     （舊值 typhoon／quake 對應氣象子分頁；設定本身不當預設） */
+  var openParam = null;
+  try{
+    openParam = new URLSearchParams(window.location.search).get("open_tab");
+  }catch(e){}
+  if(!(openParam && openTabByName(openParam)) &&
+     savedTab && savedTab !== "daily" && savedTab !== "settings"){
+    openTabByName(savedTab);
   }
 })();
 
