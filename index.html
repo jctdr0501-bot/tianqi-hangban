@@ -162,6 +162,14 @@ h1{font-size:24px;margin:8px 0 2px;font-weight:900;letter-spacing:.01em}
 .seg .temp{font-size:17px;font-weight:900;margin-top:2px}
 .seg .temp span{color:var(--muted);font-weight:600;font-size:14px}
 .seg .rain{font-size:13.5px;color:var(--rain);font-weight:700;margin-top:2px}
+/* 三時段每行不換行：字數多放不下時 fitSheet7 只縮那行字體（seg-fit），三格同高整齊 */
+.seg .cond,.seg .temp,.seg .rain{white-space:nowrap;overflow:hidden;line-height:1.3}
+/* 頂部卡「今天」區：日期＋今天溫度範圍一行，三時段直接顯示不用展開 */
+.today-box{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.today-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.today-head .th-date{font-size:16.5px;font-weight:900;white-space:nowrap;overflow:hidden;min-width:0}
+.today-head .th-range{font-size:15px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;min-width:0;text-align:right}
+.today-head .th-range b{color:var(--ink);font-size:1.13em}
 @media (max-width:420px){
   .seg .cond{font-size:13.5px}.seg .temp{font-size:15.5px}.now-temp{font-size:48px}
 }
@@ -928,9 +936,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-21 17:23（台北時間）· 原型 v31</p>
-    <p class="set-version-sub">未來 7 天列表改固定三欄對齊、不換行，放不下的那格自動縮字</p>
+    <p class="set-version">版本 2026-12-22 14:09（台北時間）· 原型 v32</p>
+    <p class="set-version-sub">今天的氣象直接顯示在頂部卡（上午／下午／晚上＋溫度範圍），不用展開</p>
     <ul class="changelog">
+      <li><b>v32 · 2026-12-22</b>　今天的氣象資訊直接放頂部卡、不用展開：氣象頁所在縣市卡與中國大陸頁選中城市卡，在目前溫度下方直接顯示「今天」日期＋全天溫度範圍，及上午／下午／晚上三時段（天氣圖示、天氣、溫度最低–最高、降雨機率）。三格同高整齊、每行不換行，哪行字數多放不下（例如雷雨夾冰雹、降雨機率 100%、零下溫度）只縮小那行字體，特大字體、窄螢幕、旋轉與切分頁回來都會重新適配。「未來七天天氣預測」按鈕保留，展開改列接下來 7 天（不重複今天，資料改抓 8 天）；縣市／城市彈窗維持今天三時段＋未來 7 天列表。</li>
       <li><b>v31 · 2026-12-21</b>　未來 7 天列表排版整齊化（台灣縣市彈窗與中國大陸城市彈窗共用同一列表，兩邊一起改）：改固定三欄對齊（日期／圖示+天氣+溫度／降雨機率），每列同高、不再有的行換行有的不換；哪格字數多放不下（例如「12/21（週一）今天」、降雨機率 100%），就只縮小那格字體適配欄寬，不換行、不溢出，特大字體與窄螢幕同樣適用，旋轉螢幕後會重新適配。</li>
       <li><b>v30 · 2026-12-21</b>　修機場看板欄位錯誤：出發看板曾顯示「行李轉盤」、路線右端變航廈數字（如 ICN 仁川 → 1）、路線方向顛倒。原因是列表渲染把列序號誤傳成機場／方向參數，已修正並加防呆（資料與目前機場／方向不一致時不拿舊資料冒充）。出發右欄正確顯示登機門＋報到櫃台，抵達右欄行李轉盤，路線左起飛右抵達。飛機位置：共掛班號（如 PG4902 實際由華航 CI835 執飛）自動從看板比對執飛班號、用執飛呼號查位置，不再查不到；多種呼號改平行查詢，不再循序等 30–40 秒，查詢中顯示已查秒數與呼號、查不到明說原因並每 30 秒自動再查。抵達時間：查證 TDX 出發看板只有出發時間、沒有抵達時間欄位，國外端抵達（與國外出發）改依航線距離推估、明確標「推估」，顯示當地時間＋台北時間；有即時位置時用剩餘距離／地速修正。五分頁全面清查（氣象天氣／颱風／地震、中國大陸、航班、桃機、設定）版面與按鈕。</li>
       <li><b>v29 · 2026-12-21</b>　桃機商家點了直達官方地圖該店：每個據點標籤各自可點，有直達連結的據點（269/387）點開官方地圖直接跳到該店資訊卡，不用再搜尋；少數沒有直達連結的據點開地圖首頁並提示搜尋店名。點店名同樣直達（多據點先到第一個有連結的據點）。來源說明大卡與版本行只保留在設定頁最下面，氣象／中國大陸／航班／桃機各頁底部不再重複顯示。</li>
@@ -961,7 +970,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 等社群資料（多來源備援）、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，共 270 家），位置以官方室內地圖為準。世界海岸線：Natural Earth（簡化）。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-21 17:23（台北時間）· 原型 v31</div>
+  <div class="version">版本 2026-12-22 14:09（台北時間）· 原型 v32</div>
 </footer>
 </section>
 
@@ -1740,6 +1749,9 @@ function applyTabState(){
   if(view === "quake"){ startRts(); } else { stopRts(); }
   if(view === "china" && !cnLoaded){ cnLoaded = true; loadChina(); }
   if(view === "flights"){ startFlight(); } else { stopFlight(); }
+  /* 切回氣象／中國大陸時，今天三時段重新適配寬度（隱藏期間量不到、字體大小也可能改過） */
+  if(typeof fitSheet7 === "function")
+    ["wx-now","cn-now","wx-7day","cn-7day"].forEach(function(id){ fitSheet7(document.getElementById(id)); });
 }
 function selectTab(tab){
   var name = (typeof tab === "string" ? tab : tab.id.replace("tab-", ""));
@@ -2033,7 +2045,8 @@ function sheet7Html(data){
    旋轉／變寬後重跑可放大回來。 */
 function fitSheet7(root){
   if(!root) return;
-  Array.prototype.forEach.call(root.querySelectorAll(".sheet7-fit"), function(el){
+  Array.prototype.forEach.call(root.querySelectorAll(".sheet7-fit,.seg-fit"), function(el){
+    if(!el.clientWidth) return; /* 隱藏中量不到寬度：保留原字級，顯示時（切分頁／展開）再適配 */
     var size = parseFloat(el.getAttribute("data-base")) || 14;
     el.style.fontSize = size + "px";
     var guard = 0;
@@ -2046,34 +2059,53 @@ function fitSheet7(root){
 window.addEventListener("resize", function(){
   var sheet = document.getElementById("county-sheet");
   if(sheet && !sheet.hidden) fitSheet7(document.getElementById("sheet-body"));
+  ["wx-now","cn-now","wx-7day","cn-7day"].forEach(function(id){
+    fitSheet7(document.getElementById(id)); /* 隱藏的量不到寬度會自動跳過 */
+  });
 });
 function segsHtml(data, dateStr){
   var names = ["上午","下午","晚上"];
   return '<div class="segs">' + segmentSummary(data, dateStr).map(function(seg, i){
-    if(!seg) return '<div class="seg"><div class="when">'+names[i]+'</div><div class="cond" style="margin-top:14px">無資料</div></div>';
+    if(!seg) return '<div class="seg"><div class="when">'+names[i]+'</div>'+wxIcon("cloud")+
+      '<div class="cond seg-fit" data-base="14.5">無資料</div>'+
+      '<div class="temp seg-fit" data-base="17">—</div>'+
+      '<div class="rain seg-fit" data-base="13.5">降雨機率 —</div></div>';
     var c = condOf(seg.code);
     return '<div class="seg"><div class="when">'+names[i]+"</div>"+wxIcon(c[1])+
-      '<div class="cond">'+esc(c[0])+'</div>'+
-      '<div class="temp">'+Math.round(seg.lo)+"°<span> – </span>"+Math.round(seg.hi)+"°</div>"+
-      '<div class="rain">降雨機率 '+Math.round(seg.rain)+"%</div></div>";
+      '<div class="cond seg-fit" data-base="14.5">'+esc(c[0])+'</div>'+
+      '<div class="temp seg-fit" data-base="17">'+Math.round(seg.lo)+"°<span> – </span>"+Math.round(seg.hi)+"°</div>"+
+      '<div class="rain seg-fit" data-base="13.5">降雨機率 '+Math.round(seg.rain)+"%</div></div>";
   }).join("") + "</div>";
 }
-/* 詳細 7 天（上午/下午/晚上），收在大卡 icon 按鈕展開區，不攤在頁面下方 */
+/* 頂部卡「今天」區：今天日期＋全天溫度範圍＋上午/下午/晚上三時段，
+   直接顯示不用展開（氣象所在縣市卡與中國大陸選中城市卡共用） */
+function todayHtml(data){
+  var todayStr = todayTaipeiStr(), r = dayRange(data, todayStr);
+  var p = todayStr.split("-");
+  var wd = WEEK[new Date(Date.UTC(+p[0], +p[1]-1, +p[2])).getUTCDay()];
+  return '<div class="today-box"><div class="today-head">' +
+    '<span class="th-date seg-fit" data-base="16.5">今天 ' + (+p[1]) + "/" + (+p[2]) + "（週" + wd + "）</span>" +
+    '<span class="th-range seg-fit" data-base="15">' +
+    (r ? "溫度 <b>" + Math.round(r.lo) + "–" + Math.round(r.hi) + "°C</b>" : "溫度 —") +
+    "</span></div>" + segsHtml(data, todayStr) + "</div>";
+}
+/* 詳細未來 7 天（上午/下午/晚上），收在大卡 icon 按鈕展開區；
+   今天已在頂部卡直接顯示，這裡只列接下來 7 天不重複（資料抓 8 天） */
 function days7Html(data){
   var dates = [], seen = {};
   ((data.hourly && data.hourly.time) || []).forEach(function(t){
     var d = t.slice(0,10); if(!seen[d]){ seen[d]=1; dates.push(d); }
   });
   var todayStr = todayTaipeiStr();
-  var html = dates.slice(0,7).map(function(date){
+  var future = dates.filter(function(date){ return date > todayStr; }).slice(0,7);
+  var html = future.map(function(date){
     var p = date.split("-");
     var wd = WEEK[new Date(Date.UTC(+p[0], +p[1]-1, +p[2])).getUTCDay()];
     return '<div class="day7"><div class="day-head"><span class="d">' +
-      (+p[1]) + "/" + (+p[2]) + "（週" + wd + "）</span>" +
-      (date === todayStr ? '<span class="today">今天</span>' : "") + "</div>" +
+      (+p[1]) + "/" + (+p[2]) + "（週" + wd + "）</span></div>" +
       segsHtml(data, date) + "</div>";
   }).join("");
-  return '<p class="forecast-note">未來 7 天（上午／下午／晚上）；溫度為最低–最高，降雨為最高機率。</p>' +
+  return '<p class="forecast-note">接下來 ' + future.length + ' 天（上午／下午／晚上）；今天的在上方卡片。溫度為最低–最高，降雨為最高機率。</p>' +
     (html || '<div class="errbox">目前沒有可顯示的預報。</div>');
 }
 function bindForecastToggle(btnId, panelId){
@@ -2083,6 +2115,7 @@ function bindForecastToggle(btnId, panelId){
     var open = btn.getAttribute("aria-expanded") !== "true";
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     panel.hidden = !open;
+    if(open) fitSheet7(panel); /* 展開後才量得到寬度：三時段放不下的行縮字不換行 */
     var hint = btn.querySelector(".fb-hint");
     if(hint) hint.textContent = open ? "點收起" : "點開看";
   });
@@ -2128,10 +2161,12 @@ function renderCountyWeather(){
       " · 風速 " + (cur.wind_speed_10m==null?"—":Math.round(cur.wind_speed_10m) + " km/h") +
       "<br>" + (wxLocated ? "所在縣市：" : "未定位，預設") + esc(COUNTIES[wxHomeIdx].name) +
       (wxFetchedAt ? " · 更新時間：" + fmtTaipei(wxFetchedAt) + "（台北時間）" : "") +
-      " · 來源 Open-Meteo（非中央氣象署）</div></div>";
+      " · 來源 Open-Meteo（非中央氣象署）</div></div>" +
+      todayHtml(homeData); /* 今天三時段＋溫度範圍直接顯示，不用展開 */
+    fitSheet7(nowEl);
   }
-  /* 7 天跟著大卡所在縣市（吃定位），收在 icon 按鈕展開區；點其他縣市看彈窗，不換這裡 */
-  if(homeData) daysEl.innerHTML = days7Html(homeData);
+  /* 未來 7 天跟著大卡所在縣市（吃定位），收在 icon 按鈕展開區；點其他縣市看彈窗，不換這裡 */
+  if(homeData){ daysEl.innerHTML = days7Html(homeData); if(!daysEl.hidden) fitSheet7(daysEl); }
 }
 function renderWxChips(){
   document.getElementById("wx-chips").innerHTML = COUNTIES.map(function(county, i){
@@ -2191,7 +2226,7 @@ function loadWeather(){
     "&longitude=" + COUNTIES.map(function(c){return c.lng;}).join(",") +
     "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m" +
     "&hourly=temperature_2m,precipitation_probability,weather_code" +
-    "&timezone=Asia%2FTaipei&forecast_days=7";
+    "&timezone=Asia%2FTaipei&forecast_days=8"; /* 今天直接顯示＋展開接下來 7 天 */
   fetchJSON(url).then(function(data){
     wxFetchedAt = new Date(); wxFailedAt = null;
     wxData = Array.isArray(data) ? data : [data];
@@ -3739,8 +3774,12 @@ function renderCnCity(){
     " · 濕度 " + (cur.relative_humidity_2m==null?"—":Math.round(cur.relative_humidity_2m) + "%") +
     " · 風速 " + (cur.wind_speed_10m==null?"—":Math.round(cur.wind_speed_10m) + " km/h") +
     "<br>" + (cnFetchedAt ? "更新時間：" + fmtTaipei(cnFetchedAt) + "（北京時間） · " : "") +
-    "來源 Open-Meteo（非中國氣象局） · 46 城市</div></div>";
-  document.getElementById("cn-7day").innerHTML = days7Html(data);
+    "來源 Open-Meteo（非中國氣象局） · 46 城市</div></div>" +
+    todayHtml(data); /* 今天三時段＋溫度範圍直接顯示，不用展開 */
+  fitSheet7(document.getElementById("cn-now"));
+  var cnDays = document.getElementById("cn-7day");
+  cnDays.innerHTML = days7Html(data);
+  if(!cnDays.hidden) fitSheet7(cnDays);
 }
 function renderCnChips(){
   document.getElementById("cn-chips").innerHTML = CN_CITIES.map(function(city, i){
@@ -3980,7 +4019,7 @@ function loadChina(){
     "&longitude=" + CN_CITIES.map(function(c){return c.lng;}).join(",") +
     "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m" +
     "&hourly=temperature_2m,precipitation_probability,weather_code" +
-    "&timezone=Asia%2FShanghai&forecast_days=7";
+    "&timezone=Asia%2FShanghai&forecast_days=8"; /* 今天直接顯示＋展開接下來 7 天 */
   fetchJSON(url).then(function(data){
     cnFetchedAt = new Date();
     cnData = Array.isArray(data) ? data : [data];
