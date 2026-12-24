@@ -439,6 +439,17 @@ a.shop-loc:active{background:var(--accent-soft)}
 html[data-font="xlarge"] .set-seg button[data-theme-btn]{font-size:11px}
 html[data-font="large"] .set-seg button[data-theme-btn]{font-size:12px}
 .set-clear{min-height:42px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800}
+/* Android APK 下載：氣象頁頂部下載卡（只在 Android 瀏覽器顯示）＋設定頁下載鈕 */
+.apk-banner{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--accent)}
+.apk-banner[hidden]{display:none}
+.apk-banner svg{width:32px;height:32px;flex:none}
+.apk-banner-label{flex:1 1 auto;min-width:0;line-height:1.35}
+.apk-banner-main{display:block;font-size:18.5px;font-weight:900}
+.apk-banner-sub{display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:2px}
+.apk-banner-cta{flex:none;font-size:15px;font-weight:900;border:1.5px solid currentColor;border-radius:999px;padding:7px 16px;white-space:nowrap}
+.apk-banner:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.apk-dl-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:900;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.apk-dl-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .changelog{list-style:none;margin:0;padding:0}
 .changelog li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
 .changelog li:last-child{border-bottom:0}
@@ -594,6 +605,27 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <!-- ============ 氣象（天氣） ============ -->
 <section class="panel active" id="panel-daily" role="tabpanel" aria-labelledby="tab-daily">
   <div id="daily-alerts" aria-live="polite"></div>
+
+  <!-- Android 瀏覽器才顯示的 App 下載卡：分享連結給 Android 朋友可直接裝 APK。
+       已在 App 內（有 AndroidBridge）與 iPhone／電腦不顯示。連結用穩定檔名，新版覆蓋同檔即可。 -->
+  <a class="card apk-banner" id="apk-banner" href="https://jctdr0501-bot.github.io/tianqi-hangban/updates/tianqi-hangban.apk" download="tianqi-hangban.apk" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+    <span class="apk-banner-label"><span class="apk-banner-main">下載 Android App</span><span class="apk-banner-sub">裝成 App 用更方便。安裝時若跳出「允許此來源」，請按允許</span></span>
+    <span class="apk-banner-cta">下載</span>
+  </a>
+  <script>
+  (function(){
+    var el=document.getElementById("apk-banner");if(!el)return;
+    function check(){
+      var isAndroid=/Android/i.test(navigator.userAgent||"");
+      el.hidden=!(isAndroid&&!window.AndroidBridge);
+    }
+    check();
+    document.addEventListener("DOMContentLoaded",check);
+    window.addEventListener("load",check);
+    setTimeout(check,800);
+  })();
+  </script>
 
   <div class="card" id="wx-home-card">
     <div class="row-between">
@@ -933,12 +965,17 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
       <span class="set-label">最近搜尋航班號<small>只存在這支手機</small></span>
       <button class="set-clear" id="set-clear-recent" type="button">清除最近搜尋</button>
     </div>
+    <div class="set-row">
+      <span class="set-label">Android App<small>下載安裝檔（APK），分享連結給 Android 朋友也能裝；安裝時若跳出「允許此來源」，請按允許</small></span>
+      <a class="apk-dl-btn" href="https://jctdr0501-bot.github.io/tianqi-hangban/updates/tianqi-hangban.apk" download="tianqi-hangban.apk">下載 APK</a>
+    </div>
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-22 14:09（台北時間）· 原型 v32</p>
-    <p class="set-version-sub">今天的氣象直接顯示在頂部卡（上午／下午／晚上＋溫度範圍），不用展開</p>
+    <p class="set-version">版本 2026-12-25 00:16（台北時間）· 原型 v33</p>
+    <p class="set-version-sub">Android 瀏覽器打開時，氣象頁上方會出現「下載 Android App」按鈕，可直接裝 App</p>
     <ul class="changelog">
+      <li><b>v33 · 2026-12-25</b>　網頁加 Android App 下載入口：用 Android 瀏覽器打開分享連結時，氣象頁上方會出現明顯的「下載 Android App」卡片，點了就下載安裝檔（APK），安裝時若跳出「允許此來源」請按允許；設定頁也放了同一個「下載 APK」入口，之後好找、也方便分享給 Android 朋友。已經裝好 App、在 App 裡面打開時不會跳這個按鈕，iPhone 與電腦也不會顯示。</li>
       <li><b>v32 · 2026-12-22</b>　今天的氣象資訊直接放頂部卡、不用展開：氣象頁所在縣市卡與中國大陸頁選中城市卡，在目前溫度下方直接顯示「今天」日期＋全天溫度範圍，及上午／下午／晚上三時段（天氣圖示、天氣、溫度最低–最高、降雨機率）。三格同高整齊、每行不換行，哪行字數多放不下（例如雷雨夾冰雹、降雨機率 100%、零下溫度）只縮小那行字體，特大字體、窄螢幕、旋轉與切分頁回來都會重新適配。「未來七天天氣預測」按鈕保留，展開改列接下來 7 天（不重複今天，資料改抓 8 天）；縣市／城市彈窗維持今天三時段＋未來 7 天列表。</li>
       <li><b>v31 · 2026-12-21</b>　未來 7 天列表排版整齊化（台灣縣市彈窗與中國大陸城市彈窗共用同一列表，兩邊一起改）：改固定三欄對齊（日期／圖示+天氣+溫度／降雨機率），每列同高、不再有的行換行有的不換；哪格字數多放不下（例如「12/21（週一）今天」、降雨機率 100%），就只縮小那格字體適配欄寬，不換行、不溢出，特大字體與窄螢幕同樣適用，旋轉螢幕後會重新適配。</li>
       <li><b>v30 · 2026-12-21</b>　修機場看板欄位錯誤：出發看板曾顯示「行李轉盤」、路線右端變航廈數字（如 ICN 仁川 → 1）、路線方向顛倒。原因是列表渲染把列序號誤傳成機場／方向參數，已修正並加防呆（資料與目前機場／方向不一致時不拿舊資料冒充）。出發右欄正確顯示登機門＋報到櫃台，抵達右欄行李轉盤，路線左起飛右抵達。飛機位置：共掛班號（如 PG4902 實際由華航 CI835 執飛）自動從看板比對執飛班號、用執飛呼號查位置，不再查不到；多種呼號改平行查詢，不再循序等 30–40 秒，查詢中顯示已查秒數與呼號、查不到明說原因並每 30 秒自動再查。抵達時間：查證 TDX 出發看板只有出發時間、沒有抵達時間欄位，國外端抵達（與國外出發）改依航線距離推估、明確標「推估」，顯示當地時間＋台北時間；有即時位置時用剩餘距離／地速修正。五分頁全面清查（氣象天氣／颱風／地震、中國大陸、航班、桃機、設定）版面與按鈕。</li>
@@ -970,7 +1007,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 等社群資料（多來源備援）、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，共 270 家），位置以官方室內地圖為準。世界海岸線：Natural Earth（簡化）。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-22 14:09（台北時間）· 原型 v32</div>
+  <div class="version">版本 2026-12-25 00:16（台北時間）· 原型 v33</div>
 </footer>
 </section>
 
