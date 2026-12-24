@@ -514,6 +514,48 @@ html[data-font="large"] .set-seg button[data-theme-btn]{font-size:12px}
 .apk-banner:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .apk-dl-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:900;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .apk-dl-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* 國外端航班卡片（OAG）：出發／抵達兩欄固定寬，每格不換行、太長只縮那格 */
+.oag-card[hidden]{display:none}
+.oag-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.oag-flight{font-size:22px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.oag-title{font-size:15px;font-weight:800;color:var(--muted);white-space:nowrap}
+.oag-pill{flex:none;font-size:13px;font-weight:900;border-radius:999px;padding:3px 11px;white-space:nowrap;background:var(--accent-soft);color:var(--ink);border:1px solid var(--line)}
+.oag-pill.warn{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-line)}
+.oag-pill.bad{background:var(--bad-bg);color:var(--bad-ink);border-color:var(--bad-line)}
+.oag-pill.ok{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok-line)}
+.oag-route{font-size:17px;font-weight:900;margin-top:8px;white-space:nowrap;overflow:hidden}
+.oag-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.oag-col{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+.oag-col-head{font-size:13px;font-weight:900;color:var(--muted);white-space:nowrap;overflow:hidden}
+.oag-time{font-size:15px;font-weight:800;margin-top:7px;white-space:nowrap;overflow:hidden}
+.oag-time b{font-size:1.27em;font-weight:900}
+.oag-time small{font-size:.8em;font-weight:700;color:var(--muted)}
+.oag-segs{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}
+.oag-segs-head{font-size:13px;font-weight:900;color:var(--muted)}
+.oag-seg{margin-top:7px;font-size:13.5px;font-weight:700;line-height:1.5}
+.oag-seg .l1,.oag-seg .l2{white-space:nowrap;overflow:hidden}
+.oag-seg .l2{color:var(--muted);font-weight:600}
+.oag-rows{margin-top:9px;border-top:1px solid var(--line)}
+.oag-row{display:flex;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.oag-row:last-child{border-bottom:0;padding-bottom:1px}
+.oag-row .k{flex:none;width:64px;font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
+.oag-row .v{flex:1 1 auto;min-width:0;font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-align:right}
+.oag-row .v.na{font-size:14px;font-weight:700;color:var(--muted)}
+.oag-ac{margin-top:11px;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.oag-msg{margin-top:9px;font-size:15px;font-weight:700;line-height:1.55}
+.oag-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.oag-src{flex:1 1 auto;min-width:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.oag-requery{flex:none;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);font:inherit;font-size:14.5px;font-weight:900;border-radius:999px;padding:8px 18px;min-height:42px;-webkit-tap-highlight-color:transparent}
+.oag-requery:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* 國外機場官方看板入口：分組列，名稱固定欄不換行、連結鈕靠右 */
+.ob-group{font-size:13.5px;font-weight:900;color:var(--muted);margin:14px 0 2px}
+.ob-group:first-child{margin-top:12px}
+.ob-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ob-row:last-of-type{border-bottom:0}
+.ob-name{flex:1 1 auto;min-width:0;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob-name small{font-size:12.5px;font-weight:700;color:var(--muted)}
+.ob-link{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:999px;font-size:14.5px;font-weight:900;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.ob-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .changelog{list-style:none;margin:0;padding:0}
 .changelog li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
 .changelog li:last-child{border-bottom:0}
@@ -941,6 +983,33 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
     </div>
   </div>
 
+  <!-- 國外端航班卡片（OAG）：搜尋班號送出時才查、才顯示 -->
+  <div class="card oag-card" id="fl-oag-card" hidden aria-live="polite"></div>
+
+  <!-- 國外機場官方看板入口：只放查證過的官方、免登入連結，點開新分頁 -->
+  <div class="card">
+    <button class="forecast-btn" id="ob-toggle" type="button" aria-expanded="false" aria-controls="ob-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M4 12h24M10 19h7M10 23h12"/></svg><span class="fb-label"><span class="fb-main">國外機場官方看板</span><span class="fb-place">中國／越南／泰國機場官網整面航班</span></span><span class="fb-hint" id="ob-hint">點開看</span><span class="fb-chev" aria-hidden="true">▾</span></button>
+    <div id="ob-panel" hidden>
+      <div class="ob-group">中國</div>
+      <div class="ob-row"><span class="ob-name">上海浦東／虹橋 <small>PVG／SHA・英文版</small></span><a class="ob-link" href="https://www.shairport.com/ensh/flights/index.html" target="_blank" rel="noopener">開啟 ↗</a></div>
+      <div class="ob-row"><span class="ob-name">深圳 <small>SZX</small></span><a class="ob-link" href="https://www.szairport.com/szairport/cfhb/Departure_Arrival.shtml" target="_blank" rel="noopener">出發 ↗</a><a class="ob-link" href="https://www.szairport.com/szairport/ddhb/Departure_Arrival.shtml" target="_blank" rel="noopener">到達 ↗</a></div>
+      <div class="ob-row"><span class="ob-name">廈門 <small>XMN</small></span><a class="ob-link" href="https://xiamenairport.com.cn/hbxx/hbxx.aspx" target="_blank" rel="noopener">開啟 ↗</a></div>
+      <div class="ob-row"><span class="ob-name">三亞 <small>SYX</small></span><a class="ob-link" href="https://www.sanyaairport.com/cfhb?type=C" target="_blank" rel="noopener">出發 ↗</a><a class="ob-link" href="https://www.sanyaairport.com/ddhb?type=D" target="_blank" rel="noopener">到達 ↗</a></div>
+      <div class="ob-row"><span class="ob-name">南寧 <small>NNG・官網</small></span><a class="ob-link" href="https://nn.airport.gx.cn/" target="_blank" rel="noopener">開啟 ↗</a></div>
+      <div class="ob-row"><span class="ob-name">桂林 <small>KWL・官網</small></span><a class="ob-link" href="https://gl.airport.gx.cn/" target="_blank" rel="noopener">開啟 ↗</a></div>
+      <div class="ob-row"><span class="ob-name">海口 <small>HAK・英文版</small></span><a class="ob-link" href="https://www.mlairport.com/mljcen/index.html" target="_blank" rel="noopener">開啟 ↗</a></div>
+      <div class="ob-group">越南</div>
+      <div class="ob-row"><span class="ob-name">河內 <small>HAN・英文版</small></span><a class="ob-link" href="https://noibaiairport.vn/en/flights/information" target="_blank" rel="noopener">開啟 ↗</a></div>
+      <div class="ob-row"><span class="ob-name">峴港 <small>DAD・越南文</small></span><a class="ob-link" href="https://danangairport.vn/vn/flights-flight-status-departure/departure-flight?adi=d&amp;t=null" target="_blank" rel="noopener">出發 ↗</a><a class="ob-link" href="https://danangairport.vn/vn/flights-flight-status-arrival" target="_blank" rel="noopener">抵達 ↗</a></div>
+      <div class="ob-row"><span class="ob-name">富國島 <small>PQC・英文版</small></span><a class="ob-link" href="https://sunairport.com/en/phuquoc/flights" target="_blank" rel="noopener">開啟 ↗</a></div>
+      <div class="ob-group">泰國（英文版）</div>
+      <div class="ob-row"><span class="ob-name">廊曼 <small>DMK</small></span><a class="ob-link" href="https://donmueang.airportthai.co.th/flight" target="_blank" rel="noopener">開啟 ↗</a></div>
+      <div class="ob-row"><span class="ob-name">清邁 <small>CNX</small></span><a class="ob-link" href="https://chiangmai.airportthai.co.th/flight?type=d" target="_blank" rel="noopener">開啟 ↗</a></div>
+      <div class="ob-row"><span class="ob-name">普吉 <small>HKT</small></span><a class="ob-link" href="https://phuket.airportthai.co.th/flight" target="_blank" rel="noopener">開啟 ↗</a></div>
+      <p class="src" style="margin:12px 0 0">其他中國機場（北京、廣州、成都、重慶、昆明等）官方看板多在微信小程序，網頁版沒有；查單班航廈／登機門／轉盤用上方搜尋班號。</p>
+    </div>
+  </div>
+
   <div class="card">
     <div class="row-between">
       <b style="font-size:17px">機場看板</b>
@@ -959,7 +1028,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
     <div id="fl-board"><div class="loading">切到航班分頁時更新看板…</div></div>
   </div>
 
-  <div class="note info"><b>國際航班查詢</b><br>國外機場的登機門／行李轉盤查詢，等 AirLabs 開通後加入；目前先看台灣端看板與即時飛機地圖。</div>
+  <div class="note info"><b>國外端航班查詢</b><br>在上方搜尋班號（飛機地圖搜尋框，或點最近搜尋），會另外顯示該班出發／抵達兩端的航廈、登機門、報到櫃檯與行李轉盤（來源 OAG，未公布會明寫）。台灣端看板照舊。</div>
 </section>
 
 <!-- ============ 桃機 ============ -->
@@ -1085,16 +1154,18 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
       <span class="set-label">最近搜尋航班號<small>只存在這支手機</small></span>
       <button class="set-clear" id="set-clear-recent" type="button">清除最近搜尋</button>
     </div>
-    <div class="set-row">
-      <span class="set-label">Android App<small>下載安裝檔（APK），分享連結給 Android 朋友也能裝；安裝時若跳出「允許此來源」，請按允許</small></span>
-      <a class="apk-dl-btn" href="https://jctdr0501-bot.github.io/tianqi-hangban/updates/tianqi-hangban.apk" download="tianqi-hangban.apk">下載 APK</a>
+    <div class="set-row" id="set-app-row">
+      <span class="set-label">Android App<small id="set-app-sub">下載安裝檔（APK），分享連結給 Android 朋友也能裝；安裝時若跳出「允許此來源」，請按允許</small></span>
+      <a class="apk-dl-btn" id="set-app-dl" href="https://jctdr0501-bot.github.io/tianqi-hangban/updates/tianqi-hangban.apk" download="tianqi-hangban.apk">下載 APK</a>
+      <button class="apk-dl-btn" id="set-app-check" type="button" hidden style="border:0;font:inherit;font-size:15px;font-weight:900;cursor:pointer">檢查 App 更新</button>
     </div>
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-25 00:35（台北時間）· 原型 v34</p>
-    <p class="set-version-sub">桃機店家新增「導航」：選最近登機門，大箭頭指方向，也可開相機模式（安卓 App 需 v1.5.0）</p>
+    <p class="set-version">版本 2026-12-25 01:49（台北時間）· 原型 v35</p>
+    <p class="set-version-sub">航班搜尋新增國外端航廈／登機門／行李轉盤／報到櫃檯（來源 OAG）；App 內更新在設定頁按「檢查 App 更新」檢查</p>
     <ul class="changelog">
+      <li><b>v35 · 2026-12-25</b>　航班搜尋新增國外端資訊：在飛機地圖搜尋框輸入班號送出（或點最近搜尋），飛機地圖下方會多一張國外端卡片，顯示該班出發／抵達兩端的航廈、登機門、報到櫃檯與行李轉盤，還有狀態、表定／預計／實際時間（當地時間）、延誤分鐘、機型與尾號，來源 OAG；還沒公布的欄位明寫「未公布」不亂猜，多段航班會挑跟台灣有關的那段為主、其餘航段小字列出。只在你搜尋時查一次，看板自動更新不會偷查；卡片下方可按「重新查詢」，資料約 10 分鐘更新一次。表定時間以航空公司／機場公告為準，台灣端時間以看板為準。設定頁修正：在 App 裡面打開時，原本點了沒反應的「下載 APK」改成顯示目前 App 版本＋「檢查 App 更新」按鈕（舊版 App 顯示點右下角版本號檢查更新的說明）；用瀏覽器打開維持原本的下載入口。航班頁新增「國外機場官方看板」入口（看板上方，點標題展開）：中國（上海浦東／虹橋、深圳、廈門、三亞、南寧、桂林、海口）、越南（河內、峴港、富國島）、泰國（廊曼、清邁、普吉）機場官網整面航班看板，點了開新分頁到官方頁；其他中國機場官方看板多在微信小程序、網頁版沒有，查單班用搜尋班號。</li>
       <li><b>v34 · 2026-12-25</b>　桃機商家加「簡化導航＋相機 AR」：有官方地圖直達連結的據點（269 個位置）旁新增「導航」按鈕（官方地圖連結保留）。點開先選目前航廈（T1／T2／T3）與樓層，再點離你最近的登機門（也可選報到櫃檯／行李轉盤地標，或用 GPS 定位並顯示精度，精度太差會提醒改選登機門）；開始後大箭頭隨手機轉向指店家方向＋直線距離，沒羅盤或權限被拒改文字方位（東北／西南等）不假裝即時，羅盤受干擾會提示畫 8 字校準。同航廈不同樓層先指最近電梯／手扶梯，到樓按「我已到」再指店家；跨航廈先指航廈電車，到後重新選登機門；店家在出發管制區而你還沒過安檢會警告。距離 25 公尺內箭頭停下顯示「就在附近，抬頭看招牌」。相機模式把箭頭與距離疊在相機畫面上（安卓 App 需更新到 v1.5.0 才能開相機，開不了會自動退回箭頭頁說明）；關閉導航或切分頁會停相機、GPS 與羅盤。導航座標資料來源：桃園國際機場室內地圖，抓不到資料會白話提示重新整理，成功抓到會存快照供離線用並標資料日期。這是直線方向參考，不是沿走道的路線導航，請沿走道與機場指標走。</li>
       <li><b>v33 · 2026-12-25</b>　網頁加 Android App 下載入口：用 Android 瀏覽器打開分享連結時，氣象頁上方會出現明顯的「下載 Android App」卡片，點了就下載安裝檔（APK），安裝時若跳出「允許此來源」請按允許；設定頁也放了同一個「下載 APK」入口，之後好找、也方便分享給 Android 朋友。已經裝好 App、在 App 裡面打開時不會跳這個按鈕，iPhone 與電腦也不會顯示。</li>
       <li><b>v32 · 2026-12-22</b>　今天的氣象資訊直接放頂部卡、不用展開：氣象頁所在縣市卡與中國大陸頁選中城市卡，在目前溫度下方直接顯示「今天」日期＋全天溫度範圍，及上午／下午／晚上三時段（天氣圖示、天氣、溫度最低–最高、降雨機率）。三格同高整齊、每行不換行，哪行字數多放不下（例如雷雨夾冰雹、降雨機率 100%、零下溫度）只縮小那行字體，特大字體、窄螢幕、旋轉與切分頁回來都會重新適配。「未來七天天氣預測」按鈕保留，展開改列接下來 7 天（不重複今天，資料改抓 8 天）；縣市／城市彈窗維持今天三時段＋未來 7 天列表。</li>
@@ -1126,9 +1197,9 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 <!-- ============ 來源與限制 ============ -->
 <footer class="card" style="padding:13px 16px">
-  <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；飛機位置：adsb.lol 等社群資料（多來源備援）、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，共 270 家），位置以官方室內地圖為準。桃機導航座標：桃園國際機場室內地圖（資料日期見導航頁底部），箭頭為直線方向參考、非沿走道路線。世界海岸線：Natural Earth（簡化）。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
+  <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；國外端航班（搜尋班號時顯示的航廈／登機門／報到櫃檯／行李轉盤）：OAG（經自架代理取得，資料約 10 分鐘更新一次，表定時間以航空公司／機場公告為準）；飛機位置：adsb.lol 等社群資料（多來源備援）、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，共 270 家），位置以官方室內地圖為準。桃機導航座標：桃園國際機場室內地圖（資料日期見導航頁底部），箭頭為直線方向參考、非沿走道路線。世界海岸線：Natural Earth（簡化）。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-25 00:35（台北時間）· 原型 v34</div>
+  <div class="version">版本 2026-12-25 01:49（台北時間）· 原型 v35</div>
 </footer>
 </section>
 
@@ -6001,6 +6072,7 @@ function clearFlMapSearch(){
   if(input) input.value = "";
   var clearBtn = document.getElementById("fl-map-clear-btn");
   if(clearBtn) clearBtn.hidden = true;
+  if(typeof flOagHide === "function") flOagHide(); /* 國外端卡片一起收起 */
   closeSheet();
   renderFlightMap();
   startFlPlanesTimer();
@@ -6022,6 +6094,7 @@ function searchFlMapFlight(raw){
   var clearBtn = document.getElementById("fl-map-clear-btn");
   if(clearBtn) clearBtn.hidden = false;
   if(typeof flRecentAdd === "function") flRecentAdd(no); /* 與機場看板共用最近 5 筆 */
+  if(typeof flOagQuery === "function") flOagQuery(no); /* 國外端卡片：只在搜尋送出時查一次 */
   flTimes = null;
   flFetchTimes(true);
   renderFlightMap(); /* 先清掉上一架，狀態顯示查詢中 */
@@ -8054,6 +8127,7 @@ function renderFlRecent(){
           flRecentAdd(no); /* 點按查詢也算一次搜尋，移到最前 */
           renderFlBoard();
           if(flTabActive) fetchFlBoard(false); /* 立刻抓最新看板 */
+          flOagQuery(no, {scroll:true}); /* 國外端卡片在看板上方，捲過去看 */
         }
       });
     });
@@ -8083,11 +8157,282 @@ function flRecentMaybeAdd(){
     flRecentTimer = setTimeout(flRecentMaybeAdd, 1200);
   });
   input.addEventListener("keydown", function(e){
-    if(e.key === "Enter"){ e.preventDefault(); flRecentAdd(input.value); renderFlBoard(); input.blur(); }
+    if(e.key === "Enter"){
+      e.preventDefault(); flRecentAdd(input.value); renderFlBoard(); input.blur();
+      flOagQuery(input.value, {scroll:true}); /* 送出班號才查國外端；機場代碼不查 */
+    }
   });
   input.addEventListener("search", function(){ flRecentAdd(input.value); });
   input.addEventListener("blur", flRecentMaybeAdd);
   renderFlRecent();
+})();
+
+/* ---------- 國外端航班卡片（OAG） ----------
+   只在使用者明確搜尋班號送出時查一次（飛機地圖搜尋框、最近搜尋點按、
+   看板搜尋按 Enter）；頁面載入與看板自動刷新絕不自動查（額度 1000 次/30 天，
+   同班 10 分鐘內代理有快取）。搜尋機場代碼（非班號格式）不查。 */
+var flOagSeq = 0, flOagLastNo = "", flOagLastAt = 0, flOagCurrentNo = "";
+var FL_OAG_STATUS = {Scheduled:"未出發",OutGate:"已離開登機門",InAir:"飛行中",
+  Landed:"已落地",InGate:"已抵達",Canceled:"已取消",Diverted:"轉降其他機場"};
+function flOagAirportLabel(code){
+  if(!code) return "未公布";
+  var n = flAirportName(String(code).toUpperCase());
+  return code + (n ? " " + n : "");
+}
+/* 時間字串照原樣取當地 HH:MM（不換時區）；日期與查詢日不同（跨日）加 M/D */
+function flOagTimeText(v, queryDate){
+  if(v == null || v === "") return "";
+  var s = String(v);
+  var m = /(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(s);
+  if(m){
+    var d = m[1] + "-" + m[2] + "-" + m[3];
+    return (queryDate && d !== queryDate ? (+m[2]) + "/" + (+m[3]) + " " : "") + m[4] + ":" + m[5];
+  }
+  m = /(\d{1,2}):(\d{2})/.exec(s);
+  return m ? m[1] + ":" + m[2] : s;
+}
+function flOagVal(v){
+  if(v == null || v === "") return '<span class="v na">未公布</span>';
+  return '<span class="v oag-fit" data-base="17">' + esc(v) + "</span>";
+}
+function flOagRow(k, v){
+  return '<div class="oag-row"><span class="k">' + k + "</span>" + flOagVal(v) + "</div>";
+}
+function flOagColHtml(title, end, isDep, queryDate){
+  end = end || {};
+  var h = '<div class="oag-col"><div class="oag-col-head oag-fit" data-base="13">' +
+    title + "・" + esc(flOagAirportLabel(end.airport)) + "</div>";
+  var sched = flOagTimeText(end.sched, queryDate);
+  h += '<div class="oag-time oag-fit" data-base="15">表定 ' +
+    (sched ? "<b>" + esc(sched) + "</b>" : '<b style="font-size:1em;color:var(--muted)">未公布</b>') +
+    " <small>當地時間</small></div>";
+  var est = flOagTimeText(end.est, queryDate), act = flOagTimeText(end.actual, queryDate);
+  if(est) h += '<div class="oag-time oag-fit" data-base="15">預計 <b>' + esc(est) + "</b> <small>當地時間</small></div>";
+  if(act) h += '<div class="oag-time oag-fit" data-base="15">實際 <b>' + esc(act) + "</b> <small>當地時間</small></div>";
+  h += '<div class="oag-rows">' + flOagRow("航廈", end.terminal) + flOagRow("登機門", end.gate) +
+    (isDep ? flOagRow("報到櫃檯", end.checkin) : flOagRow("行李轉盤", end.baggage)) + "</div></div>";
+  return h;
+}
+/* 多段航班：欄位全 null 的假段（如直達假段）濾掉；主段優先挑跟台灣機場有關、
+   且欄位較完整的段，其餘段小字列出 */
+function flOagSegScore(seg){
+  var n = 0, d = (seg && seg.dep) || {}, a = (seg && seg.arr) || {};
+  [d.terminal,d.gate,d.checkin,d.sched,a.terminal,a.gate,a.baggage,a.sched].forEach(function(v){
+    if(v != null && v !== "") n++;
+  });
+  return n;
+}
+function flOagPickSegments(j){
+  var segs = (j && Array.isArray(j.segments)) ? j.segments.filter(function(s){
+    return s && flOagSegScore(s) > 0;
+  }) : [];
+  if(segs.length < 2) return {main:(segs[0] || j), others:[]};
+  var best = null, bestKey = -1;
+  segs.forEach(function(s, i){
+    var tw = (s.dep && FL_TW_AIRPORTS[s.dep.airport]) || (s.arr && FL_TW_AIRPORTS[s.arr.airport]) ? 1 : 0;
+    var key = tw * 100 + flOagSegScore(s) * 10 - i;
+    if(key > bestKey){ bestKey = key; best = s; }
+  });
+  return {main:best, others:segs.filter(function(s){ return s !== best; })};
+}
+function flOagSegSmallHtml(seg, queryDate){
+  var d = seg.dep || {}, a = seg.arr || {};
+  function vv(v){ return (v == null || v === "") ? "未公布" : v; }
+  var t1 = flOagTimeText(d.sched, queryDate), t2 = flOagTimeText(a.sched, queryDate);
+  return '<div class="oag-seg"><div class="l1 oag-fit" data-base="13.5">' +
+    esc(flOagAirportLabel(d.airport)) + " → " + esc(flOagAirportLabel(a.airport)) +
+    (t1 || t2 ? "・表定 " + esc(t1 || "未公布") + " → " + esc(t2 || "未公布") + "（當地時間）" : "") +
+    '</div><div class="l2 oag-fit" data-base="13.5">出發航廈 ' + esc(vv(d.terminal)) +
+    "／登機門 " + esc(vv(d.gate)) + "／報到櫃檯 " + esc(vv(d.checkin)) +
+    "・抵達航廈 " + esc(vv(a.terminal)) + "／登機門 " + esc(vv(a.gate)) +
+    "／行李轉盤 " + esc(vv(a.baggage)) + "</div></div>";
+}
+function flOagRegText(reg){
+  if(reg == null || reg === "") return "";
+  var s = String(reg).trim().toUpperCase();
+  if(/^[A-Z]\d/.test(s)) s = s.charAt(0) + "-" + s.slice(1); /* B18112 → B-18112 */
+  return s;
+}
+function fitOagCard(){
+  var card = document.getElementById("fl-oag-card");
+  if(!card || card.hidden) return;
+  Array.prototype.forEach.call(card.querySelectorAll(".oag-fit"), function(el){
+    if(!el.clientWidth) return;
+    var size = parseFloat(el.getAttribute("data-base")) || 14;
+    el.style.fontSize = size + "px";
+    var guard = 0;
+    while(el.scrollWidth > el.clientWidth + 1 && size > 10 && guard++ < 20){
+      size -= 0.5;
+      el.style.fontSize = size + "px";
+    }
+  });
+}
+window.addEventListener("resize", fitOagCard);
+function flOagFootHtml(){
+  return '<div class="oag-foot"><span class="oag-src">來源 OAG・查詢時間 ' +
+    esc(flHmTaipei(new Date())) + "（台北時間）・資料約 10 分鐘更新一次<br>" +
+    "表定時間以航空公司／機場公告為準，台灣端時間以看板為準</span>" +
+    '<button class="oag-requery" type="button" data-oag-requery="1">重新查詢</button></div>';
+}
+function flOagRender(html){
+  var card = document.getElementById("fl-oag-card");
+  if(!card) return;
+  card.hidden = false;
+  card.innerHTML = html;
+  var btn = card.querySelector("[data-oag-requery]");
+  if(btn) btn.addEventListener("click", function(){
+    if(flOagCurrentNo) flOagQuery(flOagCurrentNo, {force:true});
+  });
+  fitOagCard();
+}
+function flOagRenderData(no, j, queryDate){
+  var pick = flOagPickSegments(j), seg = pick.main || {};
+  var dep = seg.dep || {}, arr = seg.arr || {};
+  var status = seg.status != null ? seg.status : j.status;
+  var statusText = status ? (FL_OAG_STATUS[status] || status) : "";
+  var statusCls = (status === "Canceled" || status === "Diverted") ? " bad"
+    : (status === "InAir" || status === "Landed" || status === "InGate") ? " ok" : "";
+  var delay = (seg.delayMin != null ? seg.delayMin : j.delayMin);
+  var ac = seg.aircraft || j.aircraft || {};
+  var h = '<div class="oag-head"><span class="oag-flight">' + esc(j.flight || no) + "</span>" +
+    '<span class="oag-title">國外端資訊</span>' +
+    (statusText ? '<span class="oag-pill' + statusCls + '">' + esc(statusText) + "</span>" : "") +
+    (delay != null && delay !== 0
+      ? '<span class="oag-pill' + (delay > 0 ? " warn" : " ok") + '">' +
+        (delay > 0 ? "延誤 " + esc(delay) + " 分鐘" : "提早 " + esc(-delay) + " 分鐘") + "</span>"
+      : "") + "</div>";
+  h += '<div class="oag-route oag-fit" data-base="17">' + esc(flOagAirportLabel(dep.airport)) +
+    " → " + esc(flOagAirportLabel(arr.airport)) + "</div>";
+  h += '<div class="oag-cols">' + flOagColHtml("出發", dep, true, queryDate) +
+    flOagColHtml("抵達", arr, false, queryDate) + "</div>";
+  if(pick.others.length){
+    h += '<div class="oag-segs"><div class="oag-segs-head">其他航段</div>' +
+      pick.others.map(function(s){ return flOagSegSmallHtml(s, queryDate); }).join("") + "</div>";
+  }
+  h += '<div class="oag-ac oag-fit" data-base="14.5">機型 ' +
+    esc(ac.type != null && ac.type !== "" ? ac.type : "未公布") + "・尾號 " +
+    esc(flOagRegText(ac.registration) || "未公布") + "</div>";
+  h += flOagFootHtml();
+  flOagRender(h);
+}
+function flOagRenderError(no, msg){
+  flOagRender('<div class="oag-head"><span class="oag-flight">' + esc(no) + "</span>" +
+    '<span class="oag-title">國外端資訊</span></div>' +
+    '<div class="oag-msg">' + esc(msg) + "</div>" + flOagFootHtml());
+}
+function flOagQuery(raw, opts){
+  opts = opts || {};
+  var no = flMapQueryNorm(raw); /* 非班號格式（如機場代碼 HKG）回 ""，不查 */
+  if(!no) return;
+  var now = Date.now();
+  if(!opts.force && no === flOagLastNo && now - flOagLastAt < 3000) return; /* Enter 與 search 事件重複觸發只查一次 */
+  flOagLastNo = no; flOagLastAt = now; flOagCurrentNo = no;
+  var seq = ++flOagSeq, queryDate = flTodayTaipei();
+  flOagRender('<div class="oag-head"><span class="oag-flight">' + esc(no) + "</span>" +
+    '<span class="oag-title">國外端資訊</span></div>' +
+    '<div class="oag-msg">查詢中…</div>');
+  if(opts.scroll){
+    var card = document.getElementById("fl-oag-card");
+    if(card && card.scrollIntoView) card.scrollIntoView({block:"nearest"});
+  }
+  var url = FL_PROXY + "/flight?flight=" + encodeURIComponent(no) + "&date=" + queryDate;
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
+  fetch(url, ctrl ? {signal:ctrl.signal} : undefined).then(function(r){
+    return r.json().catch(function(){ return null; }).then(function(j){
+      return {status:r.status, j:j};
+    });
+  }).then(function(res){
+    if(timer) clearTimeout(timer);
+    if(seq !== flOagSeq) return; /* 已有更新的查詢，舊結果不蓋 */
+    var j = res.j;
+    if(j && !j.error && (j.dep || j.arr || j.segments)){
+      flOagRenderData(no, j, queryDate);
+      return;
+    }
+    var err = j && j.error;
+    if(err === "oag_rate_limited" || res.status === 429)
+      flOagRenderError(no, "查詢太頻繁，請稍後再查");
+    else if(err === "flight_not_found" || res.status === 404)
+      flOagRenderError(no, "查不到這班的國外端資訊（可能日期不對或該日不飛）");
+    else
+      flOagRenderError(no, "國外端資訊暫時查不到，台灣端資訊不受影響");
+  }).catch(function(){
+    if(timer) clearTimeout(timer);
+    if(seq !== flOagSeq) return;
+    flOagRenderError(no, "國外端資訊暫時查不到，台灣端資訊不受影響");
+  });
+}
+function flOagHide(){
+  flOagSeq++; flOagCurrentNo = ""; flOagLastNo = "";
+  var card = document.getElementById("fl-oag-card");
+  if(card){ card.hidden = true; card.innerHTML = ""; }
+}
+
+/* ---------- 設定頁 Android App 列 ----------
+   App 內（有 AndroidBridge）下載 APK 點了沒反應（WebView 不處理下載），
+   改顯示 App 版本與「檢查 App 更新」；舊版 App 沒有這些方法就給文字說明，
+   不給按了沒反應的按鈕。非 App 環境維持原本下載入口。 */
+function appBridgeVerText(v){
+  var s = String(v == null ? "" : v).trim();
+  if(!s) return "";
+  return /^v/i.test(s) ? s : "v" + s;
+}
+function renderSetAppRow(){
+  var sub = document.getElementById("set-app-sub");
+  var dl = document.getElementById("set-app-dl");
+  var check = document.getElementById("set-app-check");
+  if(!sub || !dl || !check) return;
+  var bridge = window.AndroidBridge;
+  if(!bridge){
+    dl.hidden = false; check.hidden = true;
+    sub.textContent = "下載安裝檔（APK），分享連結給 Android 朋友也能裝；安裝時若跳出「允許此來源」，請按允許";
+    return;
+  }
+  dl.hidden = true;
+  var ver = "";
+  try{
+    if(typeof bridge.getAppVersion === "function") ver = appBridgeVerText(bridge.getAppVersion());
+  }catch(e){}
+  var canCheck = (typeof bridge.checkAppUpdate === "function");
+  check.hidden = !canCheck;
+  if(canCheck)
+    sub.textContent = (ver ? "App 版本 " + ver + "・" : "已安裝 App・") + "點右邊按鈕檢查有沒有新版";
+  else if(ver)
+    sub.textContent = "App 版本 " + ver + "，更新請點右下角版本號→檢查更新";
+  else
+    sub.textContent = "已安裝 App，更新請點右下角版本號→檢查更新";
+}
+(function initAppUi(){
+  var check = document.getElementById("set-app-check");
+  if(check) check.addEventListener("click", function(){
+    try{
+      if(window.AndroidBridge && typeof window.AndroidBridge.checkAppUpdate === "function"){
+        window.AndroidBridge.checkAppUpdate();
+        return;
+      }
+    }catch(e){}
+    if(typeof flShowCopyToast === "function")
+      flShowCopyToast("請點右下角版本號→檢查更新", 2600);
+  });
+  function run(){ renderSetAppRow(); }
+  run();
+  document.addEventListener("DOMContentLoaded", run);
+  window.addEventListener("load", run);
+  setTimeout(run, 800); /* bridge 可能稍晚注入 */
+})();
+/* 國外機場官方看板：折疊展開（標題一直看得到） */
+(function initOfficialBoards(){
+  var btn = document.getElementById("ob-toggle");
+  var panel = document.getElementById("ob-panel");
+  var hint = document.getElementById("ob-hint");
+  if(!btn || !panel) return;
+  btn.addEventListener("click", function(){
+    var open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if(hint) hint.textContent = open ? "點收起" : "點開看";
+  });
 })();
 
 /* ---------- 設定分頁：只存這支手機，改完立即生效 ---------- */
