@@ -513,6 +513,7 @@ html[data-font="large"] .set-seg button[data-theme-btn]{font-size:12px}
 .apk-banner-cta{flex:none;font-size:15px;font-weight:900;border:1.5px solid currentColor;border-radius:999px;padding:7px 16px;white-space:nowrap}
 .apk-banner:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .apk-dl-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:900;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.apk-dl-btn[hidden]{display:none!important}
 .apk-dl-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* 國外端航班卡片（OAG）：出發／抵達兩欄固定寬，每格不換行、太長只縮那格 */
 .oag-card[hidden]{display:none}
@@ -1162,9 +1163,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-25 01:49（台北時間）· 原型 v35</p>
-    <p class="set-version-sub">航班搜尋新增國外端航廈／登機門／行李轉盤／報到櫃檯（來源 OAG）；App 內更新在設定頁按「檢查 App 更新」檢查</p>
+    <p class="set-version">版本 2026-12-25 01:56（台北時間）· 原型 v36</p>
+    <p class="set-version-sub">修設定頁 App 內多出「下載 APK」按鈕，App 內只留「檢查 App 更新」</p>
     <ul class="changelog">
+      <li><b>v36 · 2026-12-25</b>　修設定頁 App 內多出「下載 APK」按鈕：在 App 裡面打開時，設定頁 Android App 那列只顯示 App 版本與右側「檢查 App 更新」按鈕，不再同時出現點了沒反應的下載按鈕；舊版 App 維持文字說明，瀏覽器打開維持「下載 APK」入口。</li>
       <li><b>v35 · 2026-12-25</b>　航班搜尋新增國外端資訊：在飛機地圖搜尋框輸入班號送出（或點最近搜尋），飛機地圖下方會多一張國外端卡片，顯示該班出發／抵達兩端的航廈、登機門、報到櫃檯與行李轉盤，還有狀態、表定／預計／實際時間（當地時間）、延誤分鐘、機型與尾號，來源 OAG；還沒公布的欄位明寫「未公布」不亂猜，多段航班會挑跟台灣有關的那段為主、其餘航段小字列出。只在你搜尋時查一次，看板自動更新不會偷查；卡片下方可按「重新查詢」，資料約 10 分鐘更新一次。表定時間以航空公司／機場公告為準，台灣端時間以看板為準。設定頁修正：在 App 裡面打開時，原本點了沒反應的「下載 APK」改成顯示目前 App 版本＋「檢查 App 更新」按鈕（舊版 App 顯示點右下角版本號檢查更新的說明）；用瀏覽器打開維持原本的下載入口。航班頁新增「國外機場官方看板」入口（看板上方，點標題展開）：中國（上海浦東／虹橋、深圳、廈門、三亞、南寧、桂林、海口）、越南（河內、峴港、富國島）、泰國（廊曼、清邁、普吉）機場官網整面航班看板，點了開新分頁到官方頁；其他中國機場官方看板多在微信小程序、網頁版沒有，查單班用搜尋班號。</li>
       <li><b>v34 · 2026-12-25</b>　桃機商家加「簡化導航＋相機 AR」：有官方地圖直達連結的據點（269 個位置）旁新增「導航」按鈕（官方地圖連結保留）。點開先選目前航廈（T1／T2／T3）與樓層，再點離你最近的登機門（也可選報到櫃檯／行李轉盤地標，或用 GPS 定位並顯示精度，精度太差會提醒改選登機門）；開始後大箭頭隨手機轉向指店家方向＋直線距離，沒羅盤或權限被拒改文字方位（東北／西南等）不假裝即時，羅盤受干擾會提示畫 8 字校準。同航廈不同樓層先指最近電梯／手扶梯，到樓按「我已到」再指店家；跨航廈先指航廈電車，到後重新選登機門；店家在出發管制區而你還沒過安檢會警告。距離 25 公尺內箭頭停下顯示「就在附近，抬頭看招牌」。相機模式把箭頭與距離疊在相機畫面上（安卓 App 需更新到 v1.5.0 才能開相機，開不了會自動退回箭頭頁說明）；關閉導航或切分頁會停相機、GPS 與羅盤。導航座標資料來源：桃園國際機場室內地圖，抓不到資料會白話提示重新整理，成功抓到會存快照供離線用並標資料日期。這是直線方向參考，不是沿走道的路線導航，請沿走道與機場指標走。</li>
       <li><b>v33 · 2026-12-25</b>　網頁加 Android App 下載入口：用 Android 瀏覽器打開分享連結時，氣象頁上方會出現明顯的「下載 Android App」卡片，點了就下載安裝檔（APK），安裝時若跳出「允許此來源」請按允許；設定頁也放了同一個「下載 APK」入口，之後好找、也方便分享給 Android 朋友。已經裝好 App、在 App 裡面打開時不會跳這個按鈕，iPhone 與電腦也不會顯示。</li>
@@ -1199,7 +1201,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；國外端航班（搜尋班號時顯示的航廈／登機門／報到櫃檯／行李轉盤）：OAG（經自架代理取得，資料約 10 分鐘更新一次，表定時間以航空公司／機場公告為準）；飛機位置：adsb.lol 等社群資料（多來源備援）、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，共 270 家），位置以官方室內地圖為準。桃機導航座標：桃園國際機場室內地圖（資料日期見導航頁底部），箭頭為直線方向參考、非沿走道路線。世界海岸線：Natural Earth（簡化）。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-25 01:49（台北時間）· 原型 v35</div>
+  <div class="version">版本 2026-12-25 01:56（台北時間）· 原型 v36</div>
 </footer>
 </section>
 
