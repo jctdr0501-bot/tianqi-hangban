@@ -52,6 +52,7 @@ html[data-theme="dark"]{
   }
 }
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink);
@@ -416,7 +417,7 @@ html[data-theme="dark"] .fl-delay{color:#ff9d94}
 .shop-cat{display:inline-block;vertical-align:2px;margin-left:7px;font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .shop-meta{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.5;overflow-wrap:anywhere}
 .shop-locs{padding:2px 2px 11px;font-size:13.5px;line-height:1.5}
-.shop-loc{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin:3px 5px 0 0;font-weight:700;color:var(--ink);white-space:nowrap}
+.shop-loc{display:inline-block;max-width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin:3px 5px 0 0;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
 a.shop-loc{text-decoration:none;-webkit-tap-highlight-color:transparent}
 a.shop-loc:active{background:var(--accent-soft)}
 .shop-loc-poi{border-color:var(--accent);color:var(--accent)}
@@ -426,20 +427,22 @@ a.shop-loc:active{background:var(--accent-soft)}
 .shop-nav-btn{display:inline-block;vertical-align:middle;background:var(--accent);border:1.5px solid var(--accent);color:var(--accent-ink);border-radius:999px;padding:5px 16px;margin:3px 5px 0 0;font-size:14px;font-weight:900;min-height:36px;-webkit-tap-highlight-color:transparent}
 .shop-nav-btn:active{opacity:.85}
 .shop-nav-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.nav-overlay{position:fixed;inset:0;z-index:90;background:var(--bg);color:var(--ink)}
+.nav-overlay{position:fixed;left:0;right:0;top:0;bottom:0;width:100%;max-width:100vw;overflow:hidden;z-index:90;background:var(--bg);color:var(--ink)}
 .nav-overlay[hidden]{display:none}
 .nav-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .nav-video[hidden]{display:none}
-.nav-scroll{position:relative;z-index:1;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:720px;margin:0 auto}
-.nav-head{display:flex;align-items:flex-start;gap:10px}
+.nav-scroll{position:relative;z-index:1;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:14px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:min(720px,100%);margin:0 auto}
+.nav-head{display:flex;align-items:flex-start;gap:10px;max-width:100%}
 .nav-head-text{flex:1 1 auto;min-width:0}
 .nav-title{font-size:22px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}
 .nav-meta{font-size:14.5px;color:var(--muted);margin-top:3px;line-height:1.5}
 .nav-close{flex:none;min-height:48px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-size:15.5px;font-weight:900;-webkit-tap-highlight-color:transparent}
 .nav-close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.nav-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
-.nav-overlay.cam .nav-card,.nav-overlay.cam .nav-head{background:color-mix(in srgb,var(--surface) 88%,transparent);border-radius:16px;padding:12px 14px}
+.nav-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;max-width:100%}
+.nav-overlay.cam .nav-card,.nav-overlay.cam .nav-head{background:color-mix(in srgb,var(--surface) 60%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:16px;padding:12px 14px;text-shadow:0 1px 2px color-mix(in srgb,var(--bg) 55%,transparent)}
 .nav-overlay.cam .nav-head{border:1px solid var(--line)}
+.nav-overlay.cam .nav-meta,.nav-overlay.cam .nav-hint,.nav-overlay.cam .nav-pos-src,.nav-overlay.cam .nav-dist-src,.nav-overlay.cam .nav-src,.nav-overlay.cam .nav-dist small{color:var(--ink);opacity:.85}
+.nav-overlay.cam .nav-act:not(.primary),.nav-overlay.cam .nav-close{background:color-mix(in srgb,var(--surface2) 88%,transparent)}
 .nav-step{font-size:16.5px;font-weight:900;margin:0 0 10px}
 .nav-step small{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-top:3px;line-height:1.5}
 .nav-row-label{font-size:13.5px;font-weight:800;color:var(--muted);margin:14px 0 7px}
@@ -450,10 +453,10 @@ a.shop-loc:active{background:var(--accent-soft)}
 .nav-chip:focus-visible,.nav-gate:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .nav-gate-search{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font:inherit;font-size:16px;padding:10px 14px;margin-bottom:8px}
 .nav-gate-search:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-.nav-gates{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;max-height:264px;overflow-y:auto;padding:2px}
+.nav-gates{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-height:264px;overflow-y:auto;padding:2px}
 .nav-gates.landmarks{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));max-height:176px}
-.nav-gate{min-height:52px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:7px 6px;font-size:17px;font-weight:900;line-height:1.25;-webkit-tap-highlight-color:transparent}
-.nav-gate small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.nav-gate{min-height:52px;min-width:0;overflow:hidden;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:7px 4px;font-size:17px;font-weight:900;line-height:1.25;-webkit-tap-highlight-color:transparent}
+.nav-gate small{display:block;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
 .nav-gate[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .nav-gate[aria-pressed="true"] small{color:inherit;opacity:.85}
 .nav-or{text-align:center;color:var(--muted);font-size:13.5px;font-weight:800;margin:16px 0 10px}
@@ -466,26 +469,31 @@ a.shop-loc:active{background:var(--accent-soft)}
 .nav-warn[hidden]{display:none}
 .nav-stage{font-size:15px;font-weight:900;color:var(--accent);margin:0}
 .nav-target{font-size:21px;font-weight:900;line-height:1.35;margin:4px 0 0;overflow-wrap:anywhere}
-.nav-dist{font-size:46px;font-weight:900;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
+.nav-dist{font-size:46px;font-weight:900;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
 .nav-dist small{font-size:19px;font-weight:800;color:var(--muted)}
-.nav-arrow-wrap{position:relative;width:196px;height:196px;margin:16px auto 6px;border-radius:50%;background:var(--surface2);border:1.5px solid var(--line)}
-.nav-overlay.cam .nav-arrow-wrap{background:color-mix(in srgb,var(--surface) 82%,transparent)}
-.nav-ring{position:absolute;inset:0;transition:transform .18s linear}
-.nav-ring .nav-n{position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:15px;font-weight:900;color:var(--muted)}
+html[data-font="large"] .nav-dist{font-size:42px}
+html[data-font="xlarge"] .nav-dist{font-size:38px}
+.nav-dist-src{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.nav-arrow-wrap{position:relative;width:min(196px,100%);aspect-ratio:1/1;margin:16px auto 6px;border-radius:50%;background:var(--surface2);border:1.5px solid var(--line)}
+.nav-overlay.cam .nav-arrow-wrap{background:color-mix(in srgb,var(--surface) 50%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .nav-arrow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .18s linear}
+.nav-arrow-bob{display:block;animation:navBob 1.2s ease-in-out infinite}
+@keyframes navBob{0%,100%{transform:translateY(5px)}50%{transform:translateY(-6px)}}
 .nav-arrow svg{width:118px;height:118px;display:block}
-.nav-arrow-wrap.arrived .nav-arrow,.nav-arrow-wrap.arrived .nav-ring{display:none}
+.nav-arrow-wrap.arrived .nav-arrow{display:none}
+@media (prefers-reduced-motion:reduce){.nav-arrow-bob{animation:none}.nav-arrow{transition:none}}
 .nav-arrived{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:17px;font-weight:900;line-height:1.5}
 .nav-arrow-wrap.arrived .nav-arrived{display:flex}
 .nav-dir{font-size:16.5px;font-weight:800;text-align:center;line-height:1.55;margin-top:8px}
 .nav-pos-src{font-size:14.5px;color:var(--muted);text-align:center;margin-top:5px;line-height:1.55}
 .nav-hint{font-size:14px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.6}
 .nav-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.nav-act{flex:1 1 140px;min-height:54px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:13px;padding:9px 12px;font-size:16px;font-weight:900;-webkit-tap-highlight-color:transparent}
+.nav-act{flex:1 1 0;min-width:0;min-height:54px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:13px;padding:9px 8px;font-size:15.5px;font-weight:900;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.nav-actions:has(#nav-stage-btn:not([hidden])) .nav-act{flex-basis:110px}
 .nav-act.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .nav-act[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .nav-src{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.6;text-align:center}
-.nav-overlay.cam .nav-src{background:color-mix(in srgb,var(--surface) 88%,transparent);border-radius:10px;padding:8px 10px}
+.nav-overlay.cam .nav-src{background:color-mix(in srgb,var(--surface) 60%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:10px;padding:8px 10px}
 /* ---- 設定分頁／更新日誌 ---- */
 .set-version{font-size:15px;font-weight:800;margin:0 0 4px}
 .set-version-sub{font-size:13.5px;color:var(--muted);margin:0 0 10px}
@@ -562,8 +570,8 @@ html[data-font="large"] .set-seg button[data-theme-btn]{font-size:12px}
 .changelog li:last-child{border-bottom:0}
 .changelog b{color:var(--ink)}
 /* 字體大小：內容區整體縮放（地圖與標籤同比例，不爆版），分頁列不縮放 */
-html[data-font="large"] .wrap,html[data-font="large"] .sheet{zoom:1.12}
-html[data-font="xlarge"] .wrap,html[data-font="xlarge"] .sheet{zoom:1.25}
+html[data-font="large"] .wrap,html[data-font="large"] .sheet,html[data-font="large"] .nav-overlay{zoom:1.12}
+html[data-font="xlarge"] .wrap,html[data-font="xlarge"] .sheet,html[data-font="xlarge"] .nav-overlay{zoom:1.25}
 .fl-row{display:grid;grid-template-columns:66px 1fr 72px;gap:10px;padding:11px 6px;border-bottom:1px solid var(--line);align-items:start;border-radius:10px}
 .fl-row:last-child{border-bottom:0}
 /* 左欄時間、右欄登機門／行李轉盤整組在列高內上下置中，不靠上；中欄維持靠上 */
@@ -1035,63 +1043,6 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
       <p class="src" style="margin:12px 0 0">點店家或據點標籤會開啟桃園機場官方室內地圖（新分頁）：多數據點（269/387）直達該店資訊卡，少數沒有直達連結的開地圖首頁，請在地圖搜尋店名看位置。有「導航」按鈕的據點可開簡化導航：選你最近的登機門，大箭頭指方向＋距離，也可開相機模式把箭頭疊在畫面上。資料來源：桃園國際機場，2026-12-21 整理，共 270 家（餐飲 77／購物 97／服務 96），以官方目錄為準；國際精品品牌專櫃（第一／第二航廈 3F 出發區）營業時間以現場為準。</p>
     </div>
   </div>
-
-  <!-- 簡化導航＋相機 AR：全屏覆蓋層，關閉回清單（捲動位置與篩選保留） -->
-  <div class="nav-overlay" id="nav-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="nav-title">
-    <video class="nav-video" id="nav-video" playsinline muted hidden></video>
-    <div class="nav-scroll" id="nav-scroll">
-      <div class="nav-head">
-        <div class="nav-head-text">
-          <div class="nav-title" id="nav-title">導航</div>
-          <div class="nav-meta" id="nav-meta"></div>
-        </div>
-        <button class="nav-close" id="nav-close" type="button">關閉 ✕</button>
-      </div>
-
-      <div class="nav-card" id="nav-setup">
-        <p class="nav-step">你現在在哪？<small>選目前航廈與樓層，再點離你最近的登機門（抬頭看得到編號），箭頭就會從那裡指方向。室內 GPS 誤差大，登機門錨定比較準。</small></p>
-        <div class="nav-row-label">目前航廈</div>
-        <div class="nav-chips" id="nav-terms" role="group" aria-label="目前航廈"></div>
-        <div class="nav-row-label">目前樓層</div>
-        <div class="nav-chips" id="nav-floors" role="group" aria-label="目前樓層"></div>
-        <div class="nav-row-label">最近的登機門</div>
-        <input class="nav-gate-search" id="nav-gate-search" type="search" inputmode="search" placeholder="搜尋登機門，例：A1、D7" autocomplete="off" spellcheck="false" aria-label="搜尋登機門">
-        <div class="nav-gates" id="nav-gates"></div>
-        <div class="nav-row-label">或選地標（還沒過安檢／剛抵達時）</div>
-        <div class="nav-gates landmarks" id="nav-landmarks"></div>
-        <div class="nav-or">— 或 —</div>
-        <button class="nav-big-btn" id="nav-gps-btn" type="button">用 GPS 定位</button>
-        <div class="nav-status" id="nav-gps-status" aria-live="polite"></div>
-        <div class="nav-warn" id="nav-setup-warn" hidden></div>
-        <button class="nav-big-btn primary" id="nav-start" type="button" disabled>開始導航</button>
-        <div class="nav-status" id="nav-start-hint">先選最近的登機門，或用 GPS 定位並選目前樓層。</div>
-      </div>
-
-      <div class="nav-card" id="nav-main" hidden>
-        <p class="nav-stage" id="nav-stage"></p>
-        <p class="nav-target" id="nav-target"></p>
-        <div class="nav-dist" id="nav-dist"></div>
-        <div class="nav-arrow-wrap" id="nav-arrow-wrap">
-          <div class="nav-ring" id="nav-ring"><span class="nav-n">北</span></div>
-          <div class="nav-arrow" id="nav-arrow" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 4 L78 62 L57 52 L57 94 L43 94 L43 52 L22 62 Z" fill="var(--accent)"/></svg></div>
-          <div class="nav-arrived" id="nav-arrived"></div>
-        </div>
-        <div class="nav-dir" id="nav-dir" aria-live="polite"></div>
-        <div class="nav-pos-src" id="nav-pos-src"></div>
-        <div class="nav-warn" id="nav-main-warn" hidden></div>
-        <div class="nav-status" id="nav-cam-status" aria-live="polite"></div>
-        <p class="nav-hint">直線方向參考，沿走道與機場指標走；箭頭隨手機轉向，距離是直線距離。</p>
-        <div class="nav-actions">
-          <button class="nav-act" id="nav-cam-btn" type="button" aria-pressed="false">相機模式</button>
-          <button class="nav-act primary" id="nav-stage-btn" type="button" hidden></button>
-          <button class="nav-act" id="nav-reanchor" type="button">經過新登機門，重新選位置</button>
-        </div>
-      </div>
-
-      <p class="nav-src" id="nav-src">資料來源：桃園國際機場室內地圖</p>
-    </div>
-  </div>
-
 </section>
 
 <!-- ============ 設定 ============ -->
@@ -1147,9 +1098,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-25 02:15（台北時間）· 原型 v38</p>
-    <p class="set-version-sub">拿掉即時飛機地圖，查班號專心顯示國外端航廈／登機門／轉盤</p>
+    <p class="set-version">版本 2026-12-25 02:27（台北時間）· 原型 v39</p>
+    <p class="set-version-sub">修桃機導航右側被切、相機卡片半透明、方向改人話、剩餘公尺即時更新</p>
     <ul class="changelog">
+      <li><b>v39 · 2026-12-25</b>　修桃機導航版面與方向顯示：相機 AR 導航畫面右側被切掉修好（導航面板寬度鎖在螢幕內，字體放大也不溢出，標題與按鈕完整顯示）；起點選擇登機門格子小字（T1・3F・出發區）不再被擠成兩行，整格同高整齊。相機模式導航卡片改半透明（約六成不透明＋輕微模糊），看得到相機背景，文字與按鈕保持清楚；一般箭頭模式維持實底。拿掉箭頭圓圈裡的北字標記，方向改人話相對方位：目標在你的正前方／右前方／右邊／右後方／正後方／左後方／左邊／左前方，隨手機轉向即時更新，絕對方位併在括號裡（例如「目標在你的右前方（西南方）」）；沒羅盤或權限被拒時改顯示「目標在西南方，箭頭北朝上，請對照機場指標」，不假裝知道你面朝哪。箭頭沿指的方向輕輕前後移動，比較好懂方向。距離改「剩餘約 X 公尺」：GPS 精度夠且在機場附近時即時更新（小字標依 GPS 更新），精度不夠或不在機場附近維持登機門錨定估算（經過新登機門重新選位置可更新）；關閉導航或切分頁會停止定位。</li>
       <li><b>v38 · 2026-12-25</b>　拿掉即時飛機地圖：航班頁不再顯示飛機位置地圖、飛機詳情與航跡（飛出台灣就看不到，沒意義）。查班號搜尋專心顯示國外端航廈／登機門／報到櫃檯／行李轉盤卡片（來源 OAG），最近搜尋保留；航班頁順序為查班號區、國外端卡片、國外機場官方看板、台灣看板（桃園／松山、看板內搜尋、追蹤鈴鐺與通知照舊）。</li>
       <li><b>v37 · 2026-12-25</b>　查班號獨立搜尋區，國外端資訊不用再用看板搜尋框：航班頁最上方新增「查班號・國外端航廈／登機門／轉盤」區，輸入班號（例如 MF887、CI835）按查詢，同時查國外端航廈／登機門／報到櫃檯／行李轉盤與飛機位置，國外端卡片就出現在查班號區正下方；最近搜尋 5 筆改顯示在查班號區，點按同樣查詢。下方看板搜尋框改標「看板內搜尋（只篩選下方看板）」，在那裡輸入班號按 Enter 只篩選桃園／松山看板、不再查國外端，兩個搜尋框各自獨立不混淆。國外機場官方看板入口維持在看板上方。</li>
       <li><b>v36 · 2026-12-25</b>　修設定頁 App 內多出「下載 APK」按鈕：在 App 裡面打開時，設定頁 Android App 那列只顯示 App 版本與右側「檢查 App 更新」按鈕，不再同時出現點了沒反應的下載按鈕；舊版 App 維持文字說明，瀏覽器打開維持「下載 APK」入口。</li>
@@ -1187,12 +1139,69 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；國外端航班（搜尋班號時顯示的航廈／登機門／報到櫃檯／行李轉盤）：OAG（經自架代理取得，資料約 10 分鐘更新一次，表定時間以航空公司／機場公告為準）。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，共 270 家），位置以官方室內地圖為準。桃機導航座標：桃園國際機場室內地圖（資料日期見導航頁底部），箭頭為直線方向參考、非沿走道路線。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-25 02:15（台北時間）· 原型 v38</div>
+  <div class="version">版本 2026-12-25 02:27（台北時間）· 原型 v39</div>
 </footer>
 </section>
 
 
 </div>
+
+<!-- 導航覆蓋層放在 .wrap 外：字體放大 zoom 只套覆蓋層本身（同 .sheet），全屏寬度不被祖先 zoom 撐出右緣 -->
+  <!-- 簡化導航＋相機 AR：全屏覆蓋層，關閉回清單（捲動位置與篩選保留） -->
+  <div class="nav-overlay" id="nav-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="nav-title">
+    <video class="nav-video" id="nav-video" playsinline muted hidden></video>
+    <div class="nav-scroll" id="nav-scroll">
+      <div class="nav-head">
+        <div class="nav-head-text">
+          <div class="nav-title" id="nav-title">導航</div>
+          <div class="nav-meta" id="nav-meta"></div>
+        </div>
+        <button class="nav-close" id="nav-close" type="button">關閉 ✕</button>
+      </div>
+
+      <div class="nav-card" id="nav-setup">
+        <p class="nav-step">你現在在哪？<small>選目前航廈與樓層，再點離你最近的登機門（抬頭看得到編號），箭頭就會從那裡指方向。室內 GPS 誤差大，登機門錨定比較準。</small></p>
+        <div class="nav-row-label">目前航廈</div>
+        <div class="nav-chips" id="nav-terms" role="group" aria-label="目前航廈"></div>
+        <div class="nav-row-label">目前樓層</div>
+        <div class="nav-chips" id="nav-floors" role="group" aria-label="目前樓層"></div>
+        <div class="nav-row-label">最近的登機門</div>
+        <input class="nav-gate-search" id="nav-gate-search" type="search" inputmode="search" placeholder="搜尋登機門，例：A1、D7" autocomplete="off" spellcheck="false" aria-label="搜尋登機門">
+        <div class="nav-gates" id="nav-gates"></div>
+        <div class="nav-row-label">或選地標（還沒過安檢／剛抵達時）</div>
+        <div class="nav-gates landmarks" id="nav-landmarks"></div>
+        <div class="nav-or">— 或 —</div>
+        <button class="nav-big-btn" id="nav-gps-btn" type="button">用 GPS 定位</button>
+        <div class="nav-status" id="nav-gps-status" aria-live="polite"></div>
+        <div class="nav-warn" id="nav-setup-warn" hidden></div>
+        <button class="nav-big-btn primary" id="nav-start" type="button" disabled>開始導航</button>
+        <div class="nav-status" id="nav-start-hint">先選最近的登機門，或用 GPS 定位並選目前樓層。</div>
+      </div>
+
+      <div class="nav-card" id="nav-main" hidden>
+        <p class="nav-stage" id="nav-stage"></p>
+        <p class="nav-target" id="nav-target"></p>
+        <div class="nav-dist" id="nav-dist"></div>
+        <div class="nav-dist-src" id="nav-dist-src"></div>
+        <div class="nav-arrow-wrap" id="nav-arrow-wrap">
+          <div class="nav-arrow" id="nav-arrow" aria-hidden="true"><span class="nav-arrow-bob"><svg viewBox="0 0 100 100"><path d="M50 4 L78 62 L57 52 L57 94 L43 94 L43 52 L22 62 Z" fill="var(--accent)"/></svg></span></div>
+          <div class="nav-arrived" id="nav-arrived"></div>
+        </div>
+        <div class="nav-dir" id="nav-dir" aria-live="polite"></div>
+        <div class="nav-pos-src" id="nav-pos-src"></div>
+        <div class="nav-warn" id="nav-main-warn" hidden></div>
+        <div class="nav-status" id="nav-cam-status" aria-live="polite"></div>
+        <p class="nav-hint">直線方向參考，沿走道與機場指標走；箭頭隨手機轉向，距離是直線距離。</p>
+        <div class="nav-actions">
+          <button class="nav-act" id="nav-cam-btn" type="button" aria-pressed="false">相機模式</button>
+          <button class="nav-act primary" id="nav-stage-btn" type="button" hidden></button>
+          <button class="nav-act" id="nav-reanchor" type="button">經過新登機門，重新選位置</button>
+        </div>
+      </div>
+
+      <p class="nav-src" id="nav-src">資料來源：桃園國際機場室內地圖</p>
+    </div>
+  </div>
 
 <div class="fl-copy-toast" id="fl-copy-toast" role="status" aria-live="polite"></div>
 
@@ -5583,7 +5592,7 @@ function renderShops(){
    資料來源：桃園國際機場室內地圖（只用座標事實，不複製官方底圖）。 */
 var NAV_SNAPSHOT_KEY = "taoyuan-nav-data-v1";
 var navData = null, navDataFromCache = false, navDataPromise = null;
-var navState = null; /* {shop, curTerm, curFloor, pos, floorDone, heading, compassAcc, compassState, watchId, camStream, arrowDeg, lastWarn} */
+var navState = null; /* {shop, curTerm, curFloor, pos, floorDone, heading, compassAcc, compassState, watchId, camStream, arrowDeg, lastWarn, gpsPos, gpsState, gpsSetup, dispDist, shownDist, distSource, relIdx} */
 function navDistM(a, b){
   var R = 6371000, p = Math.PI / 180;
   var dLat = (b.lat - a.lat) * p, dLng = (b.lng - a.lng) * p;
@@ -5600,6 +5609,25 @@ function navBearingDeg(a, b){
 }
 function navOctant(deg){
   return ["北", "東北", "東", "東南", "南", "西南", "西", "西北"][Math.round(deg / 45) % 8];
+}
+/* 相對方向（人話）：relDeg = 目標方位角 - heading，0=正前方、90=右邊、180=正後方、270=左邊。
+   每 45 度一區間，邊界加 4 度遲滯，手機在邊界附近微晃不會狂切字。 */
+var NAV_REL_LABELS = ["正前方", "右前方", "右邊", "右後方", "正後方", "左後方", "左邊", "左前方"];
+function navRelSector(relDeg, prevIdx){
+  var rel = ((relDeg % 360) + 360) % 360;
+  var idx = Math.round(rel / 45) % 8;
+  if(prevIdx != null && idx !== prevIdx){
+    var d = Math.abs(((rel - prevIdx * 45 + 540) % 360) - 180);
+    if(d <= 26.5) idx = prevIdx;
+  }
+  return {idx: idx, label: NAV_REL_LABELS[idx]};
+}
+/* GPS 即時剩餘距離的採用條件：精度 ≤25m 且在桃園機場周邊 3km 內 */
+var NAV_AIRPORT = {lat: 25.0797, lng: 121.2342};
+function navGpsUsable(){
+  var g = navState && navState.gpsPos;
+  return !!(g && g.accuracy != null && g.accuracy <= 25 &&
+    navDistM(g, NAV_AIRPORT) <= 3000);
 }
 function navNearest(points, pos, pred){
   var best = null, bestD = Infinity;
@@ -5760,6 +5788,47 @@ function navStopWatch(){
     navigator.geolocation.clearWatch(navState.watchId);
   if(navState) navState.watchId = null;
 }
+function navGpsFix(p){
+  if(!navState) return;
+  var acc = p.coords.accuracy || null;
+  var fix = {lat: p.coords.latitude, lng: p.coords.longitude, accuracy: acc};
+  /* GPS 跳動擋下：新位置算出的距離與目前顯示差 >50m 且該次精度差（>15m）不採用 */
+  if(navState.distSource === "gps" && navState.gpsPos && navState.shop.lat != null &&
+     acc != null && acc > 15 && acc <= 25 &&
+     Math.abs(navDistM(fix, navState.shop) - navState.dispDist) > 50) return;
+  navState.gpsPos = fix;
+  navState.gpsState = "live";
+  if(navState.gpsSetup){
+    navState.pos = {lat: fix.lat, lng: fix.lng, source: "gps", label: "GPS 定位",
+      accuracy: acc, terminal: navState.curTerm, floor: navState.curFloor, region: ""};
+    navEl("nav-gps-status").textContent = "GPS 已定位，精度 ±" +
+      Math.round(acc || 0) + "m" +
+      (acc > 80 ? "。室內定位不準，建議選最近登機門。" : "。");
+    navRenderAnchors(); navUpdateStart();
+  }
+  if(!navEl("nav-main").hidden) navRenderMain();
+}
+function navGpsError(err){
+  if(!navState) return;
+  var denied = !!(err && err.code === 1);
+  navState.gpsState = denied ? "denied" : "unavailable";
+  if(navState.gpsSetup){
+    navStopWatch(); navState.gpsSetup = false;
+    navEl("nav-gps-btn").setAttribute("aria-pressed", "false");
+    navEl("nav-gps-status").textContent = denied
+      ? "定位權限被拒，請選最近的登機門，或到設定開啟定位權限。"
+      : "GPS 定位失敗，室內訊號弱，請選最近的登機門。";
+    navUpdateStart();
+  }
+  /* 導航中定位失敗/被拒：維持登機門錨定距離，小字說明，不跳錯誤 */
+  if(!navEl("nav-main").hidden) navRenderMain();
+}
+function navStartGpsWatch(){
+  if(!navState || navState.watchId != null) return;
+  if(!navigator.geolocation){ navState.gpsState = "unavailable"; return; }
+  navState.watchId = navigator.geolocation.watchPosition(navGpsFix, navGpsError,
+    {enableHighAccuracy: true, maximumAge: 5000, timeout: 20000});
+}
 function navStopCam(){
   if(!navState) return;
   if(navState.camStream){
@@ -5789,8 +5858,14 @@ function navOrientHandler(e){
     ? screen.orientation.angle : (typeof window.orientation === "number" ? window.orientation : 0);
   heading = (heading + screenAngle) % 360;
   if(heading < 0) heading += 360;
-  var changed = navState.heading == null ||
-    Math.abs(((heading - navState.heading + 540) % 360) - 180) >= 1;
+  /* 最短弧低通平滑：跨 0/360 走短路，箭頭不跳動也不慢半拍 */
+  var prevH = navState.heading;
+  if(prevH != null){
+    var dh = ((heading - prevH + 540) % 360) - 180;
+    heading = (prevH + dh * 0.45 + 360) % 360;
+  }
+  var changed = prevH == null ||
+    Math.abs(((heading - prevH + 540) % 360) - 180) >= 1;
   navState.heading = heading;
   navState.compassState = "live";
   if(changed && !navEl("nav-main").hidden) navRenderMain();
@@ -5833,9 +5908,16 @@ function navFmtDist(m){
 function navRenderMain(){
   if(!navState || !navState.pos || navState.shop.lat == null) return;
   var shop = navState.shop, pos = navState.pos;
-  var target = navPickTarget(shop, pos, navState.curTerm, navState.curFloor,
+  /* 剩餘距離來源：GPS 精度夠且在機場附近就即時更新，否則用登機門錨定估算；
+     方位角、到達判定都跟著同一來源，不互相打架 */
+  var gpsLive = navGpsUsable();
+  var effPos = gpsLive
+    ? {lat: navState.gpsPos.lat, lng: navState.gpsPos.lng, source: "gps",
+       accuracy: navState.gpsPos.accuracy, label: "GPS 定位", region: pos.region || ""}
+    : pos;
+  var target = navPickTarget(shop, effPos, navState.curTerm, navState.curFloor,
     navState.floorDone, navData ? navData.points : []);
-  var dist = navDistM(pos, target), bearing = navBearingDeg(pos, target);
+  var dist = navDistM(effPos, target), bearing = navBearingDeg(effPos, target);
   var stageText = {
     shop: "直接前往店家",
     floor: "先到電梯／手扶梯，上／下到 " + shop.floor,
@@ -5845,9 +5927,28 @@ function navRenderMain(){
   navEl("nav-stage").textContent = stageText;
   navEl("nav-target").textContent = target.name +
     "（" + target.terminal + "・" + target.floor + (target.region ? "・" + target.region : "") + "）";
-  navEl("nav-dist").innerHTML = "約 " + navFmtDist(dist);
+  /* 距離平滑顯示：來源切換直接跳新值，同來源慢慢跟上，變化 <2m 不改文字 */
+  var distSrc = gpsLive ? "gps" : (pos.source === "gps" ? "gpspos" : "anchor");
+  if(navState.distSource !== distSrc || navState.dispDist == null){
+    navState.distSource = distSrc;
+    navState.dispDist = dist;
+    navState.shownDist = null;
+  }else{
+    navState.dispDist += (dist - navState.dispDist) * 0.4;
+  }
+  if(navState.shownDist == null || Math.abs(navState.dispDist - navState.shownDist) >= 2)
+    navState.shownDist = Math.round(navState.dispDist);
+  navEl("nav-dist").innerHTML = "剩餘約 " + navFmtDist(navState.shownDist);
+  navEl("nav-dist-src").textContent = gpsLive
+    ? "依 GPS 更新（精度 ±" + Math.round(navState.gpsPos.accuracy) + "m）"
+    : pos.source === "gps"
+      ? "依 GPS 定位估算（精度 ±" + Math.round(pos.accuracy || 0) + "m），選最近登機門較準"
+      : (pos.source === "landmark"
+          ? "依錨定位置估算，經過新登機門重新選位置可更新"
+          : "依登機門位置估算，經過新登機門重新選位置可更新") +
+        (navState.gpsState === "denied" ? "；定位權限未開，無法即時更新" : "");
   /* 到達判定：25 公尺內（或 GPS 精度內）凍結箭頭，避免亂跳 */
-  var near = dist < 25 || (pos.source === "gps" && pos.accuracy && dist < pos.accuracy);
+  var near = dist < 25 || (effPos.source === "gps" && effPos.accuracy && dist < effPos.accuracy);
   var wrap = navEl("nav-arrow-wrap");
   wrap.classList.toggle("arrived", near);
   if(near){
@@ -5859,36 +5960,37 @@ function navRenderMain(){
   var coarse = navState.compassAcc != null && (navState.compassAcc > 25 || navState.compassAcc < 0);
   var dirText;
   if(navState.heading != null){
-    var rot = bearing - navState.heading;
-    if(coarse) rot = Math.round(rot / 45) * 45;
+    var rel = bearing - navState.heading;
+    if(coarse) rel = Math.round(rel / 45) * 45;
     /* 連續旋轉不繞圈：往最短方向轉 */
     var prev = navState.arrowDeg || 0;
-    rot = prev + (((rot - prev) % 360) + 540) % 360 - 180;
+    var rot = prev + (((rel - prev) % 360) + 540) % 360 - 180;
     navState.arrowDeg = rot;
     navEl("nav-arrow").style.transform = "rotate(" + rot.toFixed(0) + "deg)";
-    navEl("nav-ring").style.transform = "rotate(" + (-navState.heading).toFixed(0) + "deg)";
+    var sec = navRelSector(rel, navState.relIdx);
+    navState.relIdx = sec.idx;
     dirText = near ? "已到附近，抬頭看招牌與機場指標。"
-      : "箭頭指" + (target.kind === "shop" ? "店家" : "目標") + "方向，目標在" + navOctant(bearing) + "方。";
+      : "目標在你的" + sec.label + "（" + navOctant(bearing) + "方）。";
   }else{
     navState.arrowDeg = bearing;
+    navState.relIdx = null;
     navEl("nav-arrow").style.transform = "rotate(" + bearing.toFixed(0) + "deg)";
-    navEl("nav-ring").style.transform = "rotate(0deg)";
     dirText = near ? "已到附近，抬頭看招牌與機場指標。"
-      : "目標在" + navOctant(bearing) + "方（方位角 " + Math.round(bearing) + "°），箭頭以北為上。" +
-        (navState.compassState === "starting" ? "羅盤啟動中…"
-          : navState.compassState === "denied" ? "羅盤權限被拒，改用文字方位。"
-          : "這台裝置沒有羅盤資料，改用文字方位。");
+      : "目標在" + navOctant(bearing) + "方，箭頭北朝上，請對照機場指標。" +
+        (navState.compassState === "starting" ? "（羅盤啟動中…）"
+          : navState.compassState === "denied" ? "（羅盤權限被拒）"
+          : "（這台裝置沒有羅盤資料）");
   }
   navEl("nav-dir").textContent = dirText;
-  navEl("nav-pos-src").textContent = "目前位置：" + pos.label +
-    (pos.source === "gps" && pos.accuracy ? " ±" + Math.round(pos.accuracy) + "m" : "") +
+  navEl("nav-pos-src").textContent = "目前位置：" + effPos.label +
+    (effPos.source === "gps" && effPos.accuracy ? " ±" + Math.round(effPos.accuracy) + "m" : "") +
     "（" + navState.curTerm + "・" + navState.curFloor + "）";
   var warns = [];
   if(shop.region === "出發區" && pos.source !== "gate")
     warns.push("店家在出發管制區內，要先過安檢與證照查驗。");
   else if(shop.region === "出發區" && pos.region === "抵達區")
     warns.push("店家在出發管制區內，你錨定的是抵達區登機門，要先過安檢與證照查驗。");
-  if(pos.source === "gps" && pos.accuracy > 80)
+  if(!gpsLive && pos.source === "gps" && pos.accuracy > 80)
     warns.push("室內定位不準（±" + Math.round(pos.accuracy) + "m），建議選最近登機門。");
   if(coarse && navState.heading != null)
     warns.push("羅盤受干擾，手機畫 8 字校準；箭頭先以粗方向顯示。");
@@ -5915,6 +6017,8 @@ function navRenderMain(){
 }
 function navSelectAnchor(pt){
   navStopWatch();
+  navState.gpsSetup = false;
+  navState.dispDist = null; navState.shownDist = null; navState.distSource = "";
   navEl("nav-gps-status").textContent = "";
   navEl("nav-gps-btn").setAttribute("aria-pressed", "false");
   navState.pos = {lat: pt.lat, lng: pt.lng,
@@ -5932,6 +6036,8 @@ function navReanchor(term){
   navStopCam(); navStopWatch(); navStopCompass();
   navState.pos = null; navState.floorDone = false;
   navState.heading = null; navState.compassState = ""; navState.lastWarn = null;
+  navState.gpsSetup = false; navState.relIdx = null;
+  navState.dispDist = null; navState.shownDist = null; navState.distSource = "";
   if(term){ navState.curTerm = term; navState.curFloor = null; }
   navEl("nav-main").hidden = true;
   navEl("nav-setup").hidden = false;
@@ -5947,7 +6053,9 @@ function openShopNav(info, btn){
       lat: null, lng: null, terminal: locTerm, floor: locFloor || "", region: ""},
     curTerm: locTerm, curFloor: null, pos: null, floorDone: false,
     heading: null, compassAcc: null, compassState: "", orientOn: false,
-    watchId: null, camStream: null, arrowDeg: 0, lastWarn: null, returnFocus: btn || null};
+    watchId: null, camStream: null, arrowDeg: 0, lastWarn: null, returnFocus: btn || null,
+    gpsPos: null, gpsState: "", gpsSetup: false,
+    dispDist: null, shownDist: null, distSource: "", relIdx: null};
   navEl("nav-title").textContent = "導航去 " + info.name;
   navEl("nav-meta").textContent = info.loc + (info.hours ? "・營業時間 " + info.hours : "");
   navEl("nav-gate-search").value = "";
@@ -6042,8 +6150,8 @@ function closeShopNav(){
   });
   navEl("nav-gps-btn").addEventListener("click", function(){
     if(!navState) return;
-    if(navState.watchId != null){ /* 再點一次停止 GPS */
-      navStopWatch();
+    if(navState.watchId != null && navState.gpsSetup){ /* 再點一次停止 GPS */
+      navStopWatch(); navState.gpsSetup = false;
       if(navState.pos && navState.pos.source === "gps") navState.pos = null;
       navEl("nav-gps-status").textContent = "已停止 GPS 定位。";
       navEl("nav-gps-btn").setAttribute("aria-pressed", "false");
@@ -6056,29 +6164,15 @@ function closeShopNav(){
     }
     navEl("nav-gps-status").textContent = "GPS 定位中…";
     navEl("nav-gps-btn").setAttribute("aria-pressed", "true");
-    navState.watchId = navigator.geolocation.watchPosition(function(p){
-      if(!navState) return;
-      navState.pos = {lat: p.coords.latitude, lng: p.coords.longitude,
-        source: "gps", label: "GPS 定位", accuracy: p.coords.accuracy || null,
-        terminal: navState.curTerm, floor: navState.curFloor, region: ""};
-      navEl("nav-gps-status").textContent = "GPS 已定位，精度 ±" +
-        Math.round(p.coords.accuracy || 0) + "m" +
-        (p.coords.accuracy > 80 ? "。室內定位不準，建議選最近登機門。" : "。");
-      navRenderAnchors(); navUpdateStart();
-      if(!navEl("nav-main").hidden) navRenderMain();
-    }, function(err){
-      if(!navState) return;
-      navStopWatch();
-      navEl("nav-gps-btn").setAttribute("aria-pressed", "false");
-      navEl("nav-gps-status").textContent = err && err.code === 1
-        ? "定位權限被拒，請選最近的登機門，或到設定開啟定位權限。"
-        : "GPS 定位失敗，室內訊號弱，請選最近的登機門。";
-      navUpdateStart();
-    }, {enableHighAccuracy: true, maximumAge: 5000, timeout: 20000});
+    navState.gpsSetup = true;
+    navStartGpsWatch();
   });
   navEl("nav-start").addEventListener("click", function(){
     if(!navState || !navState.pos) return;
     navStartCompass(); /* 使用者手勢觸發 iOS 羅盤權限 */
+    navState.dispDist = null; navState.shownDist = null;
+    navState.distSource = ""; navState.relIdx = null;
+    navStartGpsWatch(); /* 剩餘公尺即時更新（精度夠且在機場附近才採用） */
     navEl("nav-setup").hidden = true;
     navEl("nav-main").hidden = false;
     navEl("nav-scroll").scrollTop = 0;
@@ -6088,6 +6182,7 @@ function closeShopNav(){
     if(!navState) return;
     if(navState.targetKind === "floor"){
       navState.floorDone = true;
+      navState.dispDist = null; navState.shownDist = null;
       navState.curFloor = navState.shop.floor;
       navRenderMain();
     }else navReanchor(navState.shop.terminal);
