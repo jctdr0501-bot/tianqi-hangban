@@ -1,7 +1,7 @@
 {
-  "versionName": "1.5.0",
-  "versionCode": 24,
-  "apkUrl": "https://jctdr0501-bot.github.io/tianqi-hangban/updates/tianqi-hangban-v1.5.0.apk",
-  "sha256": "29fea061a3fbbb9d3c1603e4e59f7352f40620b2d39318351baf17eb4fad41c7",
-  "notes": "新增地震通知：台灣周邊發生規模 5 以上地震時跳一次通知（震央地點、發生時間、深度），點開看地震頁，不是常駐、是地震後資訊不是預警，預設開可關。桃機商家導航可開相機 AR，箭頭疊在相機畫面上指店家方向，第一次用會跳系統相機權限，允許才開相機、不允許就用一般箭頭導航。"
+  "apkUrl": "https://jctdr0501-bot.github.io/tianqi-hangban/updates/tianqi-hangban-v1.5.1.apk",
+  "notes": "更新提示改成開 App 就自動檢查、有新版直接跳出來，不用再去右下角小字找；按稍後之後右下角版本號會變橘色顯示有新版，點它就能下載，設定頁也可以檢查更新。另含上一版內容：地震通知（台灣周邊規模 5 以上跳一次通知，震央地點、發生時間、深度，不是常駐、是地震後資訊不是預警，預設開可關）、桃機商家導航可開相機 AR（箭頭疊在相機畫面上指店家方向，第一次用會跳系統相機權限，允許才開相機、不允許就用一般箭頭導航）。",
+  "sha256": "23723794d71ec824fca5b525914c68dc71418abea04fc2c0ddea7458bd1435f1",
+  "versionCode": 25,
+  "versionName": "1.5.1"
 }
