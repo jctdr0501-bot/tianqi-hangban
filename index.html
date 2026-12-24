@@ -382,6 +382,12 @@ footer li{margin-bottom:6px}
 .fl-map-search-btn{flex:none;min-height:48px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:10px 18px;font-size:15.5px;font-weight:900;-webkit-tap-highlight-color:transparent}
 .fl-map-clear-btn{flex:none;min-height:48px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:800;-webkit-tap-highlight-color:transparent}
 .fl-map-clear-btn[hidden]{display:none}
+.fl-lookup-title{display:block;font-size:17px;font-weight:900;line-height:1.35}
+.fl-lookup-sub{margin:5px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.fl-lookup-hint{margin-top:9px;font-size:13.5px;font-weight:800;color:var(--bad-ink)}
+.fl-lookup-hint[hidden]{display:none}
+#fl-oag-search::placeholder{font-size:14px}
+#fl-search::placeholder{font-size:13.5px}
 .fl-map-search-btn:focus-visible,.fl-map-clear-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-delay{color:#c62828;font-weight:900}
 html[data-theme="dark"] .fl-delay{color:#ff9d94}
@@ -954,7 +960,22 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <!-- ============ 航班 ============ -->
 <section class="panel" id="panel-flights" role="tabpanel" aria-labelledby="tab-flights">
   <h1>航班</h1>
-  <p class="sub">即時飛機地圖（點標題展開，搜尋航班號只顯示該班機，地圖可全球拖曳縮放）、台灣機場出發／抵達看板。登機門、行李轉盤、時間或狀態變更會標示「已變更」；點看板每列的鈴鐺可追蹤航班，安卓 App 會通知報到櫃台／登機門／行李轉盤。以航空公司與機場公告為準。</p>
+  <p class="sub">最上方「查班號」查國外端航廈／登機門／轉盤；即時飛機地圖（點標題展開，搜尋航班號只顯示該班機，地圖可全球拖曳縮放）、台灣機場出發／抵達看板。登機門、行李轉盤、時間或狀態變更會標示「已變更」；點看板每列的鈴鐺可追蹤航班，安卓 App 會通知報到櫃台／登機門／行李轉盤。以航空公司與機場公告為準。</p>
+
+  <!-- 查班號（獨立區）：查國外端航廈／登機門／轉盤＋飛機位置，與下方看板搜尋分開 -->
+  <div class="card" id="fl-lookup-card">
+    <label class="fl-lookup-title" for="fl-oag-search">查班號・國外端航廈／登機門／轉盤</label>
+    <p class="fl-lookup-sub">輸入完整班號，查國外那一端的航廈、登機門、報到櫃檯與行李轉盤，同時查飛機位置。跟下方桃園／松山看板分開，不用在看板裡找。</p>
+    <div class="fl-map-search-row" style="margin-top:10px">
+      <input class="fl-search-input" id="fl-oag-search" type="search" inputmode="search" placeholder="輸入班號，例如 MF887、CI835" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="fl-map-search-btn" id="fl-oag-search-btn" type="button">查詢</button>
+    </div>
+    <div class="fl-recent" id="fl-oag-recent" hidden></div>
+    <div class="fl-lookup-hint" id="fl-oag-search-hint" hidden aria-live="polite"></div>
+  </div>
+
+  <!-- 國外端航班卡片（OAG）：查班號送出時才查、才顯示，緊接在查班號區下方 -->
+  <div class="card oag-card" id="fl-oag-card" hidden aria-live="polite"></div>
 
   <div class="card fl-tracked" id="fl-tracked" hidden aria-label="追蹤中的航班"></div>
 
@@ -984,9 +1005,6 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
     </div>
   </div>
 
-  <!-- 國外端航班卡片（OAG）：搜尋班號送出時才查、才顯示 -->
-  <div class="card oag-card" id="fl-oag-card" hidden aria-live="polite"></div>
-
   <!-- 國外機場官方看板入口：只放查證過的官方、免登入連結，點開新分頁 -->
   <div class="card">
     <button class="forecast-btn" id="ob-toggle" type="button" aria-expanded="false" aria-controls="ob-panel" style="margin-top:0"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M4 12h24M10 19h7M10 23h12"/></svg><span class="fb-label"><span class="fb-main">國外機場官方看板</span><span class="fb-place">中國／越南／泰國機場官網整面航班</span></span><span class="fb-hint" id="ob-hint">點開看</span><span class="fb-chev" aria-hidden="true">▾</span></button>
@@ -1007,7 +1025,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
       <div class="ob-row"><span class="ob-name">廊曼 <small>DMK</small></span><a class="ob-link" href="https://donmueang.airportthai.co.th/flight" target="_blank" rel="noopener">開啟 ↗</a></div>
       <div class="ob-row"><span class="ob-name">清邁 <small>CNX</small></span><a class="ob-link" href="https://chiangmai.airportthai.co.th/flight?type=d" target="_blank" rel="noopener">開啟 ↗</a></div>
       <div class="ob-row"><span class="ob-name">普吉 <small>HKT</small></span><a class="ob-link" href="https://phuket.airportthai.co.th/flight" target="_blank" rel="noopener">開啟 ↗</a></div>
-      <p class="src" style="margin:12px 0 0">其他中國機場（北京、廣州、成都、重慶、昆明等）官方看板多在微信小程序，網頁版沒有；查單班航廈／登機門／轉盤用上方搜尋班號。</p>
+      <p class="src" style="margin:12px 0 0">其他中國機場（北京、廣州、成都、重慶、昆明等）官方看板多在微信小程序，網頁版沒有；查單班航廈／登機門／轉盤用最上方「查班號」區。</p>
     </div>
   </div>
 
@@ -1021,15 +1039,14 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
       <button class="toggle" id="fl-dir-dep" type="button" aria-pressed="true">出發</button>
       <button class="toggle" id="fl-dir-arr" type="button" aria-pressed="false">抵達</button>
     </div>
-    <label class="fl-search-label" for="fl-search">搜尋航班號或機場代碼</label>
-    <input class="fl-search-input" id="fl-search" type="search" inputmode="search" placeholder="例：CI123 或 HKG" autocomplete="off">
-    <div class="fl-recent" id="fl-recent" hidden></div>
+    <label class="fl-search-label" for="fl-search">看板內搜尋（只篩選下方看板）</label>
+    <input class="fl-search-input" id="fl-search" type="search" inputmode="search" placeholder="看板內搜尋：班號或機場代碼（桃園／松山看板）" autocomplete="off">
     <div class="src" id="fl-board-status" style="margin-top:10px">切到航班分頁時更新看板…</div>
     <div class="note warn fl-stale" id="fl-board-stale" hidden aria-live="polite"></div>
     <div id="fl-board"><div class="loading">切到航班分頁時更新看板…</div></div>
   </div>
 
-  <div class="note info"><b>國外端航班查詢</b><br>在上方搜尋班號（飛機地圖搜尋框，或點最近搜尋），會另外顯示該班出發／抵達兩端的航廈、登機門、報到櫃檯與行李轉盤（來源 OAG，未公布會明寫）。台灣端看板照舊。</div>
+  <div class="note info"><b>國外端航班查詢</b><br>在航班頁最上方「查班號」區輸入班號（或點最近搜尋），會顯示該班出發／抵達兩端的航廈、登機門、報到櫃檯與行李轉盤（來源 OAG，未公布會明寫）。下方看板搜尋只篩選桃園／松山看板，不查國外端；台灣端看板照舊。</div>
 </section>
 
 <!-- ============ 桃機 ============ -->
@@ -1163,9 +1180,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-25 01:56（台北時間）· 原型 v36</p>
-    <p class="set-version-sub">修設定頁 App 內多出「下載 APK」按鈕，App 內只留「檢查 App 更新」</p>
+    <p class="set-version">版本 2026-12-25 02:08（台北時間）· 原型 v37</p>
+    <p class="set-version-sub">航班頁最上方獨立「查班號」區，國外端資訊不用再用看板搜尋框</p>
     <ul class="changelog">
+      <li><b>v37 · 2026-12-25</b>　查班號獨立搜尋區，國外端資訊不用再用看板搜尋框：航班頁最上方新增「查班號・國外端航廈／登機門／轉盤」區，輸入班號（例如 MF887、CI835）按查詢，同時查國外端航廈／登機門／報到櫃檯／行李轉盤與飛機位置，國外端卡片就出現在查班號區正下方；最近搜尋 5 筆改顯示在查班號區，點按同樣查詢。下方看板搜尋框改標「看板內搜尋（只篩選下方看板）」，在那裡輸入班號按 Enter 只篩選桃園／松山看板、不再查國外端，兩個搜尋框各自獨立不混淆。國外機場官方看板入口維持在看板上方。</li>
       <li><b>v36 · 2026-12-25</b>　修設定頁 App 內多出「下載 APK」按鈕：在 App 裡面打開時，設定頁 Android App 那列只顯示 App 版本與右側「檢查 App 更新」按鈕，不再同時出現點了沒反應的下載按鈕；舊版 App 維持文字說明，瀏覽器打開維持「下載 APK」入口。</li>
       <li><b>v35 · 2026-12-25</b>　航班搜尋新增國外端資訊：在飛機地圖搜尋框輸入班號送出（或點最近搜尋），飛機地圖下方會多一張國外端卡片，顯示該班出發／抵達兩端的航廈、登機門、報到櫃檯與行李轉盤，還有狀態、表定／預計／實際時間（當地時間）、延誤分鐘、機型與尾號，來源 OAG；還沒公布的欄位明寫「未公布」不亂猜，多段航班會挑跟台灣有關的那段為主、其餘航段小字列出。只在你搜尋時查一次，看板自動更新不會偷查；卡片下方可按「重新查詢」，資料約 10 分鐘更新一次。表定時間以航空公司／機場公告為準，台灣端時間以看板為準。設定頁修正：在 App 裡面打開時，原本點了沒反應的「下載 APK」改成顯示目前 App 版本＋「檢查 App 更新」按鈕（舊版 App 顯示點右下角版本號檢查更新的說明）；用瀏覽器打開維持原本的下載入口。航班頁新增「國外機場官方看板」入口（看板上方，點標題展開）：中國（上海浦東／虹橋、深圳、廈門、三亞、南寧、桂林、海口）、越南（河內、峴港、富國島）、泰國（廊曼、清邁、普吉）機場官網整面航班看板，點了開新分頁到官方頁；其他中國機場官方看板多在微信小程序、網頁版沒有，查單班用搜尋班號。</li>
       <li><b>v34 · 2026-12-25</b>　桃機商家加「簡化導航＋相機 AR」：有官方地圖直達連結的據點（269 個位置）旁新增「導航」按鈕（官方地圖連結保留）。點開先選目前航廈（T1／T2／T3）與樓層，再點離你最近的登機門（也可選報到櫃檯／行李轉盤地標，或用 GPS 定位並顯示精度，精度太差會提醒改選登機門）；開始後大箭頭隨手機轉向指店家方向＋直線距離，沒羅盤或權限被拒改文字方位（東北／西南等）不假裝即時，羅盤受干擾會提示畫 8 字校準。同航廈不同樓層先指最近電梯／手扶梯，到樓按「我已到」再指店家；跨航廈先指航廈電車，到後重新選登機門；店家在出發管制區而你還沒過安檢會警告。距離 25 公尺內箭頭停下顯示「就在附近，抬頭看招牌」。相機模式把箭頭與距離疊在相機畫面上（安卓 App 需更新到 v1.5.0 才能開相機，開不了會自動退回箭頭頁說明）；關閉導航或切分頁會停相機、GPS 與羅盤。導航座標資料來源：桃園國際機場室內地圖，抓不到資料會白話提示重新整理，成功抓到會存快照供離線用並標資料日期。這是直線方向參考，不是沿走道的路線導航，請沿走道與機場指標走。</li>
@@ -1201,7 +1219,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；國外端航班（搜尋班號時顯示的航廈／登機門／報到櫃檯／行李轉盤）：OAG（經自架代理取得，資料約 10 分鐘更新一次，表定時間以航空公司／機場公告為準）；飛機位置：adsb.lol 等社群資料（多來源備援）、起訖機場：adsbdb，皆非官方，以航空公司／機場公告為準。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，共 270 家），位置以官方室內地圖為準。桃機導航座標：桃園國際機場室內地圖（資料日期見導航頁底部），箭頭為直線方向參考、非沿走道路線。世界海岸線：Natural Earth（簡化）。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-25 01:56（台北時間）· 原型 v36</div>
+  <div class="version">版本 2026-12-25 02:08（台北時間）· 原型 v37</div>
 </footer>
 </section>
 
@@ -6072,6 +6090,8 @@ function clearFlMapSearch(){
   flResetFlightView(); /* 回台灣預設框定 */
   var input = document.getElementById("fl-map-search");
   if(input) input.value = "";
+  var lookupInput = document.getElementById("fl-oag-search");
+  if(lookupInput) lookupInput.value = "";
   var clearBtn = document.getElementById("fl-map-clear-btn");
   if(clearBtn) clearBtn.hidden = true;
   if(typeof flOagHide === "function") flOagHide(); /* 國外端卡片一起收起 */
@@ -6093,9 +6113,13 @@ function searchFlMapFlight(raw){
   flResetFlightView(); /* 先回台灣框定，找到後自動置中該機／框路線 */
   var input = document.getElementById("fl-map-search");
   if(input) input.value = no;
+  var lookupInput = document.getElementById("fl-oag-search");
+  if(lookupInput) lookupInput.value = no; /* 查班號區與地圖搜尋同一次查詢，兩邊顯示同一班號 */
+  var lookupHint = document.getElementById("fl-oag-search-hint");
+  if(lookupHint){ lookupHint.hidden = true; lookupHint.textContent = ""; }
   var clearBtn = document.getElementById("fl-map-clear-btn");
   if(clearBtn) clearBtn.hidden = false;
-  if(typeof flRecentAdd === "function") flRecentAdd(no); /* 與機場看板共用最近 5 筆 */
+  if(typeof flRecentAdd === "function") flRecentAdd(no); /* 最近 5 筆顯示在查班號區與地圖搜尋 */
   if(typeof flOagQuery === "function") flOagQuery(no); /* 國外端卡片：只在搜尋送出時查一次 */
   flTimes = null;
   flFetchTimes(true);
@@ -8074,10 +8098,11 @@ function closeShopNav(){
 })();
 
 /* ---------- 最近搜尋航班號：最多 5 筆，只存這支手機（localStorage） ----------
-   機場看板搜尋與飛機地圖搜尋共用同一份紀錄（同一 key），兩邊都顯示快速點按列：
-   看板搜過的在地圖出現，反之亦然。只記航班號（如 CI123、JX32），機場代碼（HKG）不記；
+   只記「查班號」區與飛機地圖搜尋送出的航班號（同一 key），快速點按列顯示在
+   查班號區與地圖搜尋；下方看板搜尋只篩看板，不記最近搜尋、也不查國外端。
+   只記航班號（如 CI123、JX32），機場代碼（HKG）不記；
    輸入呼號（CAL123）轉回航班號（CI123）再記。 */
-var FL_RECENT_KEY = "fl-recent-flights", flRecentTimer = null;
+var FL_RECENT_KEY = "fl-recent-flights";
 function flFlightNoNorm(v){
   return flMapQueryNorm(v);
 }
@@ -8106,9 +8131,10 @@ function flRecentAdd(no){
 }
 function renderFlRecent(){
   var list = flRecentList();
-  /* 同一份紀錄渲染到看板與地圖兩個快速點按列；點按行為依所在位置不同 */
-  [["fl-recent", "board"], ["fl-map-recent", "map"]].forEach(function(pair){
-    var el = document.getElementById(pair[0]);
+  /* 同一份紀錄渲染到查班號區與地圖搜尋兩個快速點按列；點按都是同一次查詢
+     （國外端卡片＋飛機地圖，searchFlMapFlight 內含記最近搜尋） */
+  ["fl-oag-recent", "fl-map-recent"].forEach(function(id){
+    var el = document.getElementById(id);
     if(!el) return;
     if(!list.length){ el.hidden = true; el.innerHTML = ""; return; }
     el.hidden = false;
@@ -8121,16 +8147,7 @@ function renderFlRecent(){
     }).join("") + '<button class="fl-recent-clear" type="button" data-fl-recent-clear="1">清除全部</button>';
     Array.prototype.forEach.call(el.querySelectorAll("[data-fl-recent]"), function(btn){
       btn.addEventListener("click", function(){
-        var no = btn.getAttribute("data-fl-recent");
-        if(pair[1] === "map"){
-          searchFlMapFlight(no); /* 地圖：直接查該班機位置（內含記最近搜尋） */
-        }else{
-          document.getElementById("fl-search").value = no;
-          flRecentAdd(no); /* 點按查詢也算一次搜尋，移到最前 */
-          renderFlBoard();
-          if(flTabActive) fetchFlBoard(false); /* 立刻抓最新看板 */
-          flOagQuery(no, {scroll:true}); /* 國外端卡片在看板上方，捲過去看 */
-        }
+        searchFlMapFlight(btn.getAttribute("data-fl-recent"));
       });
     });
     Array.prototype.forEach.call(el.querySelectorAll("[data-fl-recent-del]"), function(btn){
@@ -8144,34 +8161,47 @@ function renderFlRecent(){
     });
   });
 }
-/* 停止輸入判定：看板上真的有這一班才記，避免記到打一半的號碼 */
-function flRecentMaybeAdd(){
-  var input = document.getElementById("fl-search");
-  var n = flFlightNoNorm(input && input.value);
-  if(!n || !flBoardData) return;
-  if(flBoardData.some(function(r){ return r.flight.toUpperCase() === n; })) flRecentAdd(n);
-}
-(function bindFlRecent(){
-  var input = document.getElementById("fl-search");
-  if(!input) return;
-  input.addEventListener("input", function(){
-    if(flRecentTimer) clearTimeout(flRecentTimer);
-    flRecentTimer = setTimeout(flRecentMaybeAdd, 1200);
-  });
-  input.addEventListener("keydown", function(e){
-    if(e.key === "Enter"){
-      e.preventDefault(); flRecentAdd(input.value); renderFlBoard(); input.blur();
-      flOagQuery(input.value, {scroll:true}); /* 送出班號才查國外端；機場代碼不查 */
+(function bindFlLookupAndBoardSearch(){
+  /* 查班號區（獨立）：送出同時查國外端卡片（OAG）與飛機地圖，沿用 searchFlMapFlight */
+  var lookup = document.getElementById("fl-oag-search");
+  var lookupBtn = document.getElementById("fl-oag-search-btn");
+  var hint = document.getElementById("fl-oag-search-hint");
+  function submitLookup(){
+    if(!lookup) return;
+    var no = flMapQueryNorm(lookup.value);
+    if(!no){
+      if(hint){ hint.textContent = "請輸入完整班號，例如 MF887、CI835"; hint.hidden = false; }
+      return;
     }
-  });
-  input.addEventListener("search", function(){ flRecentAdd(input.value); });
-  input.addEventListener("blur", flRecentMaybeAdd);
+    if(hint){ hint.hidden = true; hint.textContent = ""; }
+    lookup.value = no;
+    lookup.blur();
+    searchFlMapFlight(no);
+  }
+  if(lookupBtn) lookupBtn.addEventListener("click", submitLookup);
+  if(lookup){
+    lookup.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); submitLookup(); }
+    });
+    lookup.addEventListener("search", function(){
+      if(lookup.value.trim()) submitLookup(); /* 鍵盤搜尋鍵；按 ✕ 清空不觸發查詢 */
+    });
+  }
+  /* 看板搜尋：只篩選下方桃園／松山看板。Enter 不查國外端、不記最近搜尋，
+     與查班號區各自獨立、互不干擾（輸入即篩選的 input 監聽在看板綁定處）。 */
+  var board = document.getElementById("fl-search");
+  if(board){
+    board.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); renderFlBoard(); board.blur(); }
+    });
+    board.addEventListener("search", function(){ renderFlBoard(); });
+  }
   renderFlRecent();
 })();
 
 /* ---------- 國外端航班卡片（OAG） ----------
-   只在使用者明確搜尋班號送出時查一次（飛機地圖搜尋框、最近搜尋點按、
-   看板搜尋按 Enter）；頁面載入與看板自動刷新絕不自動查（額度 1000 次/30 天，
+   只在使用者明確搜尋班號送出時查一次（最上方查班號區、飛機地圖搜尋框、
+   最近搜尋點按；下方看板搜尋只篩看板、不觸發）；頁面載入與看板自動刷新絕不自動查（額度 1000 次/30 天，
    同班 10 分鐘內代理有快取）。搜尋機場代碼（非班號格式）不查。 */
 var flOagSeq = 0, flOagLastNo = "", flOagLastAt = 0, flOagCurrentNo = "";
 var FL_OAG_STATUS = {Scheduled:"未出發",OutGate:"已離開登機門",InAir:"飛行中",
