@@ -427,11 +427,19 @@ a.shop-loc:active{background:var(--accent-soft)}
 .shop-nav-btn{display:inline-block;vertical-align:middle;background:var(--accent);border:1.5px solid var(--accent);color:var(--accent-ink);border-radius:999px;padding:5px 16px;margin:3px 5px 0 0;font-size:14px;font-weight:900;min-height:36px;-webkit-tap-highlight-color:transparent}
 .shop-nav-btn:active{opacity:.85}
 .shop-nav-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.nav-overlay{position:fixed;left:0;right:0;top:0;bottom:0;width:100%;max-width:100vw;overflow:hidden;z-index:90;background:var(--bg);color:var(--ink)}
+/* 導航覆蓋層禁止頁面縮放（v42 補修）：viewport meta 未禁縮放、覆蓋層原本
+   touch-action 預設 auto，雙指捏合會落到瀏覽器整頁 visual-viewport pinch，
+   整個介面被放大、箭頭切一半、文字溢出右側。修法只限覆蓋層：一般/展開模式
+   只允許 pan-y（捲動照常、pinch-zoom 不在允許清單＝不縮放整頁），相機精簡
+   模式與相機區 touch-action:none，雙指手勢全交 JS 只縮放鏡頭；地圖自製
+   pinch（.pz-box）在覆蓋層外，不受影響。 */
+.nav-overlay{position:fixed;left:0;right:0;top:0;bottom:0;width:100%;max-width:100vw;overflow:hidden;z-index:90;background:var(--bg);color:var(--ink);touch-action:pan-y;overscroll-behavior:contain}
+.nav-overlay.cam-compact,.nav-overlay.cam .nav-video,.nav-cam-frame,.nav-cam-top,.nav-cam-bottom{touch-action:none}
+.nav-overlay button{touch-action:manipulation} /* 擋雙擊縮放；精簡模式祖先 none 交集仍為 none、展開模式與 pan-y 交集為 pan-y，點按不受影響 */
 .nav-overlay[hidden]{display:none}
 .nav-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .nav-video[hidden]{display:none}
-.nav-scroll{position:relative;z-index:1;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:14px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:min(720px,100%);margin:0 auto}
+.nav-scroll{position:relative;z-index:1;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding:14px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:min(720px,100%);margin:0 auto}
 .nav-head{display:flex;align-items:flex-start;gap:10px;max-width:100%}
 .nav-head-text{flex:1 1 auto;min-width:0}
 .nav-title{font-size:22px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}
@@ -495,55 +503,67 @@ html[data-font="xlarge"] .nav-dist{font-size:38px}
 .nav-act[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .nav-src{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.6;text-align:center}
 .nav-overlay.cam .nav-src{background:color-mix(in srgb,var(--surface) 60%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:10px;padding:8px 10px}
-/* 相機模式精簡版面（v41 預設）：中央淨空給相機畫面與取景框，
-   頂部小卡（目的地＋剩餘距離＋詳細＋關閉）、底部區（小箭頭＋相對方向＋辨識狀態＋按鈕）；
+/* 相機模式精簡版面（v42）：頂部只留右上關閉小按鈕，取景框上移至畫面上半部
+   （上緣約畫面高度 15%），中央淨空加大；目的地＋剩餘距離＋詳細移到
+   底部卡最上方一行，與小箭頭＋相對方向＋辨識狀態＋按鈕同一區；
    點「詳細」展開既有完整卡片（.cam-expanded），非相機模式維持完整卡片不變。 */
 .nav-cam-frame,.nav-cam-top,.nav-cam-bottom{display:none}
 .nav-overlay.cam-compact .nav-scroll{display:none}
-.nav-overlay.cam-compact .nav-cam-frame{display:block;position:absolute;left:50%;top:30%;transform:translateX(-50%);width:min(80%,360px);height:min(32%,260px);border:2.5px dashed rgba(255,255,255,.92);border-radius:18px;box-shadow:0 0 0 1.5px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(0,0,0,.25);pointer-events:none;z-index:2}
-.nav-overlay.cam-expanded .nav-cam-frame{display:block;visibility:hidden;position:absolute;left:50%;top:30%;transform:translateX(-50%);width:min(80%,360px);height:min(32%,260px);pointer-events:none;z-index:0}
+.nav-overlay.cam-compact .nav-cam-frame{display:block;position:absolute;left:50%;top:15%;transform:translateX(-50%);width:min(80%,360px);height:min(32%,260px);border:2.5px dashed rgba(255,255,255,.92);border-radius:18px;box-shadow:0 0 0 1.5px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(0,0,0,.25);pointer-events:none;z-index:2}
+.nav-overlay.cam-expanded .nav-cam-frame{display:block;visibility:hidden;position:absolute;left:50%;top:15%;transform:translateX(-50%);width:min(80%,360px);height:min(32%,260px);pointer-events:none;z-index:0}
 .nav-cam-frame-label{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);max-width:calc(100% - 16px);background:rgba(8,20,28,.72);color:#fff;font-size:14px;font-weight:800;line-height:1.4;padding:5px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav-overlay:not(.has-sign) .nav-cam-frame{display:none}
-.nav-overlay.cam-compact .nav-cam-top{display:flex;align-items:stretch;gap:8px;position:absolute;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:3;max-width:696px;margin:0 auto}
-.nav-cam-detail-btn{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:8px 12px;color:var(--ink);font:inherit;-webkit-tap-highlight-color:transparent}
-.nav-cam-top-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
-.nav-cam-target{min-width:0;font-size:16.5px;font-weight:900;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav-cam-dist{font-size:15.5px;font-weight:900;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.3}
+.nav-overlay.cam-compact .nav-cam-top{display:flex;justify-content:flex-end;position:absolute;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:3;max-width:696px;margin:0 auto;pointer-events:none}
+.nav-overlay.cam-compact .nav-cam-top .nav-cam-close{pointer-events:auto}
+.nav-cam-headline{display:flex;align-items:center;gap:8px;min-width:0;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.nav-cam-target{flex:1 1 auto;min-width:0;font-size:16.5px;font-weight:900;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-cam-dist{flex:none;font-size:15.5px;font-weight:900;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.3}
 .nav-cam-dist small{font-size:12.5px;font-weight:800}
-.nav-cam-more{flex:none;font-size:13px;font-weight:900;color:var(--ink);background:color-mix(in srgb,var(--surface2) 88%,transparent);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
-.nav-cam-close{flex:none;min-height:48px;padding:8px 16px;border-radius:14px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--surface2) 90%,transparent);color:var(--ink);font-size:15.5px;font-weight:900;-webkit-tap-highlight-color:transparent}
-.nav-overlay.cam-compact .nav-cam-bottom{display:block;position:absolute;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:3;max-width:696px;margin:0 auto;background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
-.nav-cam-bottom-row{display:flex;align-items:center;gap:12px;min-width:0}
-.nav-cam-arrow-wrap{position:relative;flex:none;width:96px;height:96px;border-radius:50%;background:color-mix(in srgb,var(--surface) 55%,transparent);border:1.5px solid var(--line)}
+.nav-cam-detail-btn{flex:none;min-height:32px;font-size:13px;font-weight:900;color:var(--ink);background:color-mix(in srgb,var(--surface2) 88%,transparent);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.nav-cam-close{flex:none;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--surface2) 90%,transparent);color:var(--ink);font-size:14.5px;font-weight:900;-webkit-tap-highlight-color:transparent}
+.nav-overlay.cam-compact .nav-cam-bottom{display:block;position:absolute;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:3;max-width:696px;margin:0 auto;background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:8px 12px}
+.nav-cam-bottom-row{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%}
+/* 箭頭圓圈可縮：寬取列寬比例並設上限，特大字體 zoom 讓版面寬變窄時
+   圓圈跟著縮，完整不被切；svg 用百分比跟著縮 */
+.nav-cam-arrow-wrap{position:relative;flex:0 1 auto;width:min(72px,22%);aspect-ratio:1/1;border-radius:50%;background:color-mix(in srgb,var(--surface) 55%,transparent);border:1.5px solid var(--line)}
 .nav-cam-arrow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .18s linear}
-.nav-cam-arrow svg{width:58px;height:58px;display:block}
+.nav-cam-arrow .nav-arrow-bob{display:flex;align-items:center;justify-content:center;width:62%;height:62%}
+.nav-cam-arrow svg{width:100%;height:100%;display:block}
 .nav-cam-arrow-wrap.arrived .nav-cam-arrow{display:none}
-.nav-cam-arrived{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:13.5px;font-weight:900;line-height:1.45}
+.nav-cam-arrived{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:12.5px;font-weight:900;line-height:1.45}
 .nav-cam-arrow-wrap.arrived .nav-cam-arrived{display:flex}
 @media (prefers-reduced-motion:reduce){.nav-cam-arrow{transition:none}}
 .nav-cam-bottom-text{flex:1 1 auto;min-width:0}
-.nav-cam-dir{font-size:16px;font-weight:900;line-height:1.45;overflow-wrap:anywhere}
-.nav-sign-status{display:block;width:100%;text-align:left;margin-top:7px;background:rgba(8,20,28,.78);color:#fff;border:0;border-radius:10px;padding:7px 11px;font:inherit;font-size:13.5px;font-weight:800;line-height:1.45;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+/* 相對方向不換行、不裁切：放不下由 navFitCamDir 縮字（overflow:hidden 只供量測 scrollWidth） */
+.nav-cam-dir{font-size:16px;font-weight:900;line-height:1.45;white-space:nowrap;overflow:hidden;max-width:100%}
+.nav-sign-status{display:block;width:100%;text-align:left;margin-top:7px;background:rgba(8,20,28,.78);color:#fff;border:0;border-radius:10px;padding:5px 11px;font:inherit;font-size:13.5px;font-weight:800;line-height:1.45;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
 .nav-sign-status[hidden]{display:none}
 .nav-sign-status .nav-sign-status-mini{display:none}
 .nav-sign-status.collapsed{width:auto}
 .nav-sign-status.collapsed .nav-sign-status-text{display:none}
 .nav-sign-status.collapsed .nav-sign-status-mini{display:inline}
 .nav-sign-status-full{margin-top:12px}
-.nav-cam-actions{display:flex;gap:9px;margin-top:10px}
-.nav-cam-actions .nav-act{min-height:52px}
+.nav-cam-zoom{display:flex;align-items:center;gap:9px;margin-top:7px;min-width:0}
+.nav-cam-zoom[hidden]{display:none}
+.nav-cam-zoom-btn{flex:none;width:48px;min-height:38px;border:1.5px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface2) 88%,transparent);color:var(--ink);font-size:19px;font-weight:900;line-height:1;-webkit-tap-highlight-color:transparent}
+.nav-cam-zoom-btn[disabled]{opacity:.4}
+.nav-cam-zoom-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav-cam-zoom-label{flex:1 1 auto;min-width:0;text-align:center;font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.nav-cam-zoom-msg{margin-top:4px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.4}
+.nav-cam-zoom-msg[hidden]{display:none}
+.nav-cam-actions{display:flex;gap:9px;margin-top:8px}
+.nav-cam-actions .nav-act{min-height:44px}
 .nav-cam-stage{width:100%;margin-top:10px}
 .nav-cam-compact-btn{flex:none;min-height:48px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:900;-webkit-tap-highlight-color:transparent}
 .nav-cam-compact-btn[hidden]{display:none}
 .nav-cam-detail-btn:focus-visible,.nav-cam-close:focus-visible,.nav-sign-status:focus-visible,.nav-cam-compact-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (max-width:380px){.nav-cam-close-text{display:none}.nav-cam-close{padding:8px 13px}}
+@media (max-width:380px){.nav-cam-close{padding:6px 12px}.nav-cam-target{font-size:15.5px}.nav-cam-dist{font-size:14.5px}.nav-cam-detail-btn{padding:5px 10px}}
 html[data-font="xlarge"] .nav-cam-bottom{padding:7px 10px}
-html[data-font="xlarge"] .nav-cam-arrow-wrap{width:78px;height:78px}
-html[data-font="xlarge"] .nav-cam-arrow svg{width:46px;height:46px}
+html[data-font="xlarge"] .nav-cam-arrow-wrap{width:min(64px,20%)}
 html[data-font="xlarge"] .nav-cam-dir{font-size:15px}
 html[data-font="xlarge"] .nav-sign-status{font-size:13px;padding:5px 10px}
-html[data-font="xlarge"] .nav-cam-detail-btn,html[data-font="xlarge"] .nav-cam-close{padding:7px 10px}
-html[data-font="xlarge"] .nav-cam-actions .nav-act{min-height:48px;font-size:14.5px;padding:7px 6px}
+html[data-font="xlarge"] .nav-cam-detail-btn{padding:4px 9px;min-height:32px}html[data-font="xlarge"] .nav-cam-close{padding:5px 11px;min-height:42px}
+html[data-font="xlarge"] .nav-cam-actions .nav-act{min-height:44px;font-size:14.5px;padding:7px 6px}
 html[data-font="xlarge"] .nav-cam-target{font-size:15px}
 html[data-font="xlarge"] .nav-cam-dist{font-size:14.5px}
 .nav-sign-prompt{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:12px;padding:11px 14px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent);font-size:15.5px;font-weight:800;line-height:1.5;max-width:100%}
@@ -1164,9 +1184,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-25 03:04（台北時間）· 原型 v41</p>
-    <p class="set-version-sub">桃機店家多據點標籤區分＋相機精簡版面中央淨空＋招牌辨識即時狀態（需 App v1.7.0）</p>
+    <p class="set-version">版本 2026-12-25 03:23（台北時間）· 原型 v42</p>
+    <p class="set-version-sub">招牌辨識狀態分清未回應／0字／失敗原因＋相機模式目的地移到底部、取景框上移淨空加大（失敗原因需 App v1.7.1）</p>
     <ul class="changelog">
+      <li><b>v42 · 2026-12-25</b>　招牌辨識狀態分清三種情況，不再一直顯示「辨識中」讓人猜：送了畫面 3 秒辨識引擎都沒回應，會寫「辨識引擎未回應（已送 N 幀），請更新 App 或重開相機」；引擎有回應但沒認到字，寫「辨識到 0 個字，把招牌放大、放正、拿穩」；辨識失敗寫白話原因（畫面解碼失敗／辨識引擎初始化失敗／辨識引擎出錯／辨識逾時／辨識未啟動，附錯誤碼），需配合 App v1.7.1（舊版 App 辨識照常、只是失敗原因分不清）。相機畫面還沒準備好、擷取畫面失敗也會直接顯示，不再默默跳過。辨識擷幀改交替取景框裁切與全畫面，解析度與畫質提高，招牌沒完全對準框也比較認得到。相機模式目的地與剩餘距離移到下方底部卡最上方一行（詳細鈕也在底部卡內），頂部只留右上關閉小按鈕，取景框上移至畫面上半部（上緣約畫面高度 15%），中央淨空加大、看路認招牌更清楚；非相機完整卡與展開模式不變。相機模式雙指捏合改為只縮放鏡頭（裝置支援時底部卡有－／＋鈕與倍率顯示、不支援不顯示），不再把整個導航介面放大；特大字體時底部卡箭頭與相對方向文字自動縮小、不溢出。</li>
       <li><b>v41 · 2026-12-25</b>　桃機店家多據點標籤加最近登機門／櫃檯區分，全面排查 270 家：例如 Bistro:D 兩間分「T1・3F・出發區・A6附近」與「・B4附近」，7-11 兩間分「3號報到櫃檯附近」與「10號報到櫃檯附近」；同地標仍分不出來的加距離（如「A7附近約13m」與「約90m」），沒有座標分不出來的標據點編號（如哺乳室、拉麵販賣機），座標幾乎相同的真重複合併顯示數量，不再看到兩列一模一樣。點「導航」後標題也帶區分（如「導航去 Bistro:D 畢卓樂地餐廳（A6附近）」）。相機模式改精簡版面、中央淨空看路認招牌：預設只留頂部小卡（目的地＋剩餘公尺＋關閉）與底部區（小箭頭＋相對方向＋辨識狀態＋按鈕），中央放取景框提示「把登機門／店名招牌放進框內」，點「詳細」才展開完整卡片（步長、說明、隱私小字都在裡面），再點「收回精簡」回來；非相機模式維持完整卡片。招牌辨識即時顯示看到什麼：狀態列會寫「招牌辨識中…」「看到登機門 D11，確認中…」「看到文字，但不是登機門或店名」等，可點收合；辨識擷幀改裁切取景框區域，招牌字占比放大；門號辨識容忍空格與常見誤認（D 11、D1I 都認得 D11，連續兩幀一致才更新起點，店名含門號字樣不會誤認）。修相機模式「關閉相機」按鈕白字配淺底看不見，改深底白字、兩顆按鈕都清楚。</li>
       <li><b>v40 · 2026-12-25</b>　桃機導航加招牌辨識自動錨定＋步數推算（需 App 更新到 v1.7.0）：相機模式開著走路，鏡頭掃到登機門招牌（例如 A5）會自動把起點更新成那個登機門，剩餘公尺和箭頭跟著重算，畫面跳「已更新起點：登機門 A5」，認錯按「不是這裡」就復原；掃到商店招牌會先問「看到○○店，你在這裡嗎？」，按「是這裡」才更新起點。招牌辨識在手機本機進行，畫面不上傳。兩個招牌之間靠手機步數感測器推算剩餘距離（畫面標「步數估算（已走 X 步）」），經過登機門招牌或 GPS 精度夠時自動校正；步長可在導航畫面選 0.6／0.7／0.8 公尺，會記住。關閉導航、切分頁或關螢幕，辨識、步數、GPS 與羅盤都會停，省電。iPhone 與網頁版沒有招牌辨識和步數推算，維持手動選登機門更新起點。</li>
       <li><b>v39 · 2026-12-25</b>　修桃機導航版面與方向顯示：相機 AR 導航畫面右側被切掉修好（導航面板寬度鎖在螢幕內，字體放大也不溢出，標題與按鈕完整顯示）；起點選擇登機門格子小字（T1・3F・出發區）不再被擠成兩行，整格同高整齊。相機模式導航卡片改半透明（約六成不透明＋輕微模糊），看得到相機背景，文字與按鈕保持清楚；一般箭頭模式維持實底。拿掉箭頭圓圈裡的北字標記，方向改人話相對方位：目標在你的正前方／右前方／右邊／右後方／正後方／左後方／左邊／左前方，隨手機轉向即時更新，絕對方位併在括號裡（例如「目標在你的右前方（西南方）」）；沒羅盤或權限被拒時改顯示「目標在西南方，箭頭北朝上，請對照機場指標」，不假裝知道你面朝哪。箭頭沿指的方向輕輕前後移動，比較好懂方向。距離改「剩餘約 X 公尺」：GPS 精度夠且在機場附近時即時更新（小字標依 GPS 更新），精度不夠或不在機場附近維持登機門錨定估算（經過新登機門重新選位置可更新）；關閉導航或切分頁會停止定位。</li>
@@ -1207,7 +1228,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；國外端航班（搜尋班號時顯示的航廈／登機門／報到櫃檯／行李轉盤）：OAG（經自架代理取得，資料約 10 分鐘更新一次，表定時間以航空公司／機場公告為準）。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，共 270 家），位置以官方室內地圖為準。桃機導航座標：桃園國際機場室內地圖（資料日期見導航頁底部），箭頭為直線方向參考、非沿走道路線。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-25 03:04（台北時間）· 原型 v41</div>
+  <div class="version">版本 2026-12-25 03:23（台北時間）· 原型 v42</div>
 </footer>
 </section>
 
@@ -1220,16 +1241,14 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
     <video class="nav-video" id="nav-video" playsinline muted hidden></video>
     <div class="nav-cam-frame" id="nav-cam-frame" aria-hidden="true"><span class="nav-cam-frame-label">把登機門／店名招牌放進框內</span></div>
     <div class="nav-cam-top" id="nav-cam-top">
-      <button class="nav-cam-detail-btn" id="nav-cam-detail-btn" type="button" aria-expanded="false" aria-label="展開導航詳細資訊">
-        <span class="nav-cam-top-text">
-          <span class="nav-cam-target" id="nav-cam-target"></span>
-          <span class="nav-cam-dist" id="nav-cam-dist"></span>
-        </span>
-        <span class="nav-cam-more">詳細</span>
-      </button>
-      <button class="nav-cam-close" id="nav-cam-close" type="button" aria-label="關閉導航"><span class="nav-cam-close-text">關閉 </span>✕</button>
+      <button class="nav-cam-close" id="nav-cam-close" type="button" aria-label="關閉導航">關閉 ✕</button>
     </div>
     <div class="nav-cam-bottom" id="nav-cam-bottom">
+      <div class="nav-cam-headline">
+        <span class="nav-cam-target" id="nav-cam-target"></span>
+        <span class="nav-cam-dist" id="nav-cam-dist"></span>
+        <button class="nav-cam-detail-btn" id="nav-cam-detail-btn" type="button" aria-expanded="false" aria-label="展開導航詳細資訊">詳細</button>
+      </div>
       <div class="nav-cam-bottom-row">
         <div class="nav-cam-arrow-wrap" id="nav-cam-arrow-wrap">
           <div class="nav-cam-arrow" id="nav-cam-arrow" aria-hidden="true"><span class="nav-arrow-bob"><svg viewBox="0 0 100 100"><path d="M50 4 L78 62 L57 52 L57 94 L43 94 L43 52 L22 62 Z" fill="var(--accent)"/></svg></span></div>
@@ -1242,6 +1261,12 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
       <button class="nav-sign-status" id="nav-sign-status" type="button" hidden aria-expanded="true" aria-label="招牌辨識狀態，點按收合">
         <span class="nav-sign-status-text" id="nav-sign-status-text"></span><span class="nav-sign-status-mini">招牌辨識 ▸</span>
       </button>
+      <div class="nav-cam-zoom" id="nav-cam-zoom" hidden>
+        <button class="nav-cam-zoom-btn" id="nav-cam-zoom-out" type="button" aria-label="鏡頭縮小">－</button>
+        <span class="nav-cam-zoom-label" id="nav-cam-zoom-label">鏡頭 1.0×</span>
+        <button class="nav-cam-zoom-btn" id="nav-cam-zoom-in" type="button" aria-label="鏡頭放大">＋</button>
+      </div>
+      <div class="nav-cam-zoom-msg" id="nav-cam-zoom-msg" hidden aria-live="polite"></div>
       <div id="nav-cam-prompt-slot"></div>
       <button class="nav-act primary nav-cam-stage" id="nav-cam-stage-btn" type="button" hidden></button>
       <div class="nav-cam-actions">
@@ -5943,6 +5968,114 @@ function navSignCropRect(frame, video, videoW, videoH){
   if(sw < 10 || sh < 10) return null;
   return {sx: sx, sy: sy, sw: sw, sh: sh};
 }
+/* ---------- 相機鏡頭 zoom（v42 補修，純函數＋控制器，不碰 DOM） ----------
+   雙指捏合只改 video track 的 zoom constraint，不改 video 元素尺寸、
+   不改版面；OCR 裁切以 video 元素 rect＋videoWidth/Height cover 換算，
+   zoom 只改畫面內容，裁切 rect 在 zoom 前後一致。
+   track 無 zoom capability（或 min>=max）＝不支援：不顯示按鈕、不假裝。
+   applyConstraints 失敗（同步 throw 或 Promise reject）不打斷導航：
+   回退到上次成功倍率，經 onFail 讓 UI 小字提示；連續捏合以 inFlight＋
+   pending 合併，只送最新值，不疊一堆 constraint 請求。 */
+/* CAMZOOM-BEGIN */
+function navCamZoomCap(track){
+  try{
+    if(!track || typeof track.getCapabilities !== "function") return null;
+    var caps = track.getCapabilities();
+    var z = caps && caps.zoom;
+    if(!z || typeof z !== "object") return null;
+    var min = Number(z.min), max = Number(z.max), step = Number(z.step);
+    if(!isFinite(min) || !isFinite(max) || min <= 0 || max <= min) return null;
+    return {min: min, max: max, step: (isFinite(step) && step > 0) ? step : 0};
+  }catch(e){ return null; }
+}
+function navCamZoomClampSnap(value, cap){
+  if(!cap) return null;
+  var v = Number(value);
+  if(!isFinite(v)) v = cap.min;
+  v = Math.min(cap.max, Math.max(cap.min, v));
+  if(cap.step > 0){
+    v = cap.min + Math.round((v - cap.min) / cap.step) * cap.step;
+    v = Math.min(cap.max, Math.max(cap.min, v));
+  }
+  return Math.round(v * 10000) / 10000; /* 去浮點尾巴，applyConstraints 參數乾淨 */
+}
+function navCamZoomPinchValue(startZoom, startDist, dist, cap){
+  if(!cap || !(startDist > 0) || !(dist > 0)) return null;
+  return navCamZoomClampSnap(startZoom * dist / startDist, cap);
+}
+function navCamZoomButtonValue(current, cap, dir){
+  if(!cap) return null;
+  var cur = navCamZoomClampSnap(current, cap);
+  var v = navCamZoomClampSnap(dir > 0 ? cur * 1.3 : cur / 1.3, cap);
+  if(v === cur && cap.step > 0) /* step 大時 1.3 倍被 snap 回原值：至少進一格 */
+    v = navCamZoomClampSnap(cur + (dir > 0 ? cap.step : -cap.step), cap);
+  return v;
+}
+function navCreateCamZoomCtl(track, hooks){
+  hooks = hooks || {};
+  var cap = navCamZoomCap(track);
+  var initial = null;
+  if(cap){
+    var settingsZoom = null;
+    try{
+      var st = (track && typeof track.getSettings === "function")
+        ? track.getSettings() : null;
+      if(st && isFinite(Number(st.zoom))) settingsZoom = Number(st.zoom);
+    }catch(e){}
+    /* 無 settings 時以 1x 為起點夾限（min 可能是 0.5 超廣角，預設不是 min） */
+    initial = navCamZoomClampSnap(settingsZoom != null ? settingsZoom : 1, cap);
+  }
+  var value = initial, applied = initial, inFlight = false, pending = null;
+  function emit(){ if(hooks.onChange) hooks.onChange(value, !!cap); }
+  function doApply(v){
+    inFlight = true;
+    var done = function(ok){
+      inFlight = false;
+      if(ok){
+        applied = v;
+        if(pending != null && pending !== v){
+          var p = pending; pending = null; doApply(p); return;
+        }
+        pending = null; emit();
+      }else{
+        pending = null;
+        value = applied; /* 回退顯示，不假裝已縮放 */
+        emit();
+        if(hooks.onFail) hooks.onFail(v);
+      }
+    };
+    try{
+      var r = track.applyConstraints({advanced: [{zoom: v}]});
+      if(r && typeof r.then === "function")
+        r.then(function(){ done(true); }, function(){ done(false); });
+      else done(true);
+    }catch(e){ done(false); }
+  }
+  return {
+    supported: !!cap,
+    cap: cap,
+    value: function(){ return value; },
+    set: function(v){
+      if(!cap) return false;
+      var next = navCamZoomClampSnap(v, cap);
+      if(next === value && !inFlight){ emit(); return true; }
+      value = next; emit();
+      if(inFlight){ pending = next; return true; }
+      doApply(next);
+      return true;
+    },
+    step: function(dir){
+      if(!cap) return false;
+      return this.set(navCamZoomButtonValue(value, cap, dir));
+    },
+    pinch: function(startZoom, startDist, dist){
+      if(!cap) return false;
+      var v = navCamZoomPinchValue(startZoom, startDist, dist, cap);
+      return v == null ? false : this.set(v);
+    }
+  };
+}
+/* CAMZOOM-END */
 function navStepNewState(){ return {lastSteps: null, dx: 0, dy: 0, walked: 0}; }
 function navStepAdvance(st, totalSteps, headingDeg, strideM){
   var total = Math.floor(Number(totalSteps));
@@ -6182,6 +6315,7 @@ function navStopCam(){
     navState.camStream.getTracks().forEach(function(t){ t.stop(); });
     navState.camStream = null;
   }
+  navResetCamZoomUi(); /* 關相機重置倍率顯示，下次開相機重新讀 capability */
   var v = navEl("nav-video");
   v.srcObject = null; v.hidden = true;
   navState.camExpanded = false;
@@ -6254,11 +6388,15 @@ function navStopCompass(){
   }
 }
 /* ---------- App bridge：招牌辨識（ML Kit 本機）＋步數感測 ----------
-   規格（App v1.7.0）：AndroidBridge.startSignScan/stopSignScan/
+   規格（App v1.7.1）：AndroidBridge.startSignScan/stopSignScan/
    recognizeSignFrame(base64Jpeg)、startStepSensor/stopStepSensor；
-   原生回呼 window.__signOcrTexts([文字行])、window.__stepEvent(累計步數)。
-   無 bridge（iPhone/瀏覽器）或舊版 App 無這些方法：不顯示辨識/步長 UI、
-   不報錯，維持既有錨定/GPS 邏輯（呼叫前一律 typeof 檢查）。 */
+   原生回呼 window.__signOcrResult({status:"ok_text"|"ok_empty"|"error",
+   texts:[文字行],code:"錯誤碼或空字串",message:"原生訊息",w,h,ms}) 為主，
+   舊回呼 window.__signOcrTexts([文字行]) App 仍會呼叫相容舊頁面：
+   本頁僅在最近 1 秒內沒收到 __signOcrResult 時才走舊邏輯，避免重複觸發錨定，
+   舊 App v1.7.0 配本頁辨識照常（只是失敗原因分不清）。另有
+   window.__stepEvent(累計步數)。無 bridge（iPhone/瀏覽器）或舊版 App 無這些
+   方法：不顯示辨識/步長 UI、不報錯，維持既有錨定/GPS 邏輯（呼叫前 typeof 檢查）。 */
 function navBridge(){ try{ return window.AndroidBridge || null; }catch(e){ return null; } }
 function navHasSign(){
   var b = navBridge();
@@ -6281,6 +6419,14 @@ function navLoadStride(){
 }
 /* 招牌辨識即時狀態列：只在 App bridge 存在且相機模式顯示（精簡底部區與展開卡片各一份，同步更新），
    可點收合；文字更新節流 400ms 避免閃爍，同文案不重寫。 */
+/* 招牌辨識診斷計數：送幀/回呼時間用來分清「引擎未回應 / 辨識到 0 字 / 失敗原因」，
+   不再全部顯示 idle 讓人猜。開始與停止掃描都重置。 */
+var navSignDiag = {sentCount: 0, firstSentAt: 0, lastSentAt: 0,
+  lastCallbackAt: 0, lastResultAt: 0, useFullFrame: false, videoBadSince: 0};
+function navResetSignDiag(){
+  navSignDiag = {sentCount: 0, firstSentAt: 0, lastSentAt: 0,
+    lastCallbackAt: 0, lastResultAt: 0, useFullFrame: false, videoBadSince: 0};
+}
 var navSignStatusLastAt = 0, navSignStatusTimer = null, navSignStatusPending = null;
 var navSignStatusShown = "", navSignStatusCollapsed = false;
 function navSignStatusEls(){
@@ -6325,6 +6471,30 @@ function navSetSignStatus(text, force){
     }
   }, wait);
 }
+function navSetSignDiagStatus(text){
+  /* 診斷文案即時顯示（不等 400ms 節流），同文案不重寫避免版面重算 */
+  if(text !== navSignStatusShown) navSetSignStatus(text, true);
+}
+function navSignDiagCheck(now){
+  /* 逾時檢查搭既有 700ms 擷幀 interval，不另開 timer：
+     已送幀、且距上次回呼（從沒回呼則距第一幀）超過 3 秒 → 引擎未回應 */
+  now = now || Date.now();
+  if(!navSignDiag.sentCount) return false;
+  var base = navSignDiag.lastCallbackAt || navSignDiag.firstSentAt;
+  if(base && now - base > 3000){
+    navSetSignDiagStatus("辨識引擎未回應（已送 " + navSignDiag.sentCount +
+      " 幀），請更新 App 或重開相機");
+    return true;
+  }
+  return false;
+}
+var NAV_SIGN_ERROR_TEXT = {
+  decode_error: "畫面解碼失敗",
+  init_error: "辨識引擎初始化失敗",
+  process_error: "辨識引擎出錯",
+  timeout: "辨識逾時",
+  inactive: "辨識未啟動"
+};
 /* 相機精簡/展開版面切換：精簡預設（中央淨空），展開顯示既有完整卡片。
    招牌確認提示在兩種版面都要看得到，隨版面搬移（精簡放底部區，展開/非相機回卡片內）。 */
 function navPlaceSignPrompt(){
@@ -6338,23 +6508,31 @@ function navPlaceSignPrompt(){
   }
 }
 function navLayoutCamFrame(){
-  /* 取景框置於頂/底區之間的淨空區中央，高度不超過淨空區，避免被底部區蓋住；
-     展開模式保留精簡時的框位置（隱藏但 OCR 裁切仍對準同一區）。 */
+  /* 取景框上移至畫面上半部：上緣約畫面高度 15%（頂部只留關閉鈕空間，
+     不置於淨空區正中央偏下），框高不超過到底部卡上緣的可用高度，
+     底部箭頭區不擋框；展開模式保留精簡時的框位置（隱藏但 OCR 裁切仍對準同一區，
+     裁切以 getBoundingClientRect 換算，自動跟隨新框位置）。 */
   var overlay = navEl("nav-overlay");
   if(!overlay.classList.contains("cam-compact")) return;
-  var top = navEl("nav-cam-top").getBoundingClientRect();
-  var bottom = navEl("nav-cam-bottom").getBoundingClientRect();
-  var clearTop = top.bottom + 12, clearBottom = bottom.top - 12;
-  var clearH = clearBottom - clearTop;
-  if(clearH < 60) return;
-  var frameH = Math.min(260, clearH * 0.86);
+  var oRect = overlay.getBoundingClientRect();
+  if(oRect.height < 200) return;
+  var closeBottom = navEl("nav-cam-close").getBoundingClientRect().bottom;
+  var bottomTop = navEl("nav-cam-bottom").getBoundingClientRect().top;
+  var frameTop = oRect.top + oRect.height * 0.15;
+  if(frameTop < closeBottom + 10) frameTop = closeBottom + 10; /* 安全區大時不壓關閉鈕 */
+  var availH = bottomTop - 12 - frameTop;
+  if(availH < 60) return;
+  var frameH = Math.min(260, oRect.height * 0.32, availH);
   var frame = navEl("nav-cam-frame");
   /* getBoundingClientRect 是視覺座標，style 用版面座標：以 overlay 寬度比換算 zoom */
-  var zoom = overlay.getBoundingClientRect().width / overlay.offsetWidth || 1;
-  frame.style.top = ((clearTop + (clearH - frameH) / 2) / zoom) + "px";
+  var zoom = oRect.width / overlay.offsetWidth || 1;
+  frame.style.top = ((frameTop - oRect.top) / zoom) + "px";
   frame.style.height = (frameH / zoom) + "px";
 }
-window.addEventListener("resize", navLayoutCamFrame);
+window.addEventListener("resize", function(){
+  navLayoutCamFrame();
+  if(typeof navFitCamDir === "function") navFitCamDir();
+});
 function navSetCamLayout(expanded){
   var overlay = navEl("nav-overlay");
   if(navState) navState.camExpanded = !!expanded;
@@ -6365,7 +6543,78 @@ function navSetCamLayout(expanded){
   navPlaceSignPrompt();
   navRefreshSignStatusUi();
   navLayoutCamFrame();
+  navFitCamDir();
   if(expanded) navEl("nav-scroll").scrollTop = 0;
+}
+/* 鏡頭 zoom UI：支援才顯示底部卡－／＋列（不擋取景框），不支援整列隱藏
+   不假裝；關相機/重開導航重置倍率顯示。applyConstraints 失敗只小字提示。 */
+var navCamZoomCtl = null, navPinch = null, navSuppressClickUntil = 0;
+function navClearCamZoomMsg(){
+  var m = navEl("nav-cam-zoom-msg");
+  if(m){ m.hidden = true; m.textContent = ""; }
+}
+function navRefreshCamZoomUi(){
+  var bar = navEl("nav-cam-zoom");
+  if(!bar) return;
+  var show = !!(navState && navState.camStream && navCamZoomCtl &&
+    navCamZoomCtl.supported);
+  bar.hidden = !show;
+  if(show){
+    var v = navCamZoomCtl.value(), cap = navCamZoomCtl.cap;
+    navEl("nav-cam-zoom-label").textContent =
+      "鏡頭 " + (Math.round(v * 10) / 10).toFixed(1) + "×";
+    navEl("nav-cam-zoom-out").disabled = v <= cap.min + 1e-9;
+    navEl("nav-cam-zoom-in").disabled = v >= cap.max - 1e-9;
+  }else{
+    navEl("nav-cam-zoom-label").textContent = "鏡頭 1.0×";
+    navClearCamZoomMsg();
+  }
+}
+function navResetCamZoomUi(){
+  navCamZoomCtl = null; navPinch = null;
+  navRefreshCamZoomUi();
+}
+function navInitCamZoom(stream){
+  var track = null;
+  try{
+    var vts = (stream && typeof stream.getVideoTracks === "function")
+      ? stream.getVideoTracks() : [];
+    track = vts[0] || null;
+    if(!track && stream && typeof stream.getTracks === "function")
+      stream.getTracks().forEach(function(t){
+        if(!track && t.kind === "video") track = t;
+      });
+  }catch(e){}
+  navCamZoomCtl = navCreateCamZoomCtl(track, {
+    onChange: navRefreshCamZoomUi,
+    onFail: function(){
+      var m = navEl("nav-cam-zoom-msg");
+      if(m){ m.textContent = "鏡頭縮放調整失敗，先用目前倍率"; m.hidden = false; }
+    }
+  });
+  navClearCamZoomMsg();
+  navRefreshCamZoomUi();
+}
+/* 底部卡相對方向縮字：先還原 CSS 字級再量，放不下逐級縮到放得下為止
+   （不換行、不裁切）；同文字同寬不重算，heading 高頻更新不抖版面。
+   隱藏中（展開/非相機）量不到寬就清快取，回到精簡模式時重算。 */
+function navFitCamDir(){
+  var el = navEl("nav-cam-dir");
+  if(!el) return;
+  if(!el.clientWidth){ el.dataset.fitKey = ""; return; }
+  var key = el.textContent + "|" + el.clientWidth;
+  if(el.dataset.fitKey === key) return;
+  el.style.fontSize = "";
+  var size = parseFloat(window.getComputedStyle(el).fontSize) || 16;
+  var guard = 0;
+  while(el.scrollWidth > el.clientWidth + 1 && size > 11 && guard++ < 20){
+    size -= 0.5;
+    el.style.fontSize = size + "px";
+  }
+  el.dataset.fitKey = key;
+}
+function navTouchDist(a, b){
+  return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
 }
 function navRefreshBridgeUi(){
   navEl("nav-sign-privacy").hidden = !navHasSign();
@@ -6393,36 +6642,66 @@ function navRenderMainThrottled(){ /* heading 照更新，畫面最多每 100ms 
 var navSignCanvas = null;
 function navCaptureSignFrame(){
   if(!navState || !navState.camStream) return;
+  var now = Date.now();
+  navSignDiagCheck(now); /* 搭 700ms interval 檢查引擎逾時，不另開 timer */
   var v = navEl("nav-video");
-  if(!v || v.readyState < 2 || !v.videoWidth) return;
+  if(!v || v.readyState < 2 || !v.videoWidth){
+    /* 相機畫面持續未就緒 3 秒才顯示（剛開相機的短暫等待不吵人），不再默默跳過 */
+    if(!navSignDiag.videoBadSince) navSignDiag.videoBadSince = now;
+    else if(now - navSignDiag.videoBadSince >= 3000)
+      navSetSignDiagStatus("相機畫面還沒準備好");
+    return;
+  }
+  navSignDiag.videoBadSince = 0;
   try{
     if(!navSignCanvas) navSignCanvas = document.createElement("canvas");
-    /* 裁切對準取景框在 video 畫面的相對位置（招牌字占比放大，辨識率較好）；
-       量不到框（展開模式框隱藏但仍可量測）才退回中央 70% 裁切。 */
-    var frameEl = navEl("nav-cam-frame");
-    var crop = frameEl ? navSignCropRect(frameEl.getBoundingClientRect(),
-      v.getBoundingClientRect(), v.videoWidth, v.videoHeight) : null;
-    if(!crop) crop = {sx: v.videoWidth * 0.15, sy: v.videoHeight * 0.15,
-      sw: v.videoWidth * 0.7, sh: v.videoHeight * 0.7};
-    var w = 960;
-    var h = Math.max(1, Math.min(960, Math.round(w * crop.sh / crop.sw)));
+    /* 交替擷幀：一幀裁切取景框（招牌字占比放大）、下一幀全畫面縮放
+       （招牌沒對準框也認得到）；裁切以取景框 getBoundingClientRect 對
+       object-fit:cover 換算，框上移後自動跟隨；量不到框才退回中央 70%。 */
+    var crop = null;
+    if(navSignDiag.useFullFrame){
+      crop = {sx: 0, sy: 0, sw: v.videoWidth, sh: v.videoHeight};
+    }else{
+      var frameEl = navEl("nav-cam-frame");
+      crop = frameEl ? navSignCropRect(frameEl.getBoundingClientRect(),
+        v.getBoundingClientRect(), v.videoWidth, v.videoHeight) : null;
+      if(!crop) crop = {sx: v.videoWidth * 0.15, sy: v.videoHeight * 0.15,
+        sw: v.videoWidth * 0.7, sh: v.videoHeight * 0.7};
+    }
+    /* 長邊上限 1280（原 960）、等比例不變形；JPEG 品質 0.85（原 0.7），字更清楚 */
+    var scale = Math.min(1280 / crop.sw, 1280 / crop.sh);
+    var w = Math.max(1, Math.round(crop.sw * scale));
+    var h = Math.max(1, Math.round(crop.sh * scale));
     navSignCanvas.width = w; navSignCanvas.height = h;
     navSignCanvas.getContext("2d").drawImage(v,
       crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, w, h);
-    var b64 = navSignCanvas.toDataURL("image/jpeg", 0.7)
+    var b64 = navSignCanvas.toDataURL("image/jpeg", 0.85)
       .replace(/^data:image\/jpeg;base64,/, "");
     var b = navBridge();
-    if(b && typeof b.recognizeSignFrame === "function") b.recognizeSignFrame(b64);
-  }catch(e){}
+    if(!b || typeof b.recognizeSignFrame !== "function")
+      throw new Error("辨識橋接不存在");
+    b.recognizeSignFrame(b64);
+    navSignDiag.sentCount++;
+    if(!navSignDiag.firstSentAt) navSignDiag.firstSentAt = now;
+    navSignDiag.lastSentAt = now;
+    navSignDiag.useFullFrame = !navSignDiag.useFullFrame;
+  }catch(e){
+    /* 擷幀失敗顯示出來，不再 catch 吞掉讓狀態列一直 idle */
+    var msg = String((e && e.message) || e || "未知錯誤");
+    if(msg.length > 60) msg = msg.slice(0, 60) + "…";
+    navSetSignDiagStatus("擷取畫面失敗：" + msg);
+  }
 }
 function navStartSignScan(){
   if(!navState || navState.signTimer != null || !navHasSign()) return;
+  navResetSignDiag();
   navState.signOn = true;
   navBridgeCall("startSignScan");
   navState.signTimer = setInterval(navCaptureSignFrame, 700);
   navCaptureSignFrame();
 }
 function navStopSignScan(){
+  navResetSignDiag(); /* 停止掃描重置診斷計數，下次開啟重新計 */
   if(!navState) return;
   if(navState.signTimer != null){ clearInterval(navState.signTimer); navState.signTimer = null; }
   if(navState.signOn){ navState.signOn = false; navBridgeCall("stopSignScan"); }
@@ -6578,6 +6857,44 @@ function navOnSignTexts(texts){
     }}
   ], 15000);
 }
+function navOnSignOcrResult(result){
+  /* App v1.7.1 新回呼（主）：分清 ok_text / ok_empty / error，不再全顯示 idle */
+  var now = Date.now();
+  navSignDiag.lastCallbackAt = now;
+  navSignDiag.lastResultAt = now;
+  if(!result || typeof result !== "object") result = {status: "error", code: "process_error"};
+  var texts = Array.isArray(result.texts) ? result.texts : [];
+  var hasText = texts.some(function(t){ return String(t || "").trim(); });
+  if(result.status === "ok_text" && hasText){
+    navOnSignTexts(texts); /* 沿用既有看到/確認中/其他文字與錨定邏輯 */
+    return;
+  }
+  if(result.status === "ok_empty" || result.status === "ok_text"){
+    if(navState){ navState.gateStreak = {name: null, count: 0}; navState.gateSuppress = null; }
+    navSetSignDiagStatus("辨識到 0 個字，把招牌放大、放正、拿穩");
+    return;
+  }
+  var code = String(result.code || "");
+  var plain = NAV_SIGN_ERROR_TEXT[code] || "辨識引擎出錯";
+  if(navState) navState.gateStreak = {name: null, count: 0};
+  navSetSignDiagStatus("辨識失敗：" + plain + (code ? "（" + code + "）" : ""));
+}
+function navOnSignTextsLegacy(texts){
+  /* 舊回呼相容：App v1.7.1 兩回呼都會叫，最近 1 秒內已收到新回呼就跳過，
+     避免同一幀重複觸發錨定；舊 App v1.7.0 只叫這個，照舊邏輯辨識，
+     空結果也直接顯示 0 字（引擎有回應、只是沒認到字）。 */
+  var now = Date.now();
+  if(now - navSignDiag.lastResultAt < 1000) return;
+  navSignDiag.lastCallbackAt = now;
+  var hasText = Array.isArray(texts) &&
+    texts.some(function(t){ return String(t || "").trim(); });
+  if(!hasText){
+    if(navState){ navState.gateStreak = {name: null, count: 0}; navState.gateSuppress = null; }
+    navSetSignDiagStatus("辨識到 0 個字，把招牌放大、放正、拿穩");
+    return;
+  }
+  navOnSignTexts(texts);
+}
 function navFmtDist(m){
   if(m < 1000) return Math.round(m) + ' <small>公尺</small>';
   return (m / 1000).toFixed(1) + ' <small>公里</small>';
@@ -6647,7 +6964,7 @@ function navRenderMain(){
         (shop.suffix ? "・" + shop.suffix : "") + "）"
       : "就在附近：" + target.name + "（" + target.terminal + " " + target.floor + "）";
     navEl("nav-arrived").textContent = arrivedText;
-    navEl("nav-cam-arrived").textContent = arrivedText;
+    navEl("nav-cam-arrived").textContent = "就在附近"; /* 精簡小圓圈只放短字，店名細節在方向行與詳細卡 */
   }
   var coarse = navState.compassAcc != null && (navState.compassAcc > 25 || navState.compassAcc < 0);
   var dirText, compactDirText;
@@ -6714,11 +7031,12 @@ function navRenderMain(){
     stageBtn.textContent = "我已到 " + shop.terminal + "，重新選登機門";
   }else stageBtn.hidden = true;
   navState.targetKind = target.kind;
-  /* 相機精簡版面同步：頂部目的地（含區分後綴）＋剩餘距離、底部相對方向與階段按鈕 */
+  /* 相機精簡版面同步：底部卡首行目的地（含區分後綴）＋剩餘距離、相對方向與階段按鈕 */
   navEl("nav-cam-target").textContent = shop.name +
     (shop.suffix ? "（" + shop.suffix + "）" : "");
   navEl("nav-cam-dist").innerHTML = navEl("nav-dist").innerHTML;
   navEl("nav-cam-dir").textContent = compactDirText;
+  navFitCamDir();
   navLayoutCamFrame();
   var camStageBtn = navEl("nav-cam-stage-btn");
   camStageBtn.hidden = stageBtn.hidden;
@@ -6774,6 +7092,7 @@ function openShopNav(info, btn){
     gateDedup: {}, shopDedup: {}, gateSuppress: null, signPromptTimer: null,
     step: navStepNewState(), stepOn: false, stepOrigin: null,
     strideM: navLoadStride(), suspended: false};
+  navResetCamZoomUi();
   navEl("nav-title").textContent = "導航去 " + info.name +
     (info.suffix ? "（" + info.suffix + "）" : "");
   navEl("nav-meta").textContent = info.loc + (info.hours ? "・營業時間 " + info.hours : "");
@@ -6861,8 +7180,9 @@ function closeShopNav(){
       navStartGpsWatch();
     }
   });
-  /* App 原生回呼（v1.7.0）：ML Kit 本機辨識文字行、步數感測累計步數 */
-  window.__signOcrTexts = navOnSignTexts;
+  /* App 原生回呼（v1.7.1）：招牌辨識結果為主、舊文字行回呼相容、步數累計 */
+  window.__signOcrResult = navOnSignOcrResult;
+  window.__signOcrTexts = navOnSignTextsLegacy;
   window.__stepEvent = navOnStepEvent;
   navEl("nav-stride").addEventListener("click", function(e){
     var b = e.target.closest && e.target.closest("[data-stride]");
@@ -6966,6 +7286,7 @@ function closeShopNav(){
           return;
         }
         navState.camStream = stream;
+        navInitCamZoom(stream);
         var v = navEl("nav-video");
         v.srcObject = stream; v.hidden = false;
         var playP = v.play();
@@ -6999,6 +7320,73 @@ function closeShopNav(){
   navEl("nav-cam-stage-btn").addEventListener("click", function(){
     navEl("nav-stage-btn").click();
   });
+  navEl("nav-cam-zoom-out").addEventListener("click", function(){
+    navClearCamZoomMsg();
+    if(navCamZoomCtl) navCamZoomCtl.step(-1);
+  });
+  navEl("nav-cam-zoom-in").addEventListener("click", function(){
+    navClearCamZoomMsg();
+    if(navCamZoomCtl) navCamZoomCtl.step(1);
+  });
+  /* 雙指手勢只給鏡頭 zoom、不改變版面尺寸：覆蓋層內多指 touch 一律
+     preventDefault 擋瀏覽器整頁 pinch（touch-action 已先擋一層，這裡再擋
+     不支援 touch-action 的舊 WebView）；單指不擋，捲動與點按照常。
+     無相機/不支援 zoom 時雙指同樣被擋下、不放大介面，也不假裝縮放。
+     捏合放開後短時間擋合成 click，避免誤觸手指下的按鈕。 */
+  overlay.addEventListener("touchstart", function(e){
+    if(overlay.hidden || e.touches.length < 2) return;
+    e.preventDefault();
+    if(navPinch) return; /* 第三指忽略，維持原本兩指基準 */
+    navClearCamZoomMsg();
+    navPinch = {ids: [e.touches[0].identifier, e.touches[1].identifier],
+      startDist: navTouchDist(e.touches[0], e.touches[1]),
+      startZoom: navCamZoomCtl ? navCamZoomCtl.value() : null,
+      moved: false};
+  }, {passive: false});
+  overlay.addEventListener("touchmove", function(e){
+    if(overlay.hidden) return;
+    if(e.touches.length < 2 && !navPinch) return;
+    e.preventDefault();
+    if(!navPinch || !navCamZoomCtl || !navCamZoomCtl.supported) return;
+    var a = null, b = null;
+    for(var i = 0; i < e.touches.length; i++){
+      if(e.touches[i].identifier === navPinch.ids[0]) a = e.touches[i];
+      if(e.touches[i].identifier === navPinch.ids[1]) b = e.touches[i];
+    }
+    if(!a || !b) return;
+    var dist = navTouchDist(a, b);
+    if(Math.abs(dist - navPinch.startDist) > 8) navPinch.moved = true;
+    navCamZoomCtl.pinch(navPinch.startZoom, navPinch.startDist, dist);
+  }, {passive: false});
+  function navEndPinch(e){
+    if(!navPinch) return;
+    if(e.touches.length >= 2) return; /* 離開的是第三指，繼續捏合 */
+    if(navPinch.moved){
+      navSuppressClickUntil = Date.now() + 400;
+      e.preventDefault();
+    }
+    navPinch = null;
+  }
+  overlay.addEventListener("touchend", navEndPinch, {passive: false});
+  overlay.addEventListener("touchcancel", navEndPinch, {passive: false});
+  /* iOS gesturestart 與雙擊/ctrl+滾輪縮放：只在覆蓋層開啟時擋，
+     覆蓋層外（含地圖自製 pinch）完全不受影響 */
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function(type){
+    overlay.addEventListener(type, function(e){
+      if(!overlay.hidden) e.preventDefault();
+    }, {passive: false});
+  });
+  overlay.addEventListener("dblclick", function(e){
+    if(!overlay.hidden) e.preventDefault();
+  }, {passive: false});
+  overlay.addEventListener("wheel", function(e){
+    if(!overlay.hidden && (e.ctrlKey || e.metaKey)) e.preventDefault();
+  }, {passive: false});
+  overlay.addEventListener("click", function(e){
+    if(Date.now() < navSuppressClickUntil){
+      e.preventDefault(); e.stopPropagation();
+    }
+  }, true);
   navSignStatusEls().forEach(function(el){
     if(!el) return;
     el.addEventListener("click", function(){
