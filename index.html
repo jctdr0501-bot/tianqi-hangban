@@ -649,6 +649,11 @@ html[data-font="large"] .set-seg button[data-theme-btn]{font-size:12px}
 .oag-src{flex:1 1 auto;min-width:0;font-size:12.5px;color:var(--muted);line-height:1.5}
 .oag-requery{flex:none;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);font:inherit;font-size:14.5px;font-weight:900;border-radius:999px;padding:8px 18px;min-height:42px;-webkit-tap-highlight-color:transparent}
 .oag-requery:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.oag-track-row{margin-top:12px}
+.oag-track{display:block;width:100%;min-height:46px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);font:inherit;font-size:15.5px;font-weight:900;border-radius:999px;padding:10px 18px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.oag-track.on{background:var(--accent);color:var(--accent-ink)}
+.oag-track:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.oag-track-note{margin-top:6px;font-size:12px;color:var(--muted);text-align:center;white-space:nowrap}
 /* 國外機場官方看板入口：分組列，名稱固定欄不換行、連結鈕靠右 */
 .ob-group{font-size:13.5px;font-weight:900;color:var(--muted);margin:14px 0 2px}
 .ob-group:first-child{margin-top:12px}
@@ -1195,9 +1200,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-25 18:21（台北時間）· 原型 v44</p>
-    <p class="set-version-sub">中國地圖比例修正（台灣不再被捏窄）、拖動優化，中國城市可追蹤供桌面小工具顯示</p>
+    <p class="set-version">版本 2026-12-25 19:57（台北時間）· 原型 v45</p>
+    <p class="set-version-sub">國外端航班卡片可直接追蹤（與看板鈴鐺同一份清單，兩端都國外也能追）</p>
     <ul class="changelog">
+      <li><b>v45 · 2026-12-25</b>　國外端資訊卡片新增「🔔 追蹤此航班」按鈕：查班號看到國外端航廈／登機門／報到櫃檯／行李轉盤後，不用回台灣看板找那一列，卡片下方直接按就追蹤，跟看板鈴鐺是同一份追蹤清單——已在看板追蹤的同一班，卡片會顯示「✓ 已追蹤（點按取消）」，點按取消同一筆，看板鈴鐺與追蹤清單同步。兩端都國外的航班（例如河內→胡志明）也能追蹤，安卓 App 會在出發前／抵達前更新國外端登機門與行李轉盤通知；iPhone 按了僅記錄清單（通知需安卓 App，卡片小字有註明）。查無資料或查詢失敗時不顯示追蹤鈕。</li>
       <li><b>v44 · 2026-12-25</b>　三件事一起修。中國地圖比例：改標準緯線（北緯33度）投影，東西向不再被捏窄約三成，台灣與中國形狀接近真實比例，新疆、東北、海南、台灣全境入鏡（地圖變扁一點，城市位置與標籤跟著校正）。中國地圖拖動優化：底圖線條改放手才校正線寬、手勢中只搬整層不重畫省界與海岸線、標籤描邊手勢中暫停、路徑再簡化，拖曳縮放比較不卡（真機流暢度待實測回報）。中國城市追蹤：中國大陸分頁城市卡新增「追蹤此城市」按鈕，一次追蹤一城、追蹤新城市取代舊的，桌面小工具顯示已追蹤城市（安卓 App，需 App v1.8.0 支援小工具：本地六天／中國城市／航班登機門與轉盤，長按桌面加入）；隨手查別的城市不影響追蹤。</li>
       <li><b>v43 · 2026-12-25</b>　桃機分頁服務類別新增「吸菸室／吸煙區」，搜尋吸菸、吸煙、抽煙、抽菸或 smoking 都找得到。官方共 29 處：安檢後（管制區內）4 處有官方室內地圖座標，逐處列真位置——第一航廈 3F A9附近、B8附近，第二航廈 3F C5R附近、D5R附近，點標籤直達官方地圖該處、旁邊「導航」可用；安檢前（非管制區）25 處官方未公布逐處座標，不編位置，只彙總第一航廈 B1／1F 共 12 處、第二航廈 B1／1F／3F 共 13 處（戶外指定區，看現場指標）。每列明寫安檢前或安檢後，避免走錯管制區。</li>
       <li><b>v42 · 2026-12-25</b>　招牌辨識狀態分清三種情況，不再一直顯示「辨識中」讓人猜：送了畫面 3 秒辨識引擎都沒回應，會寫「辨識引擎未回應（已送 N 幀），請更新 App 或重開相機」；引擎有回應但沒認到字，寫「辨識到 0 個字，把招牌放大、放正、拿穩」；辨識失敗寫白話原因（畫面解碼失敗／辨識引擎初始化失敗／辨識引擎出錯／辨識逾時／辨識未啟動，附錯誤碼），需配合 App v1.7.1（舊版 App 辨識照常、只是失敗原因分不清）。相機畫面還沒準備好、擷取畫面失敗也會直接顯示，不再默默跳過。辨識擷幀改交替取景框裁切與全畫面，解析度與畫質提高，招牌沒完全對準框也比較認得到。相機模式目的地與剩餘距離移到下方底部卡最上方一行（詳細鈕也在底部卡內），頂部只留右上關閉小按鈕，取景框上移至畫面上半部（上緣約畫面高度 15%），中央淨空加大、看路認招牌更清楚；非相機完整卡與展開模式不變。相機模式雙指捏合改為只縮放鏡頭（裝置支援時底部卡有－／＋鈕與倍率顯示、不支援不顯示），不再把整個導航介面放大；特大字體時底部卡箭頭與相對方向文字自動縮小、不溢出。</li>
@@ -1241,7 +1247,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；國外端航班（搜尋班號時顯示的航廈／登機門／報到櫃檯／行李轉盤）：OAG（經自架代理取得，資料約 10 分鐘更新一次，表定時間以航空公司／機場公告為準）。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，2026-12-25 依官方常見問題與官方室內地圖補吸菸室官方共 29 處（安檢後 4 處座標、安檢前 25 處彙總），共 271 項），位置以官方室內地圖與現場指標為準。桃機導航座標：桃園國際機場室內地圖（資料日期見導航頁底部），箭頭為直線方向參考、非沿走道路線。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-25 18:21（台北時間）· 原型 v44</div>
+  <div class="version">版本 2026-12-25 19:57（台北時間）· 原型 v45</div>
 </footer>
 </section>
 
@@ -5113,8 +5119,12 @@ function flTrackedLoad(){
     });
   }catch(e){ list = []; }
   var today = flTodayTaipei(), seen = {}, out = [];
+  /* 保留到台北昨天：兩端都國外的航班出發地日期可能比台北慢一天
+     （如美西今晚出發、台北已是明天），只清前天以前的追蹤 */
+  var keepFrom = new Date(Date.parse(today + "T00:00:00Z") - 86400000)
+    .toISOString().slice(0, 10);
   list.forEach(function(t){
-    if(t.date < today) return; /* 昨天以前的追蹤自動清掉 */
+    if(t.date < keepFrom) return;
     var id = flTrackId(t);
     if(seen[id]) return;
     seen[id] = 1;
@@ -5245,6 +5255,7 @@ document.getElementById("fl-tracked").addEventListener("click", function(e){
   flSyncTrackedBridge();
   renderFlTracked();
   if(flBoardData) renderFlBoard(); /* 看板鈴鐺狀態同步 */
+  if(typeof flOagSyncTrackBtn === "function") flOagSyncTrackBtn();
   if(hit) flShowCopyToast("已取消追蹤 " + hit.flight);
 });
 function renderFlBoard(){
@@ -5360,6 +5371,7 @@ function stopFlight(){
       if(row){
         var nowOn = flToggleTrack(flTrackEntryFromRow(row));
         trackBtn.outerHTML = flTrackBtnHtml(row);
+        if(typeof flOagSyncTrackBtn === "function") flOagSyncTrackBtn();
         flShowCopyToast(nowOn
           ? (flHasBridge()
               ? "已追蹤 " + row.flight + (flDir === "Departure"
@@ -7614,7 +7626,7 @@ function renderFlRecent(){
    只在使用者明確搜尋班號送出時查一次（最上方查班號區、最近搜尋點按；
    下方看板搜尋只篩看板、不觸發）；頁面載入與看板自動刷新絕不自動查（額度 1000 次/30 天，
    同班 10 分鐘內代理有快取）。搜尋機場代碼（非班號格式）不查。 */
-var flOagSeq = 0, flOagLastNo = "", flOagLastAt = 0, flOagCurrentNo = "";
+var flOagSeq = 0, flOagLastNo = "", flOagLastAt = 0, flOagCurrentNo = "", flOagCurrentEntry = null;
 var FL_OAG_STATUS = {Scheduled:"未出發",OutGate:"已離開登機門",InAir:"飛行中",
   Landed:"已落地",InGate:"已抵達",Canceled:"已取消",Diverted:"轉降其他機場"};
 function flOagAirportLabel(code){
@@ -7711,6 +7723,61 @@ function fitOagCard(){
   });
 }
 window.addEventListener("resize", fitOagCard);
+/* OAG 表定時間規格化成看板 schedIso 同形式（YYYY-MM-DDTHH:MM:00+08:00）：
+   OAG 字串可能帶秒或時區後綴、或用空白分隔，秒與後綴都去掉，
+   只留當地日期與 HH:MM，這樣同一班從看板追蹤與從 OAG 卡追蹤 id 相同 */
+function flOagSchedNorm(v){
+  var m = /(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(String(v || ""));
+  if(!m) return null;
+  var date = m[1] + "-" + m[2] + "-" + m[3];
+  return {date:date, iso:date + "T" + m[4] + ":" + m[5] + ":00+08:00"};
+}
+/* 由 OAG 主段組追蹤 entry（與看板 flTrackEntryFromRow 同結構）：
+   一端台灣機場就以台灣端為 airport/dir/date/sched（跟看板同一筆），
+   兩端都國外以出發端為準；航廈／登機門／櫃台／轉盤帶該端現值。
+   資料不齊（缺機場代碼或表定時間）回 null，卡片不顯示追蹤鈕 */
+function flOagTrackEntry(no, j, seg){
+  var dep = (seg && seg.dep) || {}, arr = (seg && seg.arr) || {};
+  var from = String(dep.airport || "").trim().toUpperCase();
+  var to = String(arr.airport || "").trim().toUpperCase();
+  var flight = flFlightNoNorm((j && j.flight) || no) ||
+    String((j && j.flight) || no || "").replace(/[\s-]/g, "").toUpperCase();
+  if(!flight || !from || !to) return null;
+  var airport, dir, end;
+  if(FL_TW_AIRPORTS[from]){ airport = from; dir = "Departure"; end = dep; }
+  else if(FL_TW_AIRPORTS[to]){ airport = to; dir = "Arrival"; end = arr; }
+  else{ airport = from; dir = "Departure"; end = dep; }
+  var sched = flOagSchedNorm(end.sched);
+  if(!sched) return null;
+  var status = (seg && seg.status != null) ? seg.status : (j && j.status);
+  return {flight:flight, airport:airport, dir:dir, date:sched.date,
+          from:from, to:to, sched:sched.iso,
+          terminal:String(end.terminal == null ? "" : end.terminal),
+          gate:String(end.gate == null ? "" : end.gate),
+          check:String(end.checkin == null ? "" : end.checkin),
+          baggage:String(end.baggage == null ? "" : end.baggage),
+          remark:(status && FL_OAG_STATUS[status]) || "", infoAt:Date.now()};
+}
+function flOagTrackBtnHtml(entry){
+  if(!entry) return "";
+  var on = flIsTracked(entry);
+  return '<div class="oag-track-row"><button class="oag-track' + (on ? " on" : "") +
+    '" type="button" data-oag-track="1" aria-pressed="' + (on ? "true" : "false") + '">' +
+    (on ? "✓ 已追蹤（點按取消）" : "🔔 追蹤此航班") + "</button>" +
+    (flHasBridge() ? ""
+      : '<div class="oag-track-note">通知需安卓 App，iPhone 僅記錄清單</div>') +
+    "</div>";
+}
+/* 追蹤狀態在別處被切換（看板鈴鐺／追蹤清單取消）時，同步 OAG 卡按鈕 */
+function flOagSyncTrackBtn(){
+  var card = document.getElementById("fl-oag-card");
+  var btn = card && card.querySelector("[data-oag-track]");
+  if(!btn || !flOagCurrentEntry) return;
+  var on = flIsTracked(flOagCurrentEntry);
+  btn.className = "oag-track" + (on ? " on" : "");
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.textContent = on ? "✓ 已追蹤（點按取消）" : "🔔 追蹤此航班";
+}
 function flOagFootHtml(){
   return '<div class="oag-foot"><span class="oag-src">來源 OAG・查詢時間 ' +
     esc(flHmTaipei(new Date())) + "（台北時間）・資料約 10 分鐘更新一次<br>" +
@@ -7725,6 +7792,20 @@ function flOagRender(html){
   var btn = card.querySelector("[data-oag-requery]");
   if(btn) btn.addEventListener("click", function(){
     if(flOagCurrentNo) flOagQuery(flOagCurrentNo, {force:true});
+  });
+  var tbtn = card.querySelector("[data-oag-track]");
+  if(tbtn) tbtn.addEventListener("click", function(){
+    if(!flOagCurrentEntry) return;
+    var entry = flOagCurrentEntry;
+    var nowOn = flToggleTrack(entry); /* 存清單＋同步 bridge＋重畫追蹤清單 */
+    flOagSyncTrackBtn();
+    if(flBoardData) renderFlBoard(); /* 看板鈴鐺狀態同步 */
+    flShowCopyToast(nowOn
+      ? (flHasBridge()
+          ? "已追蹤 " + entry.flight + (entry.dir === "Departure"
+              ? "，起飛前會通知櫃台／登機門" : "，抵達後會通知行李轉盤")
+          : "已記錄 " + entry.flight + "（通知需安卓 App）")
+      : "已取消追蹤 " + entry.flight, nowOn ? 2400 : 1500);
   });
   fitOagCard();
 }
@@ -7755,10 +7836,13 @@ function flOagRenderData(no, j, queryDate){
   h += '<div class="oag-ac oag-fit" data-base="14.5">機型 ' +
     esc(ac.type != null && ac.type !== "" ? ac.type : "未公布") + "・尾號 " +
     esc(flOagRegText(ac.registration) || "未公布") + "</div>";
+  flOagCurrentEntry = flOagTrackEntry(no, j, seg);
+  h += flOagTrackBtnHtml(flOagCurrentEntry);
   h += flOagFootHtml();
   flOagRender(h);
 }
 function flOagRenderError(no, msg){
+  flOagCurrentEntry = null;
   flOagRender('<div class="oag-head"><span class="oag-flight">' + esc(no) + "</span>" +
     '<span class="oag-title">國外端資訊</span></div>' +
     '<div class="oag-msg">' + esc(msg) + "</div>" + flOagFootHtml());
@@ -7769,7 +7853,7 @@ function flOagQuery(raw, opts){
   if(!no) return;
   var now = Date.now();
   if(!opts.force && no === flOagLastNo && now - flOagLastAt < 3000) return; /* Enter 與 search 事件重複觸發只查一次 */
-  flOagLastNo = no; flOagLastAt = now; flOagCurrentNo = no;
+  flOagLastNo = no; flOagLastAt = now; flOagCurrentNo = no; flOagCurrentEntry = null;
   var seq = ++flOagSeq, queryDate = flTodayTaipei();
   flOagRender('<div class="oag-head"><span class="oag-flight">' + esc(no) + "</span>" +
     '<span class="oag-title">國外端資訊</span></div>' +
