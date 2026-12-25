@@ -53,6 +53,7 @@ html[data-theme="dark"]{
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
+html{scrollbar-gutter:stable} /* 捲軸出現/消失不改變可用寬，切分頁版面不左右跳；overlay 捲軸的 WebView 不受影響 */
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink);
@@ -62,7 +63,7 @@ body{
 }
 button{font:inherit;cursor:pointer}
 a{color:var(--accent)}
-.wrap{max-width:880px;margin:0 auto;padding:0 14px 28px}
+.wrap{width:100%;max-width:880px;margin:0 auto;padding:0 14px 28px}
 
 /* ---- 分頁列 ---- */
 .tabbar{
@@ -1200,9 +1201,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-25 19:57（台北時間）· 原型 v45</p>
-    <p class="set-version-sub">國外端航班卡片可直接追蹤（與看板鈴鐺同一份清單，兩端都國外也能追）</p>
+    <p class="set-version">版本 2026-12-25 20:15（台北時間）· 原型 v46</p>
+    <p class="set-version-sub">點分頁不再被打回原頁；負溫區間改「-10～-1°C」式顯示</p>
     <ul class="changelog">
+      <li><b>v46 · 2026-12-25</b>　修點分頁被打回原頁：從桌面小工具或通知進 App 後馬上點別的分頁（例如點「中國大陸」），畫面會跳回氣象、要點好幾次才切得過去。原因是 App 為了確保切到通知指定的分頁，會在幾秒內用程式連點該分頁好幾次，把你剛點的分頁蓋掉。現在以你最後點的分頁為準：你點過之後幾秒內，程式自動點擊不同分頁一律忽略；沒點按時小工具／通知／返回還原的自動切頁照常。順修顯示格式：負溫區間不再是「-10--1°C」，全站統一「-10～-1°C」式（今天範圍、三時段、七天、縣市地圖）；中國大陸卡來源列尾巴「46 城市」拿掉，不再被擠到換行拆字；切換分頁時捲軸出現／消失不再改變版面寬度。</li>
       <li><b>v45 · 2026-12-25</b>　國外端資訊卡片新增「🔔 追蹤此航班」按鈕：查班號看到國外端航廈／登機門／報到櫃檯／行李轉盤後，不用回台灣看板找那一列，卡片下方直接按就追蹤，跟看板鈴鐺是同一份追蹤清單——已在看板追蹤的同一班，卡片會顯示「✓ 已追蹤（點按取消）」，點按取消同一筆，看板鈴鐺與追蹤清單同步。兩端都國外的航班（例如河內→胡志明）也能追蹤，安卓 App 會在出發前／抵達前更新國外端登機門與行李轉盤通知；iPhone 按了僅記錄清單（通知需安卓 App，卡片小字有註明）。查無資料或查詢失敗時不顯示追蹤鈕。</li>
       <li><b>v44 · 2026-12-25</b>　三件事一起修。中國地圖比例：改標準緯線（北緯33度）投影，東西向不再被捏窄約三成，台灣與中國形狀接近真實比例，新疆、東北、海南、台灣全境入鏡（地圖變扁一點，城市位置與標籤跟著校正）。中國地圖拖動優化：底圖線條改放手才校正線寬、手勢中只搬整層不重畫省界與海岸線、標籤描邊手勢中暫停、路徑再簡化，拖曳縮放比較不卡（真機流暢度待實測回報）。中國城市追蹤：中國大陸分頁城市卡新增「追蹤此城市」按鈕，一次追蹤一城、追蹤新城市取代舊的，桌面小工具顯示已追蹤城市（安卓 App，需 App v1.8.0 支援小工具：本地六天／中國城市／航班登機門與轉盤，長按桌面加入）；隨手查別的城市不影響追蹤。</li>
       <li><b>v43 · 2026-12-25</b>　桃機分頁服務類別新增「吸菸室／吸煙區」，搜尋吸菸、吸煙、抽煙、抽菸或 smoking 都找得到。官方共 29 處：安檢後（管制區內）4 處有官方室內地圖座標，逐處列真位置——第一航廈 3F A9附近、B8附近，第二航廈 3F C5R附近、D5R附近，點標籤直達官方地圖該處、旁邊「導航」可用；安檢前（非管制區）25 處官方未公布逐處座標，不編位置，只彙總第一航廈 B1／1F 共 12 處、第二航廈 B1／1F／3F 共 13 處（戶外指定區，看現場指標）。每列明寫安檢前或安檢後，避免走錯管制區。</li>
@@ -1247,7 +1249,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；國外端航班（搜尋班號時顯示的航廈／登機門／報到櫃檯／行李轉盤）：OAG（經自架代理取得，資料約 10 分鐘更新一次，表定時間以航空公司／機場公告為準）。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，2026-12-25 依官方常見問題與官方室內地圖補吸菸室官方共 29 處（安檢後 4 處座標、安檢前 25 處彙總），共 271 項），位置以官方室內地圖與現場指標為準。桃機導航座標：桃園國際機場室內地圖（資料日期見導航頁底部），箭頭為直線方向參考、非沿走道路線。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-25 19:57（台北時間）· 原型 v45</div>
+  <div class="version">版本 2026-12-25 20:15（台北時間）· 原型 v46</div>
 </footer>
 </section>
 
@@ -2159,10 +2161,27 @@ function selectWxSub(sub){
   window.scrollTo(0,0);
   applyTabState();
 }
-tabs.forEach(function(tab){ tab.addEventListener("click", function(){ selectTab(tab); }); });
+/* 使用者最後點的分頁為準：安卓 App 從小工具/通知進來時會用程式連點目標分頁
+   好幾次（0/0.3/1.2/2/2.3/3.2 秒）確保切過去；若使用者這段時間自己點了別的分頁，
+   後面的程式點擊會把畫面打回原分頁，看起來像點中國跳回氣象、要點好幾次。
+   程式點擊的 isTrusted=false、真人點按=true：真人點過後 5 秒內，程式點擊
+   不同分頁一律忽略（點同一分頁照常）；沒真人點按時程式切頁照常（深連結/
+   小工具/返回還原不受影響）。非同步資料回呼本來就只更新內容、從不切頁。 */
+var lastUserTabAt = 0, lastUserTabName = "";
+function userTabGuard(e, name){
+  if(e && e.isTrusted){ lastUserTabAt = Date.now(); lastUserTabName = name; return true; }
+  return !(name !== lastUserTabName && Date.now() - lastUserTabAt < 5000);
+}
+tabs.forEach(function(tab){
+  tab.addEventListener("click", function(e){
+    if(userTabGuard(e, tab.id.replace("tab-", ""))) selectTab(tab);
+  });
+});
 ["daily", "typhoon", "quake"].forEach(function(sub){
   document.getElementById("subtab-" + sub)
-    .addEventListener("click", function(){ selectWxSub(sub); });
+    .addEventListener("click", function(e){
+      if(userTabGuard(e, "wx-" + sub)) selectWxSub(sub);
+    });
 });
 /* 深連結相容：open_tab=typhoon／earthquake 對應氣象子分頁（颱風／地震），
    weather／daily 天氣，china／flights／taoyuan／settings 主分頁。
@@ -2408,7 +2427,7 @@ function sheet7Html(data){
     return '<div class="sheet7-row">' +
       '<span class="sheet7-cell sheet7-date sheet7-fit" data-base="14.5">' + (+p[1]) + "/" + (+p[2]) + "（週" + wd + "）" + (date===todayStr?" 今天":"") + "</span>" +
       '<span class="sheet7-cell sheet7-mid"><span class="sheet7-icon">' + wxIcon(c[1]) + "</span>" +
-      '<span class="sheet7-cell sheet7-cond sheet7-fit" data-base="14.5">' + esc(c[0]) + " " + Math.round(r.lo) + "~" + Math.round(r.hi) + "°</span></span>" +
+      '<span class="sheet7-cell sheet7-cond sheet7-fit" data-base="14.5">' + esc(c[0]) + " " + Math.round(r.lo) + "～" + Math.round(r.hi) + "°</span></span>" +
       '<span class="sheet7-cell sheet7-rain sheet7-fit" data-base="13.5">降雨機率 ' + Math.round(r.rain) + "%</span></div>";
   }).join("") + "</div>";
 }
@@ -2445,7 +2464,7 @@ function segsHtml(data, dateStr){
     var c = condOf(seg.code);
     return '<div class="seg"><div class="when">'+names[i]+"</div>"+wxIcon(c[1])+
       '<div class="cond seg-fit" data-base="14.5">'+esc(c[0])+'</div>'+
-      '<div class="temp seg-fit" data-base="17">'+Math.round(seg.lo)+"°<span> – </span>"+Math.round(seg.hi)+"°</div>"+
+      '<div class="temp seg-fit" data-base="17">'+Math.round(seg.lo)+"°<span>～</span>"+Math.round(seg.hi)+"°</div>"+
       '<div class="rain seg-fit" data-base="13.5">降雨機率 '+Math.round(seg.rain)+"%</div></div>";
   }).join("") + "</div>";
 }
@@ -2458,7 +2477,7 @@ function todayHtml(data){
   return '<div class="today-box"><div class="today-head">' +
     '<span class="th-date seg-fit" data-base="16.5">今天 ' + (+p[1]) + "/" + (+p[2]) + "（週" + wd + "）</span>" +
     '<span class="th-range seg-fit" data-base="15">' +
-    (r ? "溫度 <b>" + Math.round(r.lo) + "–" + Math.round(r.hi) + "°C</b>" : "溫度 —") +
+    (r ? "溫度 <b>" + Math.round(r.lo) + "～" + Math.round(r.hi) + "°C</b>" : "溫度 —") +
     "</span></div>" + segsHtml(data, todayStr) + "</div>";
 }
 /* 詳細未來 7 天（上午/下午/晚上），收在大卡 icon 按鈕展開區；
@@ -2477,7 +2496,7 @@ function days7Html(data){
       (+p[1]) + "/" + (+p[2]) + "（週" + wd + "）</span></div>" +
       segsHtml(data, date) + "</div>";
   }).join("");
-  return '<p class="forecast-note">接下來 ' + future.length + ' 天（上午／下午／晚上）；今天的在上方卡片。溫度為最低–最高，降雨為最高機率。</p>' +
+  return '<p class="forecast-note">接下來 ' + future.length + ' 天（上午／下午／晚上）；今天的在上方卡片。溫度為最低～最高，降雨為最高機率。</p>' +
     (html || '<div class="errbox">目前沒有可顯示的預報。</div>');
 }
 function bindForecastToggle(btnId, panelId){
@@ -2571,7 +2590,7 @@ function mountWxMap(){
       var data = wxData && wxData[i];
       if(!data) return "—";
       var r = dayRange(data, todayTaipeiStr());
-      return r ? Math.round(r.lo) + "~" + Math.round(r.hi) + "°" : "—";
+      return r ? Math.round(r.lo) + "～" + Math.round(r.hi) + "°" : "—";
     },
     /* 氣象地圖不顯示「我」藍點；所在縣市大卡仍吃定位判斷。藍點只在颱風／地震地圖。 */
     onClick: function(i){ selectCounty(i, true); }
@@ -4199,7 +4218,7 @@ function renderCnCity(){
     " · 濕度 " + (cur.relative_humidity_2m==null?"—":Math.round(cur.relative_humidity_2m) + "%") +
     " · 風速 " + (cur.wind_speed_10m==null?"—":Math.round(cur.wind_speed_10m) + " km/h") +
     "<br>" + (cnFetchedAt ? "更新時間：" + fmtTaipei(cnFetchedAt) + "（北京時間） · " : "") +
-    "來源 Open-Meteo（非中國氣象局） · 46 城市</div></div>" +
+    "來源 Open-Meteo（非中國氣象局）</div></div>" +
     todayHtml(data); /* 今天三時段＋溫度範圍直接顯示，不用展開 */
   fitSheet7(document.getElementById("cn-now"));
   var cnDays = document.getElementById("cn-7day");
