@@ -426,6 +426,7 @@ html[data-theme="dark"] .fl-delay{color:#ff9d94}
 .shop-meta{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.5;overflow-wrap:anywhere}
 .shop-locs{padding:2px 2px 11px;font-size:13.5px;line-height:1.5}
 .shop-loc{display:inline-block;vertical-align:middle;max-width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin:3px 5px 0 0;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop-loc.shop-loc-wrap{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.4}
 a.shop-loc{text-decoration:none;-webkit-tap-highlight-color:transparent}
 a.shop-loc:active{background:var(--accent-soft)}
 .shop-loc-poi{border-color:var(--accent);color:var(--accent)}
@@ -636,7 +637,11 @@ html[data-font="large"] .set-seg button[data-theme-btn]{font-size:12px}
 .oag-segs{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}
 .oag-segs-head{font-size:13px;font-weight:900;color:var(--muted)}
 .oag-seg{margin-top:7px;font-size:13.5px;font-weight:700;line-height:1.5}
-.oag-seg .l1,.oag-seg .l2{white-space:nowrap;overflow:hidden}
+.oag-segs{max-width:100%;min-width:0}
+.oag-seg{min-width:0;max-width:100%}
+/* 其他航段明細：欄位整段換行不拆詞（舊版 nowrap＋縮字下限 10px，整行太長縮到底仍右緣截斷） */
+.oag-seg .l1,.oag-seg .l2{white-space:normal;overflow:visible;word-break:keep-all;overflow-wrap:anywhere}
+.oag-seg-f{white-space:nowrap}
 .oag-seg .l2{color:var(--muted);font-weight:600}
 .oag-rows{margin-top:9px;border-top:1px solid var(--line)}
 .oag-row{display:flex;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -763,7 +768,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 .fl-gate-v{display:block;font-size:21px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
 .fl-check-k{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-top:7px}
 .fl-check-v{display:block;font-size:17px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
-.fl-status{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top;margin-top:3px;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);white-space:nowrap}
+.fl-status{display:block;width:fit-content;max-width:100%;overflow:visible;text-overflow:clip;vertical-align:top;margin:3px 0 0 auto;font-size:12.5px;font-weight:800;line-height:1.3;border-radius:999px;padding:2px 9px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);white-space:normal;word-break:keep-all;text-align:center}
 .fl-status.ok{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok-line)}
 .fl-status.warn{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-line)}
 .fl-status.bad{background:var(--bad-bg);color:var(--bad-ink);border-color:var(--bad-line)}
@@ -774,9 +779,104 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 .fl-stale{margin:10px 0 0}
 .fl-stale[hidden]{display:none}
 @media (max-width:420px){
-  .fl-row{grid-template-columns:60px 1fr 66px;gap:8px}
+  .fl-row{grid-template-columns:52px minmax(0,1fr) 68px;gap:7px;padding-left:2px;padding-right:2px}
   .fl-sched{font-size:17.5px}.fl-gate-v{font-size:19px}.fl-title{font-size:15.5px}.fl-route{font-size:14.5px}
+  /* 正常字級窄螢幕：航空公司名先縮字讓位（7 字以上只留 logo），
+     航線台灣端地名讓位、國外目的地地名完整優先，超長地名再縮地名字 */
+  .fl-airline{font-size:11px;gap:4px}
+  .fl-airline-mid{font-size:10.5px}
+  .fl-airline-long{font-size:9px}
+  .fl-airline-xlong{font-size:9px}
+  .fl-airline-xlong .fl-airline-name{display:none}
+  .fl-route-end.tw .fl-route-name{display:none}
+  .fl-route-xlong{font-size:12.5px}
+  .fl-route-xlong .fl-route-name{font-size:11.5px}
+  .fl-route-xxlong{font-size:11.5px}
+  .fl-route-xxlong .fl-route-name{font-size:10px}
 }
+
+/* ---- 系統字體放大適應（v47）----
+   手機系統字體大時 WebView 只放大文字、不放大固定欄寬，固定欄位（分頁格、
+   航班列三欄、徽章）會截斷/重疊。JS 探針量系統有效倍率，html 加 .sf（分頁列，
+   只看系統倍率）與 .bf/.bf2（內容區，看系統×頁面字級封頂後倍率）。
+   原則同桌面小工具：字大先減次要資訊保完整，不整體縮到看不清。
+   受限標籤字級用 calc(設計px×--bf-sim/倍率) 正規化回設計實際大小
+   （--bf-sim 僅測試模擬 textZoom 用，實機由系統 textZoom 提供倍率）。
+   字級正常（無 .sf/.bf）版面與 v46 完全一樣。 */
+:root{--sysfont-num:1;--eff-num:1}
+html[data-font="large"] .wrap,html[data-font="large"] .sheet,html[data-font="large"] .nav-overlay{zoom:var(--wrap-zoom,1.12)}
+html[data-font="xlarge"] .wrap,html[data-font="xlarge"] .sheet,html[data-font="xlarge"] .nav-overlay{zoom:var(--wrap-zoom,1.25)}
+/* 分頁列：五格等寬不變，標籤正規化保全字不重疊（中國大陸四字完整） */
+html.sf .tab{font-size:calc(13.5px*var(--bf-sim,1)/var(--sysfont-num))!important}
+html.sf .tab svg{width:18px;height:18px}
+@media (max-width:360px){ html.sf .tab{font-size:calc(12.5px*var(--bf-sim,1)/var(--sysfont-num))!important} }
+/* 內容區通用 */
+html.bf .wrap{padding-left:10px;padding-right:10px}
+html.bf .card{padding:12px}
+html.bf2 .card{padding:12px}
+html.bf .subtab{font-size:calc(15px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .subtab svg{width:17px;height:17px}
+html.bf h1,html.bf .status-big,html.bf .latest-place,html.bf .sheet-title{overflow-wrap:anywhere}
+html.bf .today-head{flex-wrap:wrap}
+html.bf .today-head .th-date{font-size:calc(16px*var(--bf-sim,1)/var(--eff-num))!important;white-space:normal;overflow:visible}
+html.bf .today-head .th-range{font-size:calc(14.5px*var(--bf-sim,1)/var(--eff-num))!important;white-space:normal;overflow:visible}
+html.bf .seg{padding:10px 4px}
+html.bf .seg .cond{font-size:calc(14.5px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .seg .temp{font-size:calc(17px*var(--bf-sim,1)/var(--eff-num))!important;white-space:nowrap}
+html.bf .seg .rain{font-size:calc(13.5px*var(--bf-sim,1)/var(--eff-num))!important;white-space:nowrap}
+html.bf .forecast-btn .fb-hint{font-size:calc(13px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf2 .forecast-btn .fb-hint{display:none}
+html.bf .chip-text{white-space:normal;overflow:visible;text-overflow:clip}
+html.bf .cn-track-btn{white-space:normal}
+html.bf .legend{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+html.bf .sheet7-cell{white-space:normal;overflow:visible}
+html.bf .shop-loc{white-space:normal;max-width:100%;overflow:visible;text-overflow:clip}
+html.bf .shop-chip{font-size:calc(14px*var(--bf-sim,1)/var(--eff-num))!important;padding:6px 11px}
+html.bf .set-seg button{font-size:calc(13px*var(--bf-sim,1)/var(--eff-num))!important;padding:9px 2px;overflow:visible;text-overflow:clip}
+html.bf .fl-ap{font-size:calc(14px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .fl-ap-grid.main .fl-ap{font-size:calc(16px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .fl-lookup-search-btn{font-size:calc(15px*var(--bf-sim,1)/var(--eff-num))!important;padding:10px 13px}
+html.bf .ob-name{white-space:normal;overflow:visible;text-overflow:clip}
+html.bf .ob-link{font-size:calc(14px*var(--bf-sim,1)/var(--eff-num))!important;padding:6px 11px}
+html.bf .oag-flight{font-size:calc(21px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .oag-route,html.bf .oag-time,html.bf .oag-ac{white-space:normal;overflow:visible}
+html.bf .oag-row .v{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+html.bf .oag-seg{font-size:calc(13.5px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .fl-tracked-main,html.bf .fl-tracked-sub{white-space:normal;overflow:visible;text-overflow:clip}
+html.bf .alert-banner .ab-title{flex-wrap:wrap}
+html.bf .apk-banner-cta{font-size:calc(14px*var(--bf-sim,1)/var(--eff-num))!important;padding:7px 12px}
+/* 航班列：欄寬改 auto/1fr/auto，優先序 時間>班號>航線>登機門/轉盤>櫃檯>航廈>狀態全字；
+   次要的航空公司中文名先隱藏（logo 保留認公司），航線先縮字、bf2 只留代碼 */
+html.bf .fl-row{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding-left:2px;padding-right:2px}
+html.bf .fl-sched{font-size:calc(20px*var(--bf-sim,1)/var(--eff-num))!important;white-space:nowrap}
+html.bf .fl-est,html.bf .fl-act{font-size:calc(13.5px*var(--bf-sim,1)/var(--eff-num))!important;white-space:normal;word-break:keep-all}
+html.bf .fl-title{font-size:calc(16.5px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .fl-airline-name{display:none}
+html.bf .fl-logo-img{width:22px;height:22px}
+html.bf .fl-route{font-size:calc(15px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .fl-route-long{font-size:calc(13.5px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .fl-route-long .fl-route-name{font-size:calc(12.5px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .fl-route-xlong{font-size:calc(13px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .fl-route-xlong .fl-route-name{font-size:calc(12px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .fl-route-xxlong{font-size:calc(12.5px*var(--bf-sim,1)/var(--eff-num))!important;flex-wrap:wrap;row-gap:0}
+html.bf .fl-route-xxlong .fl-route-name{font-size:calc(10px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .fl-route-xxlong .fl-route-end:last-child{flex:none}
+html.bf .fl-airline{flex:none}
+html.bf .fl-route-end{flex:0 1 auto}
+html.bf .fl-route-end:first-child{flex:none}
+html.bf .fl-route-end:first-child .fl-route-name{display:none} /* 起點多為台灣先藏地名，目的地地名保留 */
+html.bf2 .fl-route{font-size:calc(16.5px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf2 .fl-route-name{display:none}
+html.bf .fl-meta{flex-wrap:wrap;gap:6px}
+html.bf .fl-terminal,html.bf .fl-track-btn{font-size:calc(13px*var(--bf-sim,1)/var(--eff-num))!important;padding:3px 10px}
+html.bf .fl-track-btn svg{width:15px;height:15px}
+html.bf .fl-gate{white-space:nowrap}
+html.bf .fl-gate-k{font-size:calc(12.5px*var(--bf-sim,1)/var(--eff-num))!important}
+html.bf .fl-gate-v{font-size:calc(21px*var(--bf-sim,1)/var(--eff-num))!important;overflow-wrap:normal}
+html.bf .fl-check-k{display:inline-block;margin-top:7px;font-size:calc(12.5px*var(--bf-sim,1)/var(--eff-num))!important;white-space:nowrap}
+html.bf .fl-check-v{display:inline-block;margin-left:5px;font-size:calc(16.5px*var(--bf-sim,1)/var(--eff-num))!important;white-space:nowrap;overflow-wrap:normal}
+html.bf .fl-status{display:block;width:fit-content;max-width:80px;margin:5px 0 0 auto;white-space:normal;overflow:visible;text-overflow:clip;text-align:center;line-height:1.35;font-size:calc(12.5px*var(--bf-sim,1)/var(--eff-num))!important;padding:2px 8px}
+html.bf .fl-changed-note{white-space:normal;overflow:visible;text-overflow:clip}
 </style>
 </head>
 <body>
@@ -1182,7 +1282,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
       </span>
     </div>
     <div class="set-row">
-      <span class="set-label">字體大小</span>
+      <span class="set-label">字體大小<small>不用調整：預設「標準」就會自動偵測手機系統字體大小並適應版面。這裡只是額外放大選項；系統字體已經很大時，選「大／特大」會自動收斂一點，避免文字被擠掉</small></span>
       <span class="set-seg" role="group" aria-label="字體大小">
         <button type="button" data-font="standard" aria-pressed="true">標準</button>
         <button type="button" data-font="large" aria-pressed="false">大</button>
@@ -1201,9 +1301,10 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
   </div>
 
   <div class="card">
-    <p class="set-version">版本 2026-12-25 20:15（台北時間）· 原型 v46</p>
-    <p class="set-version-sub">點分頁不再被打回原頁；負溫區間改「-10～-1°C」式顯示</p>
+    <p class="set-version">版本 2026-12-25 20:38（台北時間）· 原型 v47</p>
+    <p class="set-version-sub">手機系統字體大時版面自動適應，文字不再被擋被截斷</p>
     <ul class="changelog">
+      <li><b>v47 · 2026-12-25</b>　手機系統字體放大時版面自動適應：系統字體大（頁面字體設定維持「標準」也一樣）時，分頁列「中國大陸」不再被旁邊分頁壓住、五格等寬標籤完整；航班列時間／預估、班號、航線、登機門／行李轉盤、報到櫃台（永遠一行）、航廈與狀態（延誤等全字）都完整顯示，空間不夠先隱藏航空公司中文名（logo 保留）、航線先只留起點代碼、保留目的地地名，再大兩端只留機場代碼（如 TPE → HAN）。其他分頁卡片標題與數值完整、次要說明可換行不拆詞。頁面字體選「大／特大」又疊加系統大字時會自動收斂到不擠的範圍（設定字體大小有註明）。已抵達的航班才點追蹤時會明說「已抵達，小工具顯示登機門與轉盤約1小時」（小工具寬限需配合 App v1.8.5），不再默默沒卡片。順修國外端卡片「其他航段」明細右緣被截斷（正常字級也會）：明細改欄位整段換行不拆詞，抵達航廈／登機門／行李轉盤完整顯示。系統字體正常時其餘版面與之前完全一樣。正常字級窄螢幕也順修既有截斷：長狀態徽章（如「延誤（推估）」）換行保全字、航空公司名縮字讓位、航線台灣端地名讓位保國外目的地完整、桃機最長據點標籤換行不溢出。大字適應全自動：預設「標準」就自動偵測系統字級，不用每次去改設定。</li>
       <li><b>v46 · 2026-12-25</b>　修點分頁被打回原頁：從桌面小工具或通知進 App 後馬上點別的分頁（例如點「中國大陸」），畫面會跳回氣象、要點好幾次才切得過去。原因是 App 為了確保切到通知指定的分頁，會在幾秒內用程式連點該分頁好幾次，把你剛點的分頁蓋掉。現在以你最後點的分頁為準：你點過之後幾秒內，程式自動點擊不同分頁一律忽略；沒點按時小工具／通知／返回還原的自動切頁照常。順修顯示格式：負溫區間不再是「-10--1°C」，全站統一「-10～-1°C」式（今天範圍、三時段、七天、縣市地圖）；中國大陸卡來源列尾巴「46 城市」拿掉，不再被擠到換行拆字；切換分頁時捲軸出現／消失不再改變版面寬度。</li>
       <li><b>v45 · 2026-12-25</b>　國外端資訊卡片新增「🔔 追蹤此航班」按鈕：查班號看到國外端航廈／登機門／報到櫃檯／行李轉盤後，不用回台灣看板找那一列，卡片下方直接按就追蹤，跟看板鈴鐺是同一份追蹤清單——已在看板追蹤的同一班，卡片會顯示「✓ 已追蹤（點按取消）」，點按取消同一筆，看板鈴鐺與追蹤清單同步。兩端都國外的航班（例如河內→胡志明）也能追蹤，安卓 App 會在出發前／抵達前更新國外端登機門與行李轉盤通知；iPhone 按了僅記錄清單（通知需安卓 App，卡片小字有註明）。查無資料或查詢失敗時不顯示追蹤鈕。</li>
       <li><b>v44 · 2026-12-25</b>　三件事一起修。中國地圖比例：改標準緯線（北緯33度）投影，東西向不再被捏窄約三成，台灣與中國形狀接近真實比例，新疆、東北、海南、台灣全境入鏡（地圖變扁一點，城市位置與標籤跟著校正）。中國地圖拖動優化：底圖線條改放手才校正線寬、手勢中只搬整層不重畫省界與海岸線、標籤描邊手勢中暫停、路徑再簡化，拖曳縮放比較不卡（真機流暢度待實測回報）。中國城市追蹤：中國大陸分頁城市卡新增「追蹤此城市」按鈕，一次追蹤一城、追蹤新城市取代舊的，桌面小工具顯示已追蹤城市（安卓 App，需 App v1.8.0 支援小工具：本地六天／中國城市／航班登機門與轉盤，長按桌面加入）；隨手查別的城市不影響追蹤。</li>
@@ -1249,7 +1350,7 @@ html[data-theme="dark"] .fl-terminal.t2{background:#2e2145;border-color:#a37fe0;
 <footer class="card" style="padding:13px 16px">
   <p class="src" style="margin:0">天氣：Open-Meteo（非官方，以<a href="https://www.cwa.gov.tw/V8/C/W/index.html" target="_blank" rel="noopener">中央氣象署</a>為準）；中國天氣同為 Open-Meteo（官方看<a href="http://www.weather.com.cn/index.shtml" target="_blank" rel="noopener">中國天氣網</a>）。颱風：<a href="https://taifengshuo.com" target="_blank" rel="noopener">颱風說 taifengshuo.com</a>（CC BY 4.0），警報以中央氣象署為準。地震報告：USGS（以<a href="https://www.cwa.gov.tw/V8/C/E/index.html" target="_blank" rel="noopener">中央氣象署地震報告</a>為準）；即時震度：ExpTech Studio TREM（exptech.dev）・非商業・非官方，以中央氣象署為準。航班看板：交通部 TDX（經自架代理取得）；國外端航班（搜尋班號時顯示的航廈／登機門／報到櫃檯／行李轉盤）：OAG（經自架代理取得，資料約 10 分鐘更新一次，表定時間以航空公司／機場公告為準）。桃機商家：桃園國際機場官方目錄＋國際精品品牌公開資料（2026-12-21 全面核對整理，2026-12-25 依官方常見問題與官方室內地圖補吸菸室官方共 29 處（安檢後 4 處座標、安檢前 25 處彙總），共 271 項），位置以官方室內地圖與現場指標為準。桃機導航座標：桃園國際機場室內地圖（資料日期見導航頁底部），箭頭為直線方向參考、非沿走道路線。本頁不發布預報或警報；示範路徑為假資料；定位只在本機。邊界：taiwan-atlas、海岸線 Natural Earth（皆簡化）。</p>
   <p class="src" style="margin:8px 0 0">加到主畫面：iPhone Safari 分享→加入主畫面；安卓 Chrome 選單→安裝應用程式。</p>
-  <div class="version">版本 2026-12-25 20:15（台北時間）· 原型 v46</div>
+  <div class="version">版本 2026-12-25 20:38（台北時間）· 原型 v47</div>
 </footer>
 </section>
 
@@ -4977,11 +5078,17 @@ function flRowHtml(r, airport, dir){
   var toCode = dep ? r.other : airport;
   function routeEnd(code){
     var name = flAirportName(code);
-    return '<span class="fl-route-end"><span class="fl-route-code">' + esc(code) + "</span>" +
-      (name ? " " + esc(name) : "") + "</span>";
+    return '<span class="fl-route-end' + (FL_TW_AIRPORTS[code] ? " tw" : "") +
+      '"><span class="fl-route-code">' + esc(code) + "</span>" +
+      (name ? ' <span class="fl-route-name">' + esc(name) + "</span>" : "") + "</span>";
   }
   var route = routeEnd(fromCode) + '<span class="fl-route-arrow">→</span>' + routeEnd(toCode);
-  var routeLong = (flAirportName(fromCode).length + flAirportName(toCode).length) >= 7;
+  var fromName = flAirportName(fromCode), toName = flAirportName(toCode);
+  var foreignNameLen = Math.max(FL_TW_AIRPORTS[fromCode] ? 0 : fromName.length,
+                                FL_TW_AIRPORTS[toCode] ? 0 : toName.length);
+  var routeCls = foreignNameLen >= 7 ? " fl-route-xxlong"
+               : foreignNameLen >= 6 ? " fl-route-xlong"
+               : (fromName.length + toName.length) >= 7 ? " fl-route-long" : "";
   var flightCopy = '<button type="button" class="fl-flight-copy" data-copy-flight="' + esc(r.flight) +
     '" aria-label="複製航班號 ' + esc(r.flight) + '" title="點按複製航班號">' +
     '<span class="fl-flight-copy-text">' + esc(r.flight) + "</span>" +
@@ -5009,7 +5116,7 @@ function flRowHtml(r, airport, dir){
   return '<div class="fl-row' + (changed ? " fl-changed" : "") + '">' +
     '<div class="fl-time">' + timeHtml + "</div>" +
     '<div class="fl-main"><div class="fl-title">' + title + "</div>" +
-    '<div class="fl-route' + (routeLong ? " fl-route-long" : "") + '">' + route + "</div>" +
+    '<div class="fl-route' + routeCls + '">' + route + "</div>" +
     '<div class="fl-meta">' + meta + "</div>" +
     (changed ? '<div class="fl-changed-note">已變更 · 更新時間 ' +
       (flChangedAt ? flHmTaipei(flChangedAt) : "") + "</div>" : "") +
@@ -5152,7 +5259,7 @@ function flTrackedLoad(){
               sched:String(t.sched),
               terminal:String(t.terminal || ""), gate:String(t.gate || ""),
               check:String(t.check || ""), baggage:String(t.baggage || ""),
-              remark:String(t.remark || ""), infoAt:+t.infoAt || 0});
+              remark:String(t.remark || ""), infoAt:+t.infoAt || 0, trackedAt:+t.trackedAt || 0});
   });
   flTracked = out;
 }
@@ -5181,7 +5288,7 @@ function flTrackEntryFromRow(r, airport, dir){
           from:dep ? airport : r.other, to:dep ? r.other : airport,
           sched:r.schedIso,
           terminal:r.terminal || "", gate:r.gate || "", check:r.check || "",
-          baggage:r.baggage || "", remark:r.remark || "", infoAt:Date.now()};
+          baggage:r.baggage || "", remark:r.remark || "", infoAt:Date.now(), trackedAt:Date.now()};
 }
 /* 看板更新時把追蹤航班的航廈／櫃台／登機門／轉盤存進清單，飛航模式也看得到 */
 function flUpdateTrackedInfo(rows){
@@ -5250,10 +5357,18 @@ function renderFlTracked(){
   el.hidden = false;
 }
 /* 切換追蹤：存 localStorage、同步給安卓 App、重畫清單；回傳切換後是否追蹤中 */
+/* 已抵達／已結束判定：狀態明寫已抵達/已落地/取消，或抵達表定已過 1 小時
+   （如表定 18:00 抵達、20:32 才點追蹤）。原生小工具快照寬限以 trackedAt 起算約 1 小時 */
+function flTrackEnded(entry){
+  if(!entry) return false;
+  if(/已抵達|已落地|取消/.test(entry.remark || "")) return true;
+  var t = Date.parse(entry.sched || "");
+  return entry.dir === "Arrival" && t > 0 && Date.now() > t + 3600000;
+}
 function flToggleTrack(entry){
   var id = flTrackId(entry), on = flIsTracked(entry);
   if(on) flTracked = flTracked.filter(function(t){ return flTrackId(t) !== id; });
-  else flTracked.push(entry);
+  else { entry.trackedAt = Date.now(); flTracked.push(entry); } /* 取消重追更新 trackedAt */
   flTrackedSave();
   flSyncTrackedBridge();
   renderFlTracked();
@@ -5388,15 +5503,18 @@ function stopFlight(){
       var rowKey = trackBtn.getAttribute("data-track-row");
       var row = (flBoardData || []).filter(function(r){ return r.key === rowKey; })[0];
       if(row){
-        var nowOn = flToggleTrack(flTrackEntryFromRow(row));
+        var trackEntry = flTrackEntryFromRow(row);
+        var nowOn = flToggleTrack(trackEntry);
         trackBtn.outerHTML = flTrackBtnHtml(row);
         if(typeof flOagSyncTrackBtn === "function") flOagSyncTrackBtn();
         flShowCopyToast(nowOn
-          ? (flHasBridge()
-              ? "已追蹤 " + row.flight + (flDir === "Departure"
-                  ? "，起飛前會通知櫃台／登機門" : "，抵達後會通知行李轉盤")
-              : "已記錄 " + row.flight + "（通知需安卓 App）")
-          : "已取消追蹤 " + row.flight, nowOn ? 2400 : 1500);
+          ? (flTrackEnded(trackEntry)
+              ? "已抵達，小工具顯示登機門與轉盤約1小時"
+              : (flHasBridge()
+                  ? "已追蹤 " + row.flight + (flDir === "Departure"
+                      ? "，起飛前會通知櫃台／登機門" : "，抵達後會通知行李轉盤")
+                  : "已記錄 " + row.flight + "（通知需安卓 App）"))
+          : "已取消追蹤 " + row.flight, nowOn ? 3200 : 1500);
       }
       return;
     }
@@ -5720,13 +5838,15 @@ function shopLocText(loc, shop){
   return "T" + loc[0] + "・" + loc[1] + "・" + area +
     (loc[6] ? "・" + loc[6] : "");
 }
-/* 據點標籤不換行：放不下先縮小該標籤字體（優先讓標籤＋導航鈕同列，
-   真的太長至少標籤整列放得下、導航鈕換到下一列完整顯示），縮到下限仍太長由 CSS 省略號收尾。
+/* 據點標籤先不換行：放不下先縮小該標籤字體（優先讓標籤＋導航鈕同列，
+   真的太長至少標籤整列放得下、導航鈕換到下一列完整顯示）；縮到下限仍截斷的
+   最長標籤改換行顯示全字（字級回到可讀大小），不再用省略號吃掉尾巴。
    隱藏中量不到寬度就跳過，切回桃機分頁/展開/改字體/旋轉時再適配。 */
 function fitShopLocs(){
   var listEl = document.getElementById("shop-list");
   if(!listEl || !listEl.clientWidth) return;
   Array.prototype.forEach.call(listEl.querySelectorAll(".shop-loc"), function(el){
+    el.classList.remove("shop-loc-wrap");
     var parent = el.parentElement;
     if(!parent || !parent.clientWidth) return;
     var btn = el.nextElementSibling;
@@ -5744,6 +5864,10 @@ function fitShopLocs(){
     while(el.scrollWidth > el.clientWidth + 1 && size > 8.5 && guard++ < 10){
       size -= 0.5;
       el.style.fontSize = size + "px";
+    }
+    if(el.scrollWidth > el.clientWidth + 1){
+      el.classList.add("shop-loc-wrap");
+      el.style.fontSize = "11px";
     }
   });
 }
@@ -7713,13 +7837,14 @@ function flOagSegSmallHtml(seg, queryDate){
   var d = seg.dep || {}, a = seg.arr || {};
   function vv(v){ return (v == null || v === "") ? "未公布" : v; }
   var t1 = flOagTimeText(d.sched, queryDate), t2 = flOagTimeText(a.sched, queryDate);
-  return '<div class="oag-seg"><div class="l1 oag-fit" data-base="13.5">' +
-    esc(flOagAirportLabel(d.airport)) + " → " + esc(flOagAirportLabel(a.airport)) +
-    (t1 || t2 ? "・表定 " + esc(t1 || "未公布") + " → " + esc(t2 || "未公布") + "（當地時間）" : "") +
-    '</div><div class="l2 oag-fit" data-base="13.5">出發航廈 ' + esc(vv(d.terminal)) +
-    "／登機門 " + esc(vv(d.gate)) + "／報到櫃檯 " + esc(vv(d.checkin)) +
-    "・抵達航廈 " + esc(vv(a.terminal)) + "／登機門 " + esc(vv(a.gate)) +
-    "／行李轉盤 " + esc(vv(a.baggage)) + "</div></div>";
+  function f(t){ return '<span class="oag-seg-f">' + t + "</span>"; }
+  return '<div class="oag-seg"><div class="l1">' +
+    f(esc(flOagAirportLabel(d.airport)) + " → " + esc(flOagAirportLabel(a.airport))) +
+    (t1 || t2 ? "・" + f("表定 " + esc(t1 || "未公布") + " → " + esc(t2 || "未公布") + "（當地時間）") : "") +
+    '</div><div class="l2">' + f("出發航廈 " + esc(vv(d.terminal))) +
+    "／" + f("登機門 " + esc(vv(d.gate))) + "／" + f("報到櫃檯 " + esc(vv(d.checkin))) +
+    "・" + f("抵達航廈 " + esc(vv(a.terminal))) + "／" + f("登機門 " + esc(vv(a.gate))) +
+    "／" + f("行李轉盤 " + esc(vv(a.baggage))) + "</div></div>";
 }
 function flOagRegText(reg){
   if(reg == null || reg === "") return "";
@@ -7775,7 +7900,7 @@ function flOagTrackEntry(no, j, seg){
           gate:String(end.gate == null ? "" : end.gate),
           check:String(end.checkin == null ? "" : end.checkin),
           baggage:String(end.baggage == null ? "" : end.baggage),
-          remark:(status && FL_OAG_STATUS[status]) || "", infoAt:Date.now()};
+          remark:(status && FL_OAG_STATUS[status]) || "", infoAt:Date.now(), trackedAt:Date.now()};
 }
 function flOagTrackBtnHtml(entry){
   if(!entry) return "";
@@ -7820,11 +7945,13 @@ function flOagRender(html){
     flOagSyncTrackBtn();
     if(flBoardData) renderFlBoard(); /* 看板鈴鐺狀態同步 */
     flShowCopyToast(nowOn
-      ? (flHasBridge()
-          ? "已追蹤 " + entry.flight + (entry.dir === "Departure"
-              ? "，起飛前會通知櫃台／登機門" : "，抵達後會通知行李轉盤")
-          : "已記錄 " + entry.flight + "（通知需安卓 App）")
-      : "已取消追蹤 " + entry.flight, nowOn ? 2400 : 1500);
+      ? (flTrackEnded(entry)
+          ? "已抵達，小工具顯示登機門與轉盤約1小時"
+          : (flHasBridge()
+              ? "已追蹤 " + entry.flight + (entry.dir === "Departure"
+                  ? "，起飛前會通知櫃台／登機門" : "，抵達後會通知行李轉盤")
+              : "已記錄 " + entry.flight + "（通知需安卓 App）"))
+      : "已取消追蹤 " + entry.flight, nowOn ? 3200 : 1500);
   });
   fitOagCard();
 }
@@ -8056,6 +8183,51 @@ function syncSettingsSelects(){
       applyTheme(t);
     });
   });
+
+  /* 系統字體放大適應（v47）：探針量實際渲染寬推估系統有效倍率。
+     探針 10 個全形字、字級 100px，正常寬約 1000px；WebView textZoom 會等比放大。
+     用渲染寬不用 computed font-size（WebView 可能回未放大值）也不用 1em 寬
+     （em 寬同樣可能未反映 textZoom），全形字寬是實測值最可靠。
+     頁面字級「標準」時系統倍率照樣觸發；大/特大疊加封頂有效倍率 1.55。 */
+  function bfAdapt(){
+    var probe = document.getElementById("bf-probe");
+    if(!probe){
+      probe = document.createElement("span");
+      probe.id = "bf-probe"; probe.setAttribute("aria-hidden","true");
+      probe.textContent = "國國國國國國國國國國";
+      probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-size:100px;line-height:1;font-family:\"Noto Sans TC\",system-ui,sans-serif";
+      document.body.appendChild(probe);
+    }
+    var sys = probe.getBoundingClientRect().width / 1000;
+    if(!(sys > 0.5 && sys < 3)) sys = 1;
+    sys = Math.min(2, Math.max(0.8, sys));
+    var f = document.documentElement.getAttribute("data-font");
+    var pageZoom = f === "xlarge" ? 1.25 : (f === "large" ? 1.12 : 1);
+    var wrapZoom = pageZoom;
+    if(sys * pageZoom > 1.55) wrapZoom = Math.max(1, 1.55 / sys); /* 疊加封頂 */
+    var eff = sys * wrapZoom;
+    var root = document.documentElement;
+    root.style.setProperty("--sysfont-num", sys.toFixed(3));
+    root.style.setProperty("--eff-num", eff.toFixed(3));
+    root.style.setProperty("--wrap-zoom", wrapZoom.toFixed(3));
+    var sysLv = sys >= 1.34 ? 2 : (sys >= 1.12 ? 1 : 0);
+    var effLv = eff >= 1.34 ? 2 : (eff >= 1.12 ? 1 : 0);
+    root.classList.toggle("sf", sysLv >= 1);
+    root.classList.toggle("bf", effLv >= 1);
+    root.classList.toggle("bf2", effLv >= 2);
+    root.setAttribute("data-sysfont", String(sysLv));
+    root.setAttribute("data-bigfont", String(effLv));
+    return {sys:sys, eff:eff, wrapZoom:wrapZoom};
+  }
+  window.__bfAdapt = bfAdapt;
+  var bfResizeT = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(bfResizeT); bfResizeT = setTimeout(bfAdapt, 200);
+  });
+  window.addEventListener("pageshow", bfAdapt);
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden) bfAdapt(); /* 背景期間改系統字體，回前景重測 */
+  });
   /* 字體大小 */
   var fontBtns = Array.prototype.slice.call(document.querySelectorAll(".set-seg [data-font]"));
   function applyFont(f){
@@ -8064,6 +8236,7 @@ function syncSettingsSelects(){
     fontBtns.forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-font") === f ? "true" : "false");
     });
+    bfAdapt();
     if(typeof fitShopLocs === "function") fitShopLocs();
   }
   var savedFont = read("ui-font");
