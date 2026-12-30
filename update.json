@@ -1,7 +1,7 @@
 {
-  "apkUrl": "https://jctdr0501-bot.github.io/tianqi-hangban/updates/tianqi-hangban-v1.8.6.apk",
-  "notes": "修每日天氣推播不準時（曾經 18:00 的推播被小米延後到 20:11 才跳）：不用鬧鐘圖示，改多重備援盡量準時——主鬧鐘之外再加 +10 分、+20 分備援，桌面小工具每 30 分鐘更新與既有背景檢查也會順便確認今天推了沒、沒推就補推，任一成功其他自動跳過不會重複跳。推播設定新增電池狀態與「電池無限制」設定按鈕（小米還要開自啟動才最準時），並顯示上次排定／實際觸發時間、延遲幾分鐘、由哪個備援觸發。沒有鬧鐘圖示就無法保證小米絕對不延後，但延遲上限從兩小時縮到約半小時量級。",
-  "sha256": "704989e44b4830039be9df7046158ce78f1f719534b0b17aee92fa427f67caf9",
-  "versionCode": 36,
-  "versionName": "1.8.6"
+  "apkUrl": "https://jctdr0501-bot.github.io/tianqi-hangban/updates/tianqi-hangban-v1.8.7.apk",
+  "notes": "修小工具地名偶爾顯示簡體字（例如桃园市九龙里）：小米定位回傳的地名有時是簡體，現在小工具顯示前會自動換成繁體（桃園市九龍里），以前存下來的舊地名也會直接變繁體、不用等下次更新。其他功能不變。",
+  "sha256": "3c2fec0a1087fce1edf3ccbf1272da859663e6ffd45bd79fc8093f86518f6b38",
+  "versionCode": 37,
+  "versionName": "1.8.7"
 }
